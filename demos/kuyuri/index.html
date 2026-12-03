@@ -6,6 +6,17 @@
 <title>炭と旬の店 くゆり｜炭火焼と季節のコース（制作デモ）</title>
 <meta name="description" content="備長炭で焼く旬の魚と野菜、季節のコース。空席をその場で確認して予約できます。※制作実績用の架空店舗デモサイトです。">
 <meta name="robots" content="noindex">
+<!-- SNSで共有された時の表示（OGP） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="炭と旬の店 くゆり｜炭火焼と季節のコース（制作デモ）">
+<meta property="og:description" content="空席をその場で確認して予約できる、架空の炭火料理店のデモサイトです。">
+<meta property="og:url" content="https://alicia0901.github.io/portfolio/demos/kuyuri/">
+<meta property="og:image" content="https://alicia0901.github.io/portfolio/demos/kuyuri/kuyuri-grill.jpg">
+<meta property="og:image:width" content="1448">
+<meta property="og:image:height" content="1086">
+<meta property="og:image:alt" content="炭火の網で、煙を上げながら焼かれる魚">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600&display=swap" rel="stylesheet">
@@ -19,6 +30,7 @@
   --kin-soft:rgba(184,149,90,.35);
   --ember:#C8662F;
   --rule:rgba(232,225,213,.16);
+  --off:#8A8275;        /* 満席など選べない状態の文字（背景とのコントラスト比 約5:1） */
   --serif:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
 }
 *{box-sizing:border-box}
@@ -43,7 +55,13 @@ h1,h2,h3{font-weight:400;word-break:auto-phrase}
 .head-nav{display:flex;gap:28px;font-size:13px;padding-top:10px}
 .head-nav a{text-decoration:none;color:var(--washi);opacity:.85}
 .head-nav a:hover{opacity:1;color:var(--kin)}
-@media (max-width:860px){.head-nav{display:none}}
+.nav-toggle{display:none;border:1px solid var(--kin-soft);background:rgba(16,15,13,.6);padding:8px 16px;font-size:13px;letter-spacing:.3em;cursor:pointer}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .head-nav{display:none;position:absolute;top:calc(100% - 16px);right:clamp(24px,4vw,56px);flex-direction:column;gap:0;min-width:180px;padding:8px 0;background:var(--sumi-2);border:1px solid var(--kin-soft)}
+  .head-nav.open{display:flex}
+  .head-nav a{padding:12px 24px}
+}
 
 /* hero */
 .hero{position:relative;min-height:min(100svh,920px);display:grid;grid-template-columns:42% 58%;overflow:hidden}
@@ -58,9 +76,26 @@ h1,h2,h3{font-weight:400;word-break:auto-phrase}
 .hero .photo img{opacity:0;animation:kindle 2.4s .2s ease forwards}
 @keyframes kindle{to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.hero .photo img{animation:none;opacity:1}}
+/* 最初の画面の予約ボタン（PC）。縦書きの見出しの下に横書きで置く */
+.hero-cta{position:absolute;z-index:3;left:clamp(24px,4vw,56px);bottom:clamp(32px,6vh,64px);display:flex;align-items:center;gap:18px}
+.hero-cta a{display:inline-block;text-decoration:none;border:1px solid var(--kin);background:var(--kin);color:var(--sumi);padding:14px 30px;font-size:14px;letter-spacing:.24em;transition:background-color .3s,color .3s}
+.hero-cta a:hover{background:transparent;color:var(--kin)}
+.hero-cta small{font-size:12px;color:var(--muted);letter-spacing:.12em;line-height:1.7}
+/* スマホの下に固定する予約の帯 */
+.sp-bar{display:none}
+@media (max-width:860px){
+  .hero-cta{display:none}
+  .sp-bar{display:grid;grid-template-columns:2fr 1fr;position:fixed;z-index:6;left:0;right:0;bottom:0;background:rgba(16,15,13,.94);border-top:1px solid var(--kin-soft);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:10px;transition:transform .3s}
+  .sp-bar.hide{transform:translateY(110%)}
+  .sp-bar a,.sp-bar button{display:block;text-align:center;text-decoration:none;padding:13px 8px;font-size:14px;letter-spacing:.18em;line-height:1.4;cursor:pointer}
+  .sp-bar a{background:var(--kin);color:var(--sumi);border:1px solid var(--kin)}
+  .sp-bar button{background:transparent;color:var(--kin);border:1px solid var(--kin)}
+  body{padding-bottom:72px}
+}
+@media (prefers-reduced-motion: reduce){.sp-bar{transition:none}}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;min-height:auto}
-  .hero .photo{order:-1;height:62svh;min-height:380px}
+  .hero .photo{order:-1;height:44svh;min-height:300px}
   .hero .photo::before{background:linear-gradient(0deg,var(--sumi) 0%,rgba(16,15,13,0) 45%)}
   .hero .copy{padding:48px 24px 72px;justify-content:flex-end}
   .hero .season{padding-top:120px}
@@ -94,8 +129,9 @@ section{padding:clamp(96px,13vw,160px) 0}
 .slot .s::before{content:"";display:block;width:8px;height:8px;border-radius:50%;margin:0 auto 6px;border:1px solid var(--kin)}
 .slot.few .s{color:var(--ember)}
 .slot.few .s::before{background:var(--ember);border-color:var(--ember)}
-.slot.full .t,.slot.full .s{color:#5F594F}
-.slot.full .s::before{border-color:#5F594F;border-style:dashed}
+.slot.full .t,.slot.full .s{color:var(--off)}
+.slot.full .s::before{border-color:var(--off);border-style:dashed}
+.slot.full[aria-pressed="true"] .t,.slot.full[aria-pressed="true"] .s{color:var(--sumi)}
 .slot[aria-pressed="true"]{background:var(--kin);color:var(--sumi)}
 .slot[aria-pressed="true"] .s{color:var(--sumi)}
 .slot[aria-pressed="true"] .s::before{border-color:var(--sumi);background:var(--sumi)}
@@ -103,7 +139,7 @@ section{padding:clamp(96px,13vw,160px) 0}
 .legend{display:flex;gap:22px;font-size:11.5px;color:var(--muted);margin:0}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid var(--kin);margin-right:8px}
 .legend .lf::before{background:var(--ember);border-color:var(--ember)}
-.legend .lx::before{border-color:#5F594F;border-style:dashed}
+.legend .lx::before{border-color:var(--off);border-style:dashed}
 .picker{display:grid;grid-template-columns:1fr auto auto auto;gap:16px;align-items:end;margin-top:26px;padding-top:24px;border-top:1px solid var(--rule)}
 .picker[hidden]{display:none}
 .picker .chosen{margin:0;font-size:17px}
@@ -114,6 +150,8 @@ section{padding:clamp(96px,13vw,160px) 0}
 .go.wait{background:transparent;color:var(--washi);border-color:var(--washi)}
 @media (max-width:860px){.picker{grid-template-columns:1fr 1fr}.picker .chosen{grid-column:1/-1}.go{grid-column:1/-1}}
 .board-foot{margin:18px 0 0;font-size:12px;color:var(--muted)}
+.course-note{grid-column:1/-1;margin:0;font-size:12px;line-height:1.8;color:var(--ember)}
+.course-note[hidden]{display:none}
 
 /* concept: 写真と文を左右に並べる（重ねない） */
 .concept{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,72px);align-items:center}
@@ -140,11 +178,12 @@ section{padding:clamp(96px,13vw,160px) 0}
 .alacarte{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
 .alacarte div{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .alacarte .leader{flex:1;border-bottom:1px dotted var(--rule)}
+.alacarte .num{margin-left:8px;font-size:11.5px;color:var(--muted)}
 @media (max-width:640px){.alacarte{grid-template-columns:1fr}}
 
 /* seats */
 /* お席：写真を全幅で見せ、文字はその下に（重ねない） */
-.seats-band{display:block}
+.seats-band{display:block;padding-top:0}
 .seats-band img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%}
 .seats-band .wrap{padding:56px 0 0}
 @media (max-width:760px){.seats-band img{aspect-ratio:4/3}}
@@ -154,11 +193,25 @@ section{padding:clamp(96px,13vw,160px) 0}
 @media (max-width:640px){.seats{grid-template-columns:1fr}}
 
 /* how to reserve */
-.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+.howto{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,56px)}
 .howto h3{font-size:16px;letter-spacing:.2em;margin:0 0 10px;padding-top:18px;border-top:1px solid var(--kin-soft)}
 .howto p{margin:0;font-size:14px;color:var(--muted)}
 .howto a{color:var(--kin)}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}
+.contact-btns button{flex:1;min-width:120px;border:1px solid var(--kin);background:transparent;color:var(--kin);padding:11px 12px;font-size:13px;letter-spacing:.14em;cursor:pointer;transition:background-color .3s,color .3s}
+.contact-btns button:hover{background:var(--kin);color:var(--sumi)}
 @media (max-width:860px){.howto{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px}
+.faq-cat{font-size:13px;letter-spacing:.3em;color:var(--kin);margin:40px 0 6px}
+.faq-cat:first-child{margin-top:0}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-item summary{list-style:none;cursor:pointer;padding:16px 36px 16px 0;position:relative;font-size:15px;line-height:1.8}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"＋";position:absolute;right:4px;top:16px;color:var(--kin);font-size:14px}
+.faq-item[open] summary::after{content:"－"}
+.faq-item p{margin:0 0 18px;font-size:14px;color:var(--muted)}
 
 /* access */
 .access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
@@ -195,8 +248,9 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 <header class="site-head">
   <a class="logo" href="#top" aria-label="炭と旬の店 くゆり トップへ"><span class="mon" aria-hidden="true">燻</span><b>くゆり</b></a>
-  <nav class="head-nav" aria-label="ページ内">
-    <a href="#reserve">空席状況</a><a href="#concept">お店のこと</a><a href="#course">お献立</a><a href="#seats">お席</a><a href="#access">アクセス</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="headNav">目次</button>
+  <nav class="head-nav" id="headNav" aria-label="ページ内">
+    <a href="#reserve">空席状況</a><a href="#concept">お店のこと</a><a href="#course">お献立</a><a href="#seats">お席</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a>
   </nav>
 </header>
 
@@ -210,6 +264,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     <div class="photo">
       <img src="kuyuri-hero.jpg" width="1122" height="1402" alt="七輪の中で赤く熾った備長炭">
     </div>
+    <div class="hero-cta"><a href="#reserve">空席を見る</a><small>17:00〜23:00<br>月曜定休</small></div>
   </div>
 
   <section class="board-sec" id="reserve" aria-labelledby="board-t">
@@ -222,10 +277,11 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
         <div class="picker" hidden>
           <p class="chosen" aria-live="polite"></p>
           <label>人数<select id="rsvPeople"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名</option><option>6名</option></select></label>
-          <label>お献立<select id="rsvCourse"><option value="旬のおまかせ（2時間）">旬のおまかせ</option><option value="炭火会席（2時間30分）">炭火会席</option><option value="季節の特別献立（2時間30分）">季節の特別献立</option><option value="お席のみ（2時間）">お席のみ</option></select></label>
+          <label>お献立<select id="rsvCourse"><option value="旬のおまかせ（2時間）" data-min="120">旬のおまかせ</option><option value="炭火会席（2時間30分）" data-min="150">炭火会席</option><option value="季節の特別献立（2時間30分）" data-min="150" data-advance="2">季節の特別献立</option><option value="お席のみ（2時間）" data-min="120">お席のみ</option></select></label>
           <button class="go" type="button">ご予約に進む</button>
+          <p class="course-note" aria-live="polite" hidden></p>
         </div>
-        <p class="board-foot">七名さま以上・貸切のご相談は、お電話かLINEにて承ります。</p>
+        <p class="board-foot">七名さま以上・貸切のご相談は、<a href="#howto">お電話かLINE</a>にて承ります。キャンセルは前日まで無料です（<a href="#cancel">キャンセルについて</a>）。</p>
       </div>
     </div>
   </section>
@@ -253,45 +309,45 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
           <article class="course">
             <figure><img loading="lazy" src="kuyuri-course1.jpg" width="1122" height="1402" alt="黒い器に盛られた鯛・鮪・帆立のお造り"></figure>
             <h3>旬のおまかせ</h3><p class="meta">全七品</p>
-            <p class="price">六千六百円<small>税込</small></p>
+            <p class="price">六千六百円<small>税込 6,600円</small></p>
             <ul><li>季節の先付</li><li>お造り三種</li><li>炭火焼 本日の鮮魚</li><li>焼き野菜の盛り合わせ</li><li>土鍋ご飯と香の物</li><li>甘味</li></ul>
             <p class="stay">ご滞在 二時間</p>
           </article>
           <article class="course">
             <figure><img loading="lazy" src="kuyuri-course2.jpg" width="690" height="686" alt="炎の上がる炭火の網で焼かれる和牛"></figure>
             <h3>炭火会席</h3><p class="meta">全九品</p>
-            <p class="price">九千九百円<small>税込</small></p>
+            <p class="price">九千九百円<small>税込 9,900円</small></p>
             <ul><li>季節の先付と八寸</li><li>お造り五種</li><li>炭火焼 鮮魚と和牛</li><li>焼き野菜と季節の椀物</li><li>土鍋ご飯と香の物</li><li>甘味</li></ul>
             <p class="stay">ご滞在 二時間三十分</p>
           </article>
           <article class="course">
             <figure><img loading="lazy" src="kuyuri-course3.jpg" width="768" height="576" alt="黒い器に盛られたのどぐろの塩焼き、すだちと大根おろし添え"></figure>
             <h3>季節の特別献立</h3><p class="meta">全十品・二日前までのご予約</p>
-            <p class="price">一万三千二百円<small>税込</small></p>
+            <p class="price">一万三千二百円<small>税込 13,200円</small></p>
             <ul><li>季節の特選素材の八寸</li><li>お造り盛り合わせ</li><li>炭火焼 のどぐろ</li><li>和牛の炭火焼</li><li>季節の土鍋ご飯</li><li>甘味と抹茶</li></ul>
             <p class="stay">ご滞在 二時間三十分</p>
           </article>
         </div>
         <div class="alacarte" aria-label="一品料理の例">
           <div><span>本日の焼き魚</span><span class="leader"></span><span>時価</span></div>
-          <div><span>焼き野菜の盛り合わせ</span><span class="leader"></span><span>千百円</span></div>
-          <div><span>だし巻き玉子</span><span class="leader"></span><span>七百七十円</span></div>
-          <div><span>土鍋ご飯（二合）</span><span class="leader"></span><span>千九百八十円</span></div>
+          <div><span>焼き野菜の盛り合わせ</span><span class="leader"></span><span>千百円<small class="num">1,100円</small></span></div>
+          <div><span>だし巻き玉子</span><span class="leader"></span><span>七百七十円<small class="num">770円</small></span></div>
+          <div><span>土鍋ご飯（二合）</span><span class="leader"></span><span>千九百八十円<small class="num">1,980円</small></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="seats-band" id="seats" aria-labelledby="seats-t">
+  <section class="seats-band" id="seats" aria-labelledby="seats-t">
     <img loading="lazy" src="kuyuri-counter.jpg" width="2000" height="1333" alt="間接照明に照らされた白木のカウンター席">
-    <div class="wrap">
-      <h2 id="seats-t" style="margin:0 0 32px;font-size:clamp(24px,2.6vw,30px);letter-spacing:.4em">お席</h2>
+    <div class="wrap sec">
+      <h2 id="seats-t">お席<small>二十四席</small></h2>
       <div class="seats">
         <div><h3>カウンター 八席</h3><p>焼き場の目の前のお席です。おひとりさまや、おふたりでの記念日に。</p></div>
         <div><h3>テーブル 十六席</h3><p>四名さま掛けが四卓。つなげて最大八名さままでご利用いただけます。</p></div>
       </div>
     </div>
-  </div>
+  </section>
 
   <section id="howto" aria-labelledby="howto-t">
     <div class="wrap sec">
@@ -299,8 +355,27 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
       <div class="howto">
         <div><h3>ネットのご予約</h3><p>ページ上部の空席状況から、日時・人数・お献立を選んでお申し込みください。確認のメールがすぐに届きます。</p></div>
         <div><h3>満席のとき</h3><p>キャンセル待ちにご登録いただくと、お席が空いたときにメールでお知らせいたします。</p></div>
-        <div><h3>お電話・LINE</h3><p>当日のご予約や七名さま以上のご相談は、お電話かLINEにて承ります。<br><a href="#reserve">空席状況を見る</a></p></div>
+        <div id="cancel"><h3>キャンセルについて</h3><p>前日までのご連絡は無料です。当日のキャンセル、およびご連絡のないキャンセルは、お献立料金の100%を頂戴いたします。ご来店が15分以上遅れる場合は、お電話でお知らせください。</p></div>
+        <div><h3>お電話・LINE</h3><p>ご来店直前のご予約や七名さま以上のご相談は、お電話かLINEにて承ります。</p>
+          <div class="contact-btns"><button type="button" data-contact="tel">電話をかける</button><button type="button" data-contact="line">LINEで相談</button></div>
+          <p><a href="#reserve">空席状況を見る</a></p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0" aria-labelledby="faq-t">
+    <div class="wrap sec">
+      <h2 id="faq-t">よくある質問<small>ご案内</small></h2>
+      <div class="faq">
+  <h3 class="faq-cat">予約</h3>
+  <details class="faq-item"><summary>当日の予約はできますか？</summary><p>はい、空席状況から本日のお時間もお選びいただけます。ご来店の直前は、お電話のほうが確実です。</p></details>
+  <details class="faq-item"><summary>キャンセル料はかかりますか？</summary><p>前日までのご連絡は無料です。当日のキャンセル、およびご連絡のないキャンセルは、お献立料金の100%を頂戴いたします。</p></details>
+  <h3 class="faq-cat">食事・アレルギー</h3>
+  <details class="faq-item"><summary>苦手な食材やアレルギーに対応してもらえますか？</summary><p>はい、ご予約の際にお知らせください。内容に合わせてお献立を調整いたします。同じ調理場で扱う食材もあるため、完全に取り除けない場合はご予約時にご相談させてください。</p></details>
+  <h3 class="faq-cat">席・お店</h3>
+  <details class="faq-item"><summary>子ども連れでも利用できますか？</summary><p>はい、テーブル席でお受けしています。お子様用のお献立はございませんので、取り分け用の器をご用意いたします。</p></details>
+  <details class="faq-item"><summary>駐車場はありますか？</summary><p>専用の駐車場はございません。あかね町駅 東口から徒歩三分ですので、電車でのご来店をおすすめしています。</p></details>
+</div>
     </div>
   </section>
 
@@ -326,13 +401,15 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   <p>炭と旬の店 くゆり（架空店舗）｜制作実績用デモサイト<br>空席表示は、制作者が開発した<a href="https://alicia0901.github.io/portfolio/project.html?id=inshokuten">飲食店予約システム</a>との連携イメージです<br>写真：AI生成イメージ｜制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></p>
 </footer>
 
+<div class="sp-bar" id="spBar"><a href="#reserve">空席を見て予約</a><button type="button" data-contact="tel">電話</button></div>
+
 <dialog id="dlg" aria-labelledby="dlg-t">
   <div class="dlg">
     <h2 id="dlg-t"></h2>
     <dl></dl>
     <p class="dlg-note"></p>
     <div class="btns">
-      <a href="https://alicia0901.github.io/portfolio/project.html?id=inshokuten">予約システムを見る</a>
+      <a class="sys-link" href="https://alicia0901.github.io/portfolio/project.html?id=inshokuten">予約システムを見る</a>
       <button type="button" data-close>閉じる</button>
     </div>
   </div>
@@ -406,6 +483,31 @@ function renderSlots(){
     li.appendChild(b); slotsEl.appendChild(li);
   });
 }
+/* 選んだ日・時間で選べないお献立を止める
+   ・閉店（23:00）までにご滞在時間が収まらないもの
+   ・「二日前までのご予約」のお献立を、二日前を過ぎて選ぶ場合 */
+const CLOSE = 23 * 60;
+const courseSel = document.getElementById("rsvCourse");
+const courseNote = document.querySelector(".course-note");
+const BASE_TEXT = [...courseSel.options].map((o) => o.textContent);
+function daysAhead(d){ const t = new Date(); t.setHours(12,0,0,0); return Math.round((d - t) / 864e5); }
+function updateCourses(){
+  const d = dayDate(state.day);
+  const [h, m] = state.time.split(":").map(Number);
+  const start = h * 60 + m;
+  const notes = [];
+  [...courseSel.options].forEach((o, i) => {
+    const tooLate = start + Number(o.dataset.min) > CLOSE;
+    const tooSoon = o.dataset.advance && daysAhead(d) < Number(o.dataset.advance);
+    o.disabled = Boolean(tooLate || tooSoon);
+    o.textContent = BASE_TEXT[i] + (tooSoon ? "（二日前まで）" : tooLate ? "（この時間は不可）" : "");
+    if (tooSoon) notes.push(`${BASE_TEXT[i]}は、二日前までのご予約です。`);
+    else if (tooLate) notes.push(`${BASE_TEXT[i]}はご滞在${o.value.match(/（(.+)）/)[1]}のため、${state.time}からはお受けできません（閉店23:00）。`);
+  });
+  if (courseSel.selectedOptions[0].disabled) courseSel.value = [...courseSel.options].find((o) => !o.disabled).value;
+  courseNote.textContent = notes.join(" ");
+  courseNote.hidden = notes.length === 0;
+}
 function showPicker(){
   const d = dayDate(state.day);
   const full = state.left === 0;
@@ -413,28 +515,97 @@ function showPicker(){
   chosen.textContent = `${label(d)} ${state.time}〜` + (full ? "　満席" : "");
   go.textContent = full ? "キャンセル待ちに登録" : "ご予約に進む";
   go.classList.toggle("wait", full);
+  updateCourses();
+  updatePeople(full);
 }
-go.addEventListener("click", () => {
-  const d = dayDate(state.day);
-  const full = state.left === 0;
-  dlg.querySelector("h2").textContent = full ? "キャンセル待ちのご登録内容" : "ご予約内容の確認";
+/* 残りの席より多い人数は選べないようにする（満席のキャンセル待ちは全員選べる） */
+const peopleSel = document.getElementById("rsvPeople");
+function updatePeople(full){
+  let over = false;
+  [...peopleSel.options].forEach((o) => {
+    const n = parseInt(o.textContent, 10);
+    o.disabled = !full && n > state.left;
+  });
+  if (peopleSel.selectedOptions[0].disabled){
+    peopleSel.value = [...peopleSel.options].filter((o) => !o.disabled).pop().value;
+    over = true;
+  }
+  const cap = !full && state.left < 6 ? `この時間は残り${state.left}席のため、${state.left}名さままでお選びいただけます。` : "";
+  const extra = courseNote.textContent ? courseNote.textContent + " " : "";
+  courseNote.textContent = extra + cap + (over ? "人数を変更しました。" : "");
+  courseNote.hidden = !courseNote.textContent;
+}
+function openDialog(title, rows, note, showSystemLink){
+  dlg.querySelector("h2").textContent = title;
   const dl = dlg.querySelector("dl");
   dl.replaceChildren();
-  [
-    ["日時", `${label(d)} ${state.time}〜`],
-    ["人数", document.getElementById("rsvPeople").value],
-    ["お献立", document.getElementById("rsvCourse").value]
-  ].forEach(([k, v]) => {
+  rows.forEach(([k, v]) => {
     const dt = document.createElement("dt"); dt.textContent = k;
     const dd = document.createElement("dd"); dd.textContent = v;
     dl.append(dt, dd);
   });
-  dlg.querySelector(".dlg-note").textContent = full
-    ? "デモのため登録はされません。実際のシステムでは、お席が空いたときに自動でメールが届きます。"
-    : "デモのため予約は確定しません。実際のシステムでは、ご予約の受付・確認メール・店舗カレンダーへの登録までが自動で行われます。";
+  dl.hidden = rows.length === 0;
+  dlg.querySelector(".dlg-note").textContent = note;
+  dlg.querySelector(".sys-link").hidden = !showSystemLink;
   dlg.showModal();
+}
+go.addEventListener("click", () => {
+  const d = dayDate(state.day);
+  const full = state.left === 0;
+  openDialog(
+    full ? "キャンセル待ちのご登録内容" : "ご予約内容の確認",
+    [
+      ["日時", `${label(d)} ${state.time}〜`],
+      ["人数", document.getElementById("rsvPeople").value],
+      ["お献立", document.getElementById("rsvCourse").value],
+      ...(full ? [] : [["キャンセル", "前日まで無料／当日・ご連絡なしは100%"]])
+    ],
+    full
+      ? "デモのため登録はされません。実際のシステムでは、お席が空いたときに自動でメールが届きます。"
+      : "デモのため予約は確定しません。実際のシステムでは、キャンセル規定への同意のうえで、ご予約の受付・確認メール・店舗カレンダーへの登録までが自動で行われます。",
+    true
+  );
+});
+
+/* 電話・LINEボタン。架空店舗なので発信や友だち追加はせず、実際の動きを説明する */
+document.querySelectorAll("[data-contact]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const tel = b.dataset.contact === "tel";
+    openDialog(
+      tel ? "お電話" : "LINEでのご相談",
+      [],
+      tel
+        ? "架空店舗のデモのため、発信はしません。実際のサイトでは、スマホでこのボタンを押すとお店に電話がかかります。"
+        : "架空店舗のデモのため、LINEは開きません。実際のサイトでは、お店のLINE公式アカウントの友だち追加画面が開きます。",
+      false
+    );
+  });
+});
+
+/* スマホ用の目次 */
+const navToggle = document.querySelector(".nav-toggle");
+const headNav = document.getElementById("headNav");
+function setNav(open){
+  headNav.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+navToggle.addEventListener("click", () => setNav(!headNav.classList.contains("open")));
+headNav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && headNav.classList.contains("open")){ setNav(false); navToggle.focus(); }
 });
 dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close(); });
+/* スマホの予約の帯：空席ボードが見えている間と、ページ最下部では隠す */
+const spBar = document.getElementById("spBar");
+if ("IntersectionObserver" in window){
+  const seen = new Set();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    spBar.classList.toggle("hide", seen.size > 0);
+  });
+  io.observe(document.getElementById("reserve"));
+  io.observe(document.querySelector("footer"));
+}
 renderDays(); renderSlots();
 </script>
 </body>
