@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あかね工務店｜あかね町のリフォーム・修繕のご相談（制作デモ）</title>
+<meta name="description" content="キッチン・浴室の入れ替えから床のきしみ一か所まで。費用の目安をその場で調べて、そのまま無料相談を申し込めます。※制作実績用の架空の会社のデモサイトです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --paper:#F4EFE4;      /* 生成りの紙 */
+  --paper-2:#FBF8F1;
+  --ink:#26323B;        /* ブルーグレー（濃） */
+  --slate:#4E6472;      /* ブルーグレー */
+  --muted:#55626B;      /* 紙の上で約5.5:1 */
+  --oak:#C8955A;        /* オーク（塗り用） */
+  --oak-ink:#8A5A26;    /* オーク（文字用。紙の上で約5:1） */
+  --oak-soft:#EAD7BB;
+  --shu:#D0472D;        /* 墨つぼの朱（線・塗り用） */
+  --shu-ink:#B13A22;    /* 朱（文字用。紙の上で約5.2:1） */
+  --rule:rgba(38,50,59,.18);
+  --grid:rgba(78,100,114,.09);
+  --grid-major:rgba(78,100,114,.16);
+  --night:#EDE7DA;      /* 濃い面の上の文字 */
+  --night-muted:#B9C3CA;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3{font-weight:700;line-height:1.45;word-break:auto-phrase;text-wrap:balance}
+:focus-visible{outline:3px solid var(--shu);outline-offset:3px;border-radius:2px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.nw{display:inline-block}
+.mono{font-family:var(--mono);letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-bar{background:var(--ink);color:var(--night);font-size:11.5px;line-height:1.6;padding:7px 16px;text-align:center}
+.demo-bar a{color:#fff}
+/* 方眼紙 */
+.grid-bg{background-color:var(--paper);background-image:
+  linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+
+/* reveal（JSが動くときだけ隠す） */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+html.js.show-all .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:30;background:rgba(244,239,228,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-head.scrolled{border-bottom-color:var(--rule)}
+.head-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(20px,4vw,48px)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-size:20px;font-weight:900;letter-spacing:.14em;line-height:1.2}
+.logo small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:500;line-height:1.3}
+.head-nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:500}
+.head-nav a{text-decoration:none}
+.head-nav a:not(.cta):hover{color:var(--shu-ink)}
+.head-nav .cta{background:var(--shu-ink);color:#fff;padding:9px 18px;border-radius:3px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.head-nav .cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.nav-toggle{display:none;border:1.5px solid var(--ink);background:var(--paper-2);padding:6px 14px;border-radius:3px;font-size:13px;font-weight:700;cursor:pointer}
+@media (max-width:920px){
+  .nav-toggle{display:block}
+  .head-nav{display:none;position:absolute;top:calc(100% + 6px);right:clamp(20px,4vw,48px);flex-direction:column;align-items:stretch;gap:0;min-width:210px;padding:8px;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 rgba(38,50,59,.18)}
+  .head-nav.open{display:flex}
+  .head-nav a{padding:11px 14px}
+  .head-nav .cta{margin-top:6px;text-align:center;box-shadow:none}
+}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:15.5px;padding:15px 26px;border-radius:3px;border:2px solid var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn.primary{background:var(--shu-ink);border-color:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:var(--paper-2);box-shadow:4px 4px 0 var(--oak)}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn.primary:hover{box-shadow:6px 6px 0 var(--ink)}
+.btn.ghost:hover{box-shadow:6px 6px 0 var(--oak)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn .arr{font-family:var(--mono);transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+@media (prefers-reduced-motion: reduce){.btn,.btn .arr{transition:none}.btn:hover,.btn:hover .arr{transform:none}}
+
+/* hero */
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,104px);border-bottom:1.5px solid var(--ink)}
+.hero-in{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(24px,4vw,60px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:5px 12px;border:1.5px solid var(--ink);background:var(--paper-2);font-size:13px;font-weight:700;letter-spacing:.08em}
+.eyebrow i{width:9px;height:9px;background:var(--shu);display:block}
+.hero h1{position:relative;z-index:0;margin:0 0 22px;font-size:clamp(30px,4.1vw,52px);font-weight:900;letter-spacing:.04em;line-height:1.42}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.24em;background:var(--shu);opacity:.32;transform-origin:left;transform:scaleX(0);animation:snap .5s cubic-bezier(.7,0,.2,1) 2.3s forwards;z-index:-1}
+@keyframes snap{to{transform:scaleX(1)}}
+.hero .lead{margin:0 0 30px;max-width:30em;color:var(--muted)}
+.promises-mini{display:flex;flex-wrap:wrap;gap:8px 18px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;font-weight:700}
+.promises-mini li{display:flex;align-items:center;gap:7px}
+.promises-mini li::before{content:"";width:14px;height:8px;border-left:2.5px solid var(--shu);border-bottom:2.5px solid var(--shu);transform:rotate(-45deg) translateY(-3px)}
+.fv-art{position:relative}
+.fv-art svg{width:100%;height:auto;filter:drop-shadow(10px 12px 0 rgba(38,50,59,.12))}
+.ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+.ln.thin{stroke-width:1.2;stroke:var(--slate)}
+.ln.dim{stroke-width:1.2;stroke:var(--shu-ink)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wipe{transform:translateX(-760px);animation:wipe 1.7s cubic-bezier(.5,0,.25,1) 2.5s forwards}
+@keyframes wipe{to{transform:none}}
+.fadein{opacity:0;animation:fade .7s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fade{to{opacity:1}}
+.gl-line{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:snap .45s cubic-bezier(.7,0,.2,1) 2s forwards,twang .5s ease-out 2.45s}
+@keyframes twang{0%{transform:scaleX(1) translateY(0)}20%{transform:scaleX(1) translateY(-3px)}45%{transform:scaleX(1) translateY(2px)}70%{transform:scaleX(1) translateY(-1px)}100%{transform:scaleX(1) translateY(0)}}
+.glow{opacity:0;animation:fade .8s ease 4s forwards,glow 3.5s ease-in-out 4.8s infinite alternate}
+@keyframes glow{from{opacity:1}to{opacity:.55}}
+.leaf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out 4s infinite alternate}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.callout{opacity:0;animation:pop .5s cubic-bezier(.2,.8,.3,1.3) forwards;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .ln,.wipe,.fadein,.gl-line,.glow,.leaf,.callout,.hero h1 .u::after{animation:none}
+  .ln{stroke-dashoffset:0}.wipe,.gl-line,.callout,.hero h1 .u::after{transform:none}
+  .fadein,.glow,.callout{opacity:1}
+}
+@media (max-width:880px){.hero-in{grid-template-columns:1fr}.fv-art{max-width:560px;width:100%;margin-inline:auto}}
+
+/* section */
+section{padding:clamp(76px,10vw,132px) 0;scroll-margin-top:64px;position:relative}
+.sec-head{margin-bottom:clamp(32px,5vw,56px);max-width:44em}
+.sheet{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--shu-ink);letter-spacing:.08em}
+.sheet::after{content:"";flex:0 1 120px;height:9px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.sec-head h2{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:900;letter-spacing:.05em}
+.sec-head p{margin:16px 0 0;color:var(--muted)}
+.paper2{background:var(--paper-2);border-block:1.5px solid var(--ink)}
+.night{background:var(--ink);color:var(--night);background-image:linear-gradient(rgba(237,231,218,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(237,231,218,.06) 1px,transparent 1px);background-size:24px 24px}
+.night .sec-head p{color:var(--night-muted)}
+.night .sheet{color:#F08C72}
+
+/* worries */
+.worries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.worry{width:100%;height:100%;display:grid;grid-template-columns:52px 1fr 26px;gap:14px;align-items:center;text-align:left;padding:18px 18px 18px 16px;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:3px;cursor:pointer;font-weight:700;font-size:15.5px;line-height:1.6;transition:transform .2s,box-shadow .2s,background-color .2s}
+.worry:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--oak)}
+.worry svg{width:48px;height:48px;color:var(--slate)}
+.worry .box{width:24px;height:24px;border:2px solid var(--ink);border-radius:2px;position:relative;background:#fff}
+.worry[aria-pressed="true"]{background:#FFF4EC;box-shadow:5px 5px 0 var(--shu)}
+.worry[aria-pressed="true"] svg{color:var(--shu-ink)}
+.worry[aria-pressed="true"] .box{background:var(--shu-ink);border-color:var(--shu-ink)}
+.worry[aria-pressed="true"] .box::after{content:"";position:absolute;left:6px;top:2px;width:7px;height:12px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(40deg)}
+.worry-result{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px;min-height:52px;font-weight:700}
+.worry-result .link{background:none;border:0;border-bottom:2px solid var(--shu);padding:2px 0;cursor:pointer;font-weight:700;color:var(--shu-ink)}
+@media (prefers-reduced-motion: reduce){.worry{transition:none}.worry:hover{transform:none}}
+@media (max-width:900px){.worries{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.worries{grid-template-columns:1fr}}
+
+/* promises */
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,32px);margin:0;padding:0;list-style:none}
+.promise{position:relative;padding:30px 26px 30px;border:1.5px solid rgba(237,231,218,.5)}
+.promise::before,.promise::after{content:"";position:absolute;width:16px;height:16px;border-color:#F08C72;border-style:solid;transition:width .3s,height .3s}
+.promise::before{top:-6px;left:-6px;border-width:2px 0 0 2px}
+.promise::after{bottom:-6px;right:-6px;border-width:0 2px 2px 0}
+.promise:hover::before,.promise:hover::after{width:34px;height:34px}
+.promise .no{display:flex;align-items:baseline;gap:10px;margin:0 0 18px;font-family:var(--mono);color:var(--oak);font-size:13px;font-weight:700}
+.promise .no b{font-size:48px;line-height:1;color:#E5B97F}
+.promise svg{position:absolute;top:26px;right:22px;width:56px;height:56px;color:var(--night-muted)}
+.promise h3{margin:0 0 14px;font-size:20px;letter-spacing:.04em}
+.promise p{margin:0;color:var(--night-muted);font-size:15px}
+@media (max-width:900px){.promises{grid-template-columns:1fr}}
+
+/* flow */
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin:0;padding:0;list-style:none}
+.flow::before{content:"";position:absolute;left:0;right:0;top:15px;height:1.5px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.6,.1,.2,1)}
+.flow.in::before,html.js.show-all .flow::before,html:not(.js) .flow::before{transform:none}
+.flow li{position:relative;padding-top:52px}
+.flow li::before{content:"";position:absolute;top:4px;left:0;width:22px;height:22px;background:var(--paper);border:2px solid var(--ink);transform:rotate(45deg)}
+.flow li:last-child::before{background:var(--shu)}
+.flow .step{display:block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--shu-ink);letter-spacing:.08em}
+.flow h3{margin:2px 0 8px;font-size:18px}
+.flow .dur{display:inline-block;margin:0 0 10px;padding:1px 10px;border:1.5px solid var(--oak);font-size:12.5px;font-weight:700;color:var(--oak-ink);background:var(--paper-2)}
+.flow p{margin:0;font-size:14.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.flow::before{transform:none;transition:none}}
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow::before{left:11px;right:auto;top:0;bottom:0;width:1.5px;height:auto;transform-origin:top;transform:scaleY(0)}
+  .flow li{padding:0 0 30px 52px}
+  .flow li::before{top:6px}
+}
+
+/* before / after */
+.ba-wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,52px);align-items:center}
+.ba{position:relative;display:grid;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:#ddd;box-shadow:8px 8px 0 rgba(38,50,59,.14);user-select:none;-webkit-user-select:none}
+.ba > svg,.ba .after{grid-area:1/1;width:100%;height:auto}
+.ba .after{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .after svg{width:100%;height:auto}
+.ba .tag{position:absolute;top:12px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--ink);color:#fff;pointer-events:none}
+.ba .tag.l{left:12px}
+.ba .tag.r{right:12px;background:var(--shu-ink)}
+.ba .img-note{position:absolute;bottom:10px;right:12px;padding:2px 8px;font-size:11.5px;font-weight:700;background:rgba(251,248,241,.92);color:var(--ink);border:1px solid var(--rule);pointer-events:none}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:0;pointer-events:none}
+.ba .handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(38,50,59,.35)}
+.ba .knob{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--shu-ink);border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:grid;place-items:center;color:#fff;font-family:var(--mono);font-weight:700;font-size:15px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.ba input:focus-visible ~ .handle .knob{outline:3px solid var(--ink);outline-offset:3px}
+.ba-text h3{margin:0 0 6px;font-size:15px;font-family:var(--mono);color:var(--shu-ink)}
+.ba-text h3 + p{margin:0 0 20px}
+.ba-text p{color:var(--muted);font-size:15px}
+.ba-text .how{margin:18px 0 0;padding:12px 14px;border-left:3px solid var(--oak);background:var(--paper-2);font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){.ba-wrap{grid-template-columns:1fr}}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:3px;padding:clamp(18px,3vw,32px)}
+.step-t{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:16px}
+.step-t i{font-style:normal;font-family:var(--mono);font-size:12px;width:28px;height:28px;display:grid;place-items:center;background:var(--ink);color:#fff;border-radius:2px}
+.step-t small{font-weight:500;color:var(--muted);font-size:12.5px}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:30px}
+.place{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.4;text-align:center;transition:border-color .2s,background-color .2s,transform .2s}
+.place svg{width:40px;height:40px;color:var(--slate)}
+.place:hover{border-color:var(--ink);transform:translateY(-2px)}
+.place[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.place[aria-pressed="true"] svg{color:#E5B97F}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:30px}
+.grade{padding:12px 8px;background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.45;transition:border-color .2s}
+.grade small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+.grade:hover{border-color:var(--ink)}
+.grade[aria-pressed="true"]{background:var(--oak-soft);border-color:var(--oak-ink);box-shadow:inset 0 0 0 1.5px var(--oak-ink)}
+.grade[aria-pressed="true"] small{color:#5C3F1C}
+.sizebox{margin-bottom:30px}
+.sizebox .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.sizebox label{font-weight:700;font-size:14.5px}
+.sizebox output{font-family:var(--mono);font-weight:700;font-size:26px;color:var(--oak-ink)}
+.sizebox output small{font-family:var(--gothic);font-size:14px;margin-left:3px}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin:0}
+.range::-webkit-slider-runnable-track{height:8px;border-radius:0;background:linear-gradient(90deg,var(--oak) var(--v,30%),#E2DACB var(--v,30%));border:1px solid var(--ink)}
+.range::-moz-range-track{height:8px;background:#E2DACB;border:1px solid var(--ink)}
+.range::-moz-range-progress{height:8px;background:var(--oak)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;background:var(--shu-ink);border:3px solid #fff;border-radius:2px;box-shadow:0 0 0 1.5px var(--ink);transform:rotate(45deg)}
+.range::-moz-range-thumb{width:20px;height:20px;background:var(--shu-ink);border:3px solid #fff;border-radius:2px;box-shadow:0 0 0 1.5px var(--ink)}
+.range:focus-visible{outline:3px solid var(--shu);outline-offset:4px}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.size-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 14px;background:var(--paper);border:1.5px solid var(--rule);border-radius:3px;cursor:pointer;font-size:14.5px;font-weight:500;line-height:1.5;transition:border-color .2s}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){border-color:var(--shu-ink);background:#FFF4EC}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--shu-ink);cursor:pointer}
+.opt .add{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.memo-t{margin:14px 0 0;font-size:13px;color:var(--muted)}
+
+.result{position:sticky;top:84px;background:var(--ink);color:var(--night);border-radius:3px;padding:clamp(20px,3vw,30px);background-image:linear-gradient(rgba(237,231,218,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(237,231,218,.06) 1px,transparent 1px);background-size:20px 20px;box-shadow:8px 8px 0 var(--oak)}
+.result .k{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--night-muted)}
+.result .k span{font-size:11.5px;padding:1px 8px;border:1px solid #F08C72;color:#F6A893}
+.result .what{margin:0 0 6px;font-size:15px;font-weight:700}
+.num{margin:0;font-family:var(--mono);font-weight:700;line-height:1.15;color:#F2CB94;font-size:clamp(34px,4.4vw,48px);letter-spacing:-.01em;white-space:nowrap}
+.num small{font-family:var(--gothic);font-size:.42em;font-weight:700;margin-left:2px;color:var(--night)}
+.num .tilde{margin:0 .12em;color:var(--night)}
+.dimbar{position:relative;margin:22px 0 6px;height:34px}
+.dimbar .track{position:absolute;left:0;right:0;top:20px;height:1px;background:rgba(237,231,218,.35)}
+.dimbar .band{position:absolute;top:12px;height:17px;background:rgba(242,203,148,.22);border-left:2px solid #F2CB94;border-right:2px solid #F2CB94;transition:left .5s cubic-bezier(.3,.7,.2,1),width .5s cubic-bezier(.3,.7,.2,1)}
+.dimbar .band::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:#F2CB94}
+.dimbar .scale{display:flex;justify-content:space-between;position:absolute;left:0;right:0;top:-6px;font-family:var(--mono);font-size:11px;color:var(--night-muted)}
+@media (prefers-reduced-motion: reduce){.dimbar .band{transition:none}}
+.days{margin:12px 0 18px;font-size:14.5px}
+.days b{font-family:var(--mono);font-size:20px;color:#fff;margin:0 2px}
+.bd{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:16px}
+.bd caption{text-align:left;font-weight:700;font-size:13px;color:var(--night-muted);padding-bottom:6px}
+.bd td{padding:8px 0;border-top:1px dashed rgba(237,231,218,.28);vertical-align:top}
+.bd td:last-child{text-align:right;font-family:var(--mono);white-space:nowrap;padding-left:12px}
+.bd tr.total td{border-top:1.5px solid rgba(237,231,218,.6);font-weight:700}
+.result .note{margin:0 0 18px;padding:10px 12px;background:rgba(0,0,0,.22);border-left:3px solid #F08C72;font-size:12.5px;line-height:1.75;color:var(--night)}
+.result .btn{width:100%;border-color:#fff;box-shadow:4px 4px 0 rgba(255,255,255,.85)}
+.result .btn:hover{box-shadow:6px 6px 0 #fff}
+@media (max-width:900px){.sim{grid-template-columns:1fr}.result{position:relative;top:0}}
+@media (max-width:560px){.places{grid-template-columns:1fr 1fr}.grades{grid-template-columns:1fr}.grade{text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.grade small{margin:0}}
+
+/* consult */
+.consult{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(20px,3vw,36px);align-items:start}
+.panel h3{margin:0 0 14px;font-size:17px}
+.attach{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.attach input{width:20px;height:20px;margin:0;accent-color:var(--shu-ink)}
+.csum{padding:14px 16px;border:1.5px dashed var(--oak-ink);background:var(--paper);font-size:14.5px;line-height:1.8;transition:background-color .6s}
+.csum.flash{background:#FDE7D9}
+.csum.off{opacity:.6}
+.csum b{font-family:var(--mono)}
+.csum .chg{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--shu-ink)}
+.field{display:block;margin:22px 0 6px;font-weight:700;font-size:14.5px}
+textarea{width:100%;padding:12px 14px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;font-size:15px;line-height:1.7;resize:vertical}
+textarea::placeholder{color:#6E7880}
+.cands{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cday{border:1.5px solid var(--rule);background:var(--paper);border-radius:3px;padding:10px 8px 8px}
+.cday .d{margin:0 0 6px;font-weight:700;font-size:14px;text-align:center;line-height:1.3}
+.cday .d small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
+.cday.sat .d{color:#2F5E86}
+.slot{display:block;width:100%;margin-top:5px;padding:7px 4px;border:1.5px solid var(--rule);background:var(--paper-2);border-radius:2px;cursor:pointer;font-family:var(--mono);font-size:13px;font-weight:700;line-height:1.3;transition:border-color .2s,background-color .2s}
+.slot:hover{border-color:var(--ink)}
+.slot[aria-pressed="true"]{background:var(--shu-ink);border-color:var(--shu-ink);color:#fff}
+.slot .ord{font-family:var(--gothic);font-size:11px;margin-left:4px}
+.picked{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.picked li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-left:4px solid var(--shu);background:var(--paper);font-size:14.5px}
+.picked li b{color:var(--shu-ink);margin-right:8px;font-size:13px}
+.picked button{border:1.5px solid var(--rule);background:var(--paper-2);padding:3px 12px;border-radius:2px;cursor:pointer;font-size:13px;font-weight:700}
+.picked button:hover{border-color:var(--ink)}
+.picked .empty{border-left-color:var(--rule);color:var(--muted)}
+.cand-live{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted);min-height:1.8em}
+.cand-live.warn{color:var(--shu-ink)}
+.c-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding:20px 22px;border:1.5px solid var(--ink);background:var(--paper-2)}
+.c-foot p{margin:0;font-size:13.5px;color:var(--muted);max-width:38em}
+.go{border:2px solid var(--ink);background:var(--shu-ink);color:#fff;padding:15px 28px;border-radius:3px;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s,opacity .2s}
+.go:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+@media (max-width:1000px){.consult{grid-template-columns:1fr}}
+@media (max-width:640px){.cands{grid-template-columns:1fr 1fr}.go{width:100%}}
+
+/* faq */
+.faq{max-width:820px;border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:20px 4px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-family:var(--mono);color:var(--shu-ink)}
+.faq summary::after{content:"";width:14px;height:14px;margin-top:6px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-4px,-4px)}
+.faq details p{margin:0 4px 22px 34px;color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion: reduce){.faq summary::after{transition:none}}
+
+/* company */
+.company{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,56px);align-items:start}
+.tblock{margin:0;border:2px solid var(--ink);background:var(--paper-2)}
+.tblock div{display:grid;grid-template-columns:8.5em 1fr;border-bottom:1px solid var(--ink)}
+.tblock div:last-child{border-bottom:0}
+.tblock dt{padding:12px 14px;border-right:1px solid var(--ink);font-size:13px;font-weight:700;line-height:1.5}
+.tblock dt small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.tblock dd{margin:0;padding:12px 16px;font-size:15px;line-height:1.7}
+.tblock .name dd{font-size:19px;font-weight:900;letter-spacing:.1em}
+.tel-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.map{position:relative;border:2px solid var(--ink);background:var(--paper-2)}
+.map svg{width:100%;height:auto}
+.map .img-note{position:absolute;right:10px;bottom:8px;font-size:11.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:13.5px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:18px;height:18px;display:block}
+.legend .a i{background:rgba(200,149,90,.3);border:1.5px solid var(--oak-ink);border-radius:50%}
+.legend .b i{border:1.5px dashed var(--slate);border-radius:50%}
+.area-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){.company{grid-template-columns:1fr}}
+@media (max-width:480px){.tblock div{grid-template-columns:6.2em 1fr}.tblock dt{padding:10px}.tblock dd{padding:10px 12px;font-size:14.5px}}
+
+footer{padding:48px 0 56px;text-align:center;font-size:12.5px;color:var(--night-muted);background:var(--ink);line-height:2.1}
+footer a{color:#fff}
+footer .flogo{font-size:18px;font-weight:900;letter-spacing:.14em;color:var(--night);margin:0 0 10px}
+
+/* dialog */
+dialog{border:2px solid var(--ink);border-radius:4px;padding:0;max-width:500px;width:calc(100% - 32px);color:var(--ink);background:var(--paper-2);box-shadow:10px 10px 0 rgba(38,50,59,.35)}
+dialog::backdrop{background:rgba(38,50,59,.55)}
+.dlg{padding:28px 26px 24px}
+.dlg .sheet{margin-bottom:8px}
+.dlg h2{font-size:20px;margin:0 0 16px}
+.dlg dl{display:grid;grid-template-columns:6.5em 1fr;gap:8px 12px;margin:0 0 18px;font-size:14px;line-height:1.7}
+.dlg dt{color:var(--muted);font-weight:700}
+.dlg dd{margin:0;overflow-wrap:anywhere}
+.dlg .note{margin:0 0 20px;padding:12px 14px;background:var(--paper);border-left:3px solid var(--shu);font-size:13.5px;color:var(--ink);line-height:1.85}
+.dlg button{width:100%;padding:13px;border-radius:3px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+@media (max-width:420px){.dlg{padding:24px 18px 20px}.dlg dl{grid-template-columns:5.5em 1fr}}
+</style>
+</head>
+<body>
+
+<!-- アイコン（すべてコード描画） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="tileOld" width="25" height="23.5" patternUnits="userSpaceOnUse"><rect width="25" height="23.5" fill="#EDE5D0"/><path d="M0 .5H25M.5 0V23.5" stroke="#CDBF9F" stroke-width="1.4"/></pattern>
+    <pattern id="tileNew" width="64" height="30" patternUnits="userSpaceOnUse"><rect width="64" height="30" fill="#FBF9F4"/><path d="M0 .5H64M.5 0V15M32 15V30M0 15H64" stroke="#E4DED2" stroke-width="1.2"/></pattern>
+    <pattern id="lino" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#C9B58F"/><rect width="20" height="20" fill="#BCA67C"/><rect x="20" y="20" width="20" height="20" fill="#BCA67C"/></pattern>
+    <pattern id="planks" width="180" height="70" patternUnits="userSpaceOnUse"><rect width="180" height="70" fill="#C8955A"/><rect y="17.5" width="180" height="17.5" fill="#C08C52"/><rect y="52.5" width="180" height="17.5" fill="#CC9C62"/><path d="M0 17.5H180M0 35H180M0 52.5H180M60 0V17.5M140 17.5V35M30 35V52.5M110 52.5V70" stroke="#A9773F" stroke-width="1.2"/></pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0EA"/><stop offset="1" stop-color="#EEF3F2"/></linearGradient>
+    <linearGradient id="ledGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3B0" stop-opacity="0"/></linearGradient>
+  </defs>
+  <symbol id="i-kitchen" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25h38v16H5z"/><path d="M24 25v16M17 31h3M28 31h3"/><path d="M34 25v-9a4 4 0 0 0-8 0"/><path d="M8 7h16v8H8z"/><path d="M12 15v4M20 15v4"/></g></symbol>
+  <symbol id="i-bath" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h38v6a9 9 0 0 1-9 9H14a9 9 0 0 1-9-9z"/><path d="M10 24V11a4 4 0 0 1 8 0v1"/><path d="M14 39l-2 4M34 39l2 4"/><path d="M26 15c-2-3 2-4 0-7M33 15c-2-3 2-4 0-7"/></g></symbol>
+  <symbol id="i-toilet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h18v13H14z"/><path d="M9 21h30c0 8-6 13-15 13S9 29 9 21z"/><path d="M18 33l-2 9h16l-2-9"/></g></symbol>
+  <symbol id="i-wash" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="16" rx="3"/><path d="M7 26h34l-3 15H10z"/><path d="M24 26v-3h5"/></g></symbol>
+  <symbol id="i-floor" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 41l10-23h20l10 23z"/><path d="M13 41l5-23M24 41V18M35 41l-5-23M8.5 30h31"/><path d="M8 6h32v8"/></g></symbol>
+  <symbol id="i-wall" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22L22 8l17 14v19H5z"/><path d="M17 41V30h10v11"/><path d="M33 6h10v6H33zM38 12v5h-6v6"/></g></symbol>
+  <symbol id="i-rail" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 42h9v-7h9v-7h9v-7h11"/><path d="M6 24L40 8"/><path d="M12 21v-5M34 11v-5"/></g></symbol>
+  <symbol id="i-ask" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h36v24H22l-9 8v-8H6z"/><path d="M19 15a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3.2"/><path d="M24 27v.4"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h32v46H12z"/><path d="M18 15h14M18 23h20M18 31h20M18 39h12"/><path d="M38 15h1M38 39h1"/></g></symbol>
+  <symbol id="i-scope" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M34 34l14 14"/><path d="M16 26l8-7 8 7M19 24v7h10v-7"/></g></symbol>
+  <symbol id="i-tool" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48l20-20"/><path d="M28 28a10 10 0 0 0 13-13l-6 6-5-1-1-5 6-6a10 10 0 0 0-13 13"/><rect x="34" y="34" width="16" height="16" rx="1"/><path d="M34 40h16M39 34v-3M45 34v-3"/></g></symbol>
+</svg>
+
+<div class="demo-bar">制作実績用のデモサイトです。会社・料金・施工例はすべて架空です。制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></div>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="#top" aria-label="あかね工務店 トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="3" fill="#26323B"/><path d="M8 20L20 9l12 11v12H8z" fill="none" stroke="#E5B97F" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 32v-7h6v7" fill="none" stroke="#E5B97F" stroke-width="2.2"/><path d="M4 35h32" stroke="#D0472D" stroke-width="2.4"/></svg>
+      <span><small>リフォーム・修繕</small><b>あかね工務店</b></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="headNav">メニュー</button>
+    <nav class="head-nav" id="headNav" aria-label="ページ内">
+      <a href="#promise">私たちの約束</a><a href="#flow">工事の流れ</a><a href="#case">改装例</a><a href="#sim">費用の目安</a><a href="#company">会社案内</a><a class="cta" href="#consult">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero grid-bg">
+    <div class="wrap hero-in">
+      <div class="copy">
+        <p class="eyebrow"><i aria-hidden="true"></i>あかね町の小さな工務店</p>
+        <h1><span class="nw">暮らしの</span><span class="nw">「直したい」に、</span><br><span class="nw u">正直な図面と</span><span class="nw u">見積もりを。</span></h1>
+        <p class="lead">キッチンやお風呂の入れ替えから、床のきしみ一か所まで。現地をきちんと見て、内訳を一行ずつ書き出したお見積もりをお出しします。</p>
+        <div class="btns">
+          <a class="btn primary" href="#consult">無料で相談する <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#sim">費用の目安を調べる</a>
+        </div>
+        <ul class="promises-mini">
+          <li>相談・現地調査・見積もりは無料</li>
+          <li>見積もり後のお断りも大丈夫</li>
+          <li>小さな修繕もお受けします</li>
+        </ul>
+      </div>
+      <div class="fv-art">
+        <svg viewBox="0 0 640 540" role="img" aria-label="図面の上に線で描かれた二階建ての家に、色が塗られていくイラスト。外壁塗装・内窓・玄関ドアの書き込みがある">
+          <defs>
+            <linearGradient id="wipeG" x1="0" x2="1"><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+            <mask id="paint" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="540"><rect class="wipe" x="0" y="0" width="760" height="540" fill="url(#wipeG)"/></mask>
+            <pattern id="sheetGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#4E6472" stroke-opacity=".12" stroke-width="1"/></pattern>
+            <pattern id="siding" width="10" height="14" patternUnits="userSpaceOnUse"><rect width="10" height="14" fill="#C8955A"/><path d="M0 13.3H10" stroke="#A9773F" stroke-width="1.4"/></pattern>
+          </defs>
+          <!-- 図面の紙 -->
+          <rect x="8" y="8" width="624" height="524" fill="#FBF8F1" stroke="#26323B" stroke-width="2"/>
+          <rect x="24" y="24" width="592" height="492" fill="url(#sheetGrid)"/>
+          <rect class="ln thin" pathLength="1" x="24" y="24" width="592" height="492" style="--d:0s"/>
+          <!-- 方位 -->
+          <g class="fadein" style="--d:.2s"><circle cx="70" cy="70" r="20" fill="none" stroke="#4E6472" stroke-width="1.2"/><path d="M70 52l6 22h-12z" fill="#26323B"/><text x="70" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#26323B">N</text></g>
+
+          <!-- 色（マスクで左から塗られる） -->
+          <g mask="url(#paint)">
+            <path d="M150 410V232L300 128L450 232V410Z" fill="#EFE6D6"/>
+            <path d="M450 410V292L548 312V410Z" fill="url(#siding)"/>
+            <path d="M114 246L300 116L486 246L472 254L300 134L128 254Z" fill="#4E6472"/>
+            <path d="M440 288L556 310L552 320L440 298Z" fill="#4E6472"/>
+            <rect x="270" y="318" width="60" height="92" fill="#B57F45"/>
+            <rect x="180" y="268" width="72" height="62" fill="#D7E4EA"/>
+            <rect x="348" y="268" width="72" height="62" fill="#D7E4EA"/>
+            <circle cx="300" cy="190" r="19" fill="#D7E4EA"/>
+            <rect x="470" y="326" width="56" height="42" fill="#D7E4EA"/>
+            <circle cx="92" cy="316" r="44" fill="#8FA58A"/>
+            <circle cx="70" cy="340" r="26" fill="#7E9779"/>
+            <rect x="256" y="410" width="88" height="8" fill="#B9B2A4"/>
+          </g>
+          <!-- 窓のあかり -->
+          <g class="glow"><rect x="182" y="270" width="68" height="58" fill="#F6DDA6" opacity=".8"/><rect x="472" y="328" width="52" height="38" fill="#F6DDA6" opacity=".8"/></g>
+          <!-- 線画 -->
+          <path class="ln" pathLength="1" style="--d:.3s" d="M114 246L300 116L486 246L472 254L300 134L128 254Z"/>
+          <path class="ln" pathLength="1" style="--d:.6s" d="M150 250V410H450V250"/>
+          <rect class="ln" pathLength="1" style="--d:1s" x="180" y="268" width="72" height="62"/>
+          <path class="ln thin" pathLength="1" style="--d:1.15s" d="M216 268V330M180 299H252"/>
+          <rect class="ln" pathLength="1" style="--d:1.1s" x="348" y="268" width="72" height="62"/>
+          <path class="ln thin" pathLength="1" style="--d:1.25s" d="M384 268V330M348 299H420"/>
+          <circle class="ln" pathLength="1" style="--d:1.2s" cx="300" cy="190" r="19"/>
+          <path class="ln" pathLength="1" style="--d:1.3s" d="M270 410V318H330V410"/>
+          <circle cx="320" cy="366" r="3" fill="#26323B" class="fadein" style="--d:1.6s"/>
+          <path class="ln" pathLength="1" style="--d:1.4s" d="M440 288L556 310L552 320L440 298M450 298V410H548V316"/>
+          <rect class="ln" pathLength="1" style="--d:1.55s" x="470" y="326" width="56" height="42"/>
+          <path class="ln" pathLength="1" style="--d:1.5s" d="M92 410V350"/>
+          <g class="leaf"><circle class="ln" pathLength="1" style="--d:1.55s" cx="92" cy="316" r="44"/><circle class="ln thin" pathLength="1" style="--d:1.7s" cx="70" cy="340" r="26"/></g>
+          <path class="ln thin" pathLength="1" style="--d:1.6s" d="M256 418H344M256 410V418M344 410V418"/>
+          <!-- 寸法線 -->
+          <path class="ln dim" pathLength="1" style="--d:1.8s" d="M150 470H450M150 420V478M450 420V478M144 476L156 464M444 476L456 464"/>
+          <text class="fadein" style="--d:2.2s" x="300" y="462" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#B13A22">9,100</text>
+          <path class="ln dim" pathLength="1" style="--d:1.9s" d="M590 116V410M300 116H598M556 410H598M584 122L596 110M584 416L596 404"/>
+          <text class="fadein" style="--d:2.3s" x="576" y="263" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#B13A22" transform="rotate(-90 576 263)">6,850</text>
+          <!-- 墨つぼの線（GL） -->
+          <path class="gl-line" d="M40 410H600" stroke="#D0472D" stroke-width="2.6"/>
+          <text class="fadein" style="--d:2.3s" x="44" y="402" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#B13A22">GL</text>
+          <!-- 書き込み -->
+          <g class="callout" style="--d:4.1s">
+            <path d="M420 250L470 200H520" fill="none" stroke="#B13A22" stroke-width="1.6"/><circle cx="420" cy="250" r="4" fill="#D0472D"/>
+            <rect x="468" y="178" width="104" height="30" fill="#FBF8F1" stroke="#B13A22" stroke-width="1.6"/>
+            <text x="520" y="199" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-size="17" font-weight="700" fill="#B13A22">外壁塗装</text>
+          </g>
+          <g class="callout" style="--d:4.35s">
+            <path d="M216 290L170 220H120" fill="none" stroke="#B13A22" stroke-width="1.6"/><circle cx="216" cy="290" r="4" fill="#D0472D"/>
+            <rect x="52" y="200" width="122" height="30" fill="#FBF8F1" stroke="#B13A22" stroke-width="1.6"/>
+            <text x="113" y="221" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-size="17" font-weight="700" fill="#B13A22">断熱の内窓</text>
+          </g>
+          <g class="callout" style="--d:4.6s">
+            <path d="M312 340L386 340" fill="none" stroke="#B13A22" stroke-width="1.6"/><circle cx="312" cy="340" r="4" fill="#D0472D"/>
+            <rect x="384" y="325" width="122" height="30" fill="#FBF8F1" stroke="#B13A22" stroke-width="1.6"/>
+            <text x="445" y="346" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-size="17" font-weight="700" fill="#B13A22">玄関ドア交換</text>
+          </g>
+          <!-- 表題欄 -->
+          <g class="fadein" style="--d:.4s">
+            <rect x="404" y="482" width="212" height="34" fill="#FBF8F1" stroke="#26323B" stroke-width="1.4"/>
+            <path d="M500 482V516" stroke="#26323B" stroke-width="1.2"/>
+            <text x="452" y="504" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#26323B">A-01 立面</text>
+            <text x="558" y="504" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#26323B">S=1:100</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="worry" aria-labelledby="worry-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 01 / WORRIES</p><h2 id="worry-t">こんなこと、<span class="nw">気になっていませんか。</span></h2><p>当てはまるものを押してみてください。どこから手をつければいいか、一緒に整理します。</p></div>
+      <ul class="worries rv" id="worries"></ul>
+      <div class="worry-result" aria-live="polite" id="worryResult"></div>
+    </div>
+  </section>
+
+  <section class="night" id="promise" aria-labelledby="promise-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 02 / PROMISE</p><h2 id="promise-t">あかね工務店の、<span class="nw">三つの約束</span></h2><p>大きな工事も小さな修繕も、同じ姿勢でお受けしています。</p></div>
+      <ol class="promises">
+        <li class="promise rv">
+          <svg aria-hidden="true"><use href="#i-list"/></svg>
+          <p class="no">PROMISE<b>01</b></p>
+          <h3>見積もりの内訳を、<span class="nw">一行ずつお見せします</span></h3>
+          <p>「一式」でまとめず、材料・手間・処分費まで項目ごとに書き出します。わからない行があれば、何度でもご説明します。</p>
+        </li>
+        <li class="promise rv">
+          <svg aria-hidden="true"><use href="#i-scope"/></svg>
+          <p class="no">PROMISE<b>02</b></p>
+          <h3>必要のない工事は、<span class="nw">おすすめしません</span></h3>
+          <p>現地で見て、まだ直さなくてよいところは「まだ大丈夫です」とお伝えします。急がない工事は、時期をずらす案もお出しします。</p>
+        </li>
+        <li class="promise rv">
+          <svg aria-hidden="true"><use href="#i-tool"/></svg>
+          <p class="no">PROMISE<b>03</b></p>
+          <h3>引き渡しのあとも、<span class="nw">同じ担当が伺います</span></h3>
+          <p>ご相談から工事、そのあとの点検まで担当が変わりません。気になることがあれば、小さなことでもご連絡ください。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="grid-bg" id="flow" aria-labelledby="flow-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 03 / FLOW</p><h2 id="flow-t">ご相談から、<span class="nw">お引き渡しまで</span></h2><p>お見積もりまでは無料です。内容にご納得いただいてから、工事のお申し込みをお受けします。</p></div>
+      <ol class="flow rv">
+        <li><span class="step">STEP 01</span><h3>ご相談</h3><span class="dur">お電話・このページから</span><p>気になっている場所と、ご予算の感覚をお聞かせください。まだ決まっていなくても大丈夫です。</p></li>
+        <li><span class="step">STEP 02</span><h3>現地調査</h3><span class="dur">1時間ほど</span><p>寸法を測り、床下や配管の状態を確かめます。その場でわかることは、その場でお伝えします。</p></li>
+        <li><span class="step">STEP 03</span><h3>お見積もり・ご提案</h3><span class="dur">内訳つき</span><p>必要に応じて、いくつかの案をお出しします。持ち帰って、ゆっくり比べてください。</p></li>
+        <li><span class="step">STEP 04</span><h3>工事</h3><span class="dur">ご近所へのごあいさつから</span><p>毎日の作業の終わりに、進み具合をお伝えします。住みながらの工事もご相談ください。</p></li>
+        <li><span class="step">STEP 05</span><h3>お引き渡し・点検</h3><span class="dur">そのあとも同じ担当</span><p>仕上がりを一緒に確かめてからお引き渡し。その後も点検に伺います。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="paper2" id="case" aria-labelledby="case-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 04 / BEFORE → AFTER</p><h2 id="case-t">同じ台所が、<span class="nw">こう変わります</span></h2><p>キッチンの入れ替えを例に、改装前と改装後を並べたイメージ図です。境目を左右に動かして比べてみてください。</p></div>
+      <div class="ba-wrap">
+        <div class="ba rv" id="ba" style="--p:50%">
+          <!-- 改装前 -->
+          <svg viewBox="0 0 800 460" role="img" aria-label="改装前のキッチンのイメージ図。こげ茶の吊り戸棚、小さなタイル、丸い換気扇、据え置きのガスコンロ">
+            <rect width="800" height="460" fill="#E4D8BE"/>
+            <rect width="800" height="26" fill="#D6C8A9"/>
+            <rect x="330" y="26" width="200" height="10" fill="#BDB49E"/><rect x="340" y="36" width="180" height="9" rx="4.5" fill="#F4F2E6"/>
+            <!-- 冷蔵庫 -->
+            <rect x="12" y="160" width="78" height="230" rx="6" fill="#E9E2CF" stroke="#A89C80" stroke-width="2"/><path d="M12 236H90M80 180V220M80 252V300" stroke="#A89C80" stroke-width="2"/>
+            <!-- 換気扇 -->
+            <circle cx="180" cy="124" r="42" fill="#CFC6B0" stroke="#9C8E72" stroke-width="3"/>
+            <g stroke="#9C8E72" stroke-width="2"><path d="M146 112H214M142 124H218M146 136H214"/></g>
+            <circle cx="180" cy="124" r="9" fill="#9C8E72"/>
+            <circle cx="160" cy="160" r="9" fill="#8C7A55" opacity=".25"/><circle cx="205" cy="168" r="6" fill="#8C7A55" opacity=".2"/>
+            <!-- 吊り戸棚 -->
+            <rect x="250" y="58" width="350" height="118" fill="#7A5236"/>
+            <g fill="none" stroke="#5B3C27" stroke-width="3"><rect x="258" y="66" width="78" height="102"/><rect x="344" y="66" width="78" height="102"/><rect x="430" y="66" width="78" height="102"/><rect x="516" y="66" width="76" height="102"/></g>
+            <g fill="#C9B48A"><circle cx="326" cy="150" r="4"/><circle cx="354" cy="150" r="4"/><circle cx="498" cy="150" r="4"/><circle cx="526" cy="150" r="4"/></g>
+            <!-- タイル -->
+            <rect x="100" y="196" width="500" height="94" fill="url(#tileOld)"/>
+            <circle cx="170" cy="240" r="16" fill="#9C7F4C" opacity=".16"/><circle cx="200" cy="262" r="10" fill="#9C7F4C" opacity=".14"/>
+            <!-- 窓 -->
+            <rect x="612" y="100" width="128" height="146" fill="#9C8A6A"/>
+            <rect x="620" y="108" width="112" height="130" fill="#D5D8CF"/>
+            <path d="M676 108V238M620 173H732" stroke="#9C8A6A" stroke-width="5"/>
+            <path d="M620 108H690C686 140 694 170 684 210C680 226 670 236 660 238H620Z" fill="#B89A6E" opacity=".9"/>
+            <path d="M612 246H744" stroke="#8C7A58" stroke-width="6"/>
+            <!-- 調理台 -->
+            <rect x="100" y="290" width="500" height="12" fill="#B7BCBE"/>
+            <rect x="100" y="302" width="500" height="88" fill="#8B6142"/>
+            <g fill="none" stroke="#6A4630" stroke-width="3"><rect x="108" y="310" width="112" height="72"/><rect x="228" y="310" width="112" height="72"/><rect x="348" y="310" width="116" height="72"/><rect x="472" y="310" width="120" height="72"/></g>
+            <g fill="#C9B48A"><rect x="200" y="320" width="10" height="4"/><rect x="238" y="320" width="10" height="4"/><rect x="444" y="320" width="10" height="4"/><rect x="482" y="320" width="10" height="4"/></g>
+            <!-- ガスコンロ -->
+            <rect x="118" y="262" width="126" height="28" rx="3" fill="#D8D2C4" stroke="#8E8676" stroke-width="2"/>
+            <ellipse cx="150" cy="262" rx="20" ry="4" fill="#3B3B3B"/><ellipse cx="212" cy="262" rx="20" ry="4" fill="#3B3B3B"/>
+            <rect x="160" y="272" width="44" height="12" fill="#3F3D38"/><circle cx="136" cy="278" r="4" fill="#6E685C"/><circle cx="226" cy="278" r="4" fill="#6E685C"/>
+            <path d="M136 258c0-14 28-14 28 0z" fill="#9AA0A3"/><path d="M164 250l10-6" stroke="#9AA0A3" stroke-width="4" stroke-linecap="round"/>
+            <!-- 流し -->
+            <rect x="330" y="288" width="140" height="5" fill="#878C8E"/>
+            <path d="M400 288V262H420" fill="none" stroke="#A9AFB2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M386 268h10M404 268h10" stroke="#A9AFB2" stroke-width="5" stroke-linecap="round"/>
+            <!-- 水切りかご・瓶 -->
+            <rect x="490" y="256" width="86" height="34" fill="none" stroke="#8E9496" stroke-width="2.5"/>
+            <g fill="#E9E6DC" stroke="#A9A49A" stroke-width="1.5"><ellipse cx="510" cy="258" rx="5" ry="18"/><ellipse cx="524" cy="258" rx="5" ry="18"/><ellipse cx="538" cy="258" rx="5" ry="18"/></g>
+            <g><rect x="282" y="252" width="14" height="38" fill="#8A6A3F"/><rect x="300" y="262" width="12" height="28" fill="#5E7A5A"/><rect x="315" y="266" width="10" height="24" fill="#C8B98E"/></g>
+            <!-- 床 -->
+            <rect y="390" width="800" height="70" fill="url(#lino)"/>
+            <rect y="388" width="800" height="6" fill="#7A5236"/>
+          </svg>
+          <!-- 改装後 -->
+          <div class="after">
+            <svg viewBox="0 0 800 460" role="img" aria-label="改装後のキッチンのイメージ図。オークの見せる棚、白いパネル、細身のレンジフード、ブルーグレーの引き出し収納、大きな窓">
+              <rect width="800" height="460" fill="#F3EEE4"/>
+              <rect width="800" height="26" fill="#EAE3D5"/>
+              <!-- 収納 -->
+              <rect x="12" y="40" width="78" height="350" fill="#C8955A"/>
+              <path d="M12 200H90M51 40V390" stroke="#A9773F" stroke-width="2"/>
+              <g stroke="#26323B" stroke-width="4" stroke-linecap="round"><path d="M44 170v20M58 170v20M44 210v20M58 210v20"/></g>
+              <!-- レンジフード -->
+              <rect x="164" y="26" width="52" height="108" fill="#5B7180"/>
+              <path d="M128 134H252L244 170H136Z" fill="#4E6472"/>
+              <rect x="140" y="170" width="100" height="4" fill="#3B4D59"/>
+              <!-- 見せる棚 -->
+              <rect x="296" y="108" width="270" height="9" fill="#C8955A"/>
+              <rect x="296" y="168" width="270" height="9" fill="#C8955A"/>
+              <rect x="300" y="177" width="262" height="40" fill="url(#ledGlow)" opacity=".7"/>
+              <g><rect x="312" y="78" width="22" height="30" rx="3" fill="#E9EEF0" stroke="#9AA7AE" stroke-width="1.5"/><rect x="312" y="74" width="22" height="7" rx="2" fill="#C8955A"/>
+              <rect x="340" y="86" width="22" height="22" rx="3" fill="#E9EEF0" stroke="#9AA7AE" stroke-width="1.5"/><rect x="340" y="82" width="22" height="7" rx="2" fill="#C8955A"/>
+              <path d="M396 108h40l-4-18h-32z" fill="#4E6472"/><path d="M416 90c-6-16-22-18-26-30M416 90c4-14 18-22 30-26M416 90c0-12 2-22-2-34" fill="none" stroke="#6F8F6A" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="500" cy="104" rx="30" ry="5" fill="#F6F2EA" stroke="#B9B2A4"/><ellipse cx="500" cy="97" rx="26" ry="4.5" fill="#F6F2EA" stroke="#B9B2A4"/>
+              <rect x="320" y="140" width="56" height="28" rx="2" fill="#26323B"/><rect x="386" y="136" width="16" height="32" fill="#D0472D" opacity=".85"/><rect x="406" y="140" width="14" height="28" fill="#E5B97F"/>
+              <path d="M470 168a20 20 0 0 1 40 0z" fill="#EDE7DA" stroke="#B9B2A4"/><path d="M520 168a16 16 0 0 1 32 0z" fill="#C8955A"/></g>
+              <!-- パネル -->
+              <rect x="100" y="196" width="500" height="90" fill="url(#tileNew)"/>
+              <!-- 窓 -->
+              <rect x="604" y="78" width="144" height="182" fill="#C8955A"/>
+              <rect x="612" y="86" width="128" height="166" fill="url(#sky)"/>
+              <path d="M676 86V252" stroke="#C8955A" stroke-width="5"/>
+              <path d="M612 200c30-10 50-40 70-36s40 20 58 10" fill="none" stroke="#9DB89A" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="640" cy="186" r="8" fill="#B5CBB0"/><circle cx="706" cy="170" r="10" fill="#B5CBB0"/>
+              <rect x="598" y="258" width="156" height="8" fill="#B57F45"/>
+              <path d="M720 258v-14h18v14" fill="#4E6472"/><path d="M729 244c-4-12 4-18 0-26M729 244c6-8 12-8 16-16" fill="none" stroke="#6F8F6A" stroke-width="4" stroke-linecap="round"/>
+              <!-- 調理台 -->
+              <rect x="96" y="284" width="508" height="13" fill="#FBFAF6" stroke="#DCD5C7"/>
+              <rect x="138" y="280" width="112" height="5" rx="2" fill="#2C3338"/>
+              <path d="M164 280c0-18 40-18 40 0z" fill="#4E6472"/><rect x="160" y="276" width="48" height="5" rx="2" fill="#3B4D59"/>
+              <path d="M424 284V252a16 16 0 0 1 32 0v8" fill="none" stroke="#9AA3A8" stroke-width="5" stroke-linecap="round"/><path d="M424 262h-12" stroke="#9AA3A8" stroke-width="4" stroke-linecap="round"/>
+              <rect x="390" y="284" width="96" height="3" fill="#C9CDCE"/>
+              <!-- 引き出し収納 -->
+              <rect x="100" y="297" width="500" height="93" fill="#4E6472"/>
+              <g stroke="#3B4D59" stroke-width="3"><path d="M100 340H290M296 297V390M396 297V390M402 340H600M290 297V390"/></g>
+              <g fill="#E5B97F"><rect x="160" y="312" width="70" height="5" rx="2.5"/><rect x="160" y="356" width="70" height="5" rx="2.5"/><rect x="306" y="306" width="80" height="5" rx="2.5"/><rect x="466" y="312" width="70" height="5" rx="2.5"/><rect x="466" y="356" width="70" height="5" rx="2.5"/></g>
+              <rect x="100" y="384" width="500" height="6" fill="#2C3A44"/>
+              <!-- 床 -->
+              <rect y="390" width="800" height="70" fill="url(#planks)"/>
+              <rect y="388" width="800" height="5" fill="#F7F2E8"/>
+              <!-- 観葉植物 -->
+              <path d="M752 390l-8-46h40l-8 46z" fill="#EDE7DA" stroke="#B9B2A4"/>
+              <path d="M764 344c-10-30-30-40-36-64M764 344c2-30 10-52 6-80M764 344c10-24 22-36 30-58" fill="none" stroke="#6F8F6A" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tag l">改装前</span><span class="tag r">改装後</span>
+          <span class="img-note">イメージ図</span>
+          <input type="range" min="0" max="100" step="1" value="50" id="baRange" aria-label="改装前と改装後の境目の位置（左右の矢印キーで動かせます）" aria-valuetext="改装後を50パーセント表示">
+          <span class="handle" aria-hidden="true"><span class="knob">⇔</span></span>
+        </div>
+        <div class="ba-text rv">
+          <h3>BEFORE</h3>
+          <p>こげ茶の吊り戸棚で手元が暗く、小さなタイルの目地は油汚れが落ちにくい。コンロまわりの壁には、丸い換気扇の汚れが残っています。</p>
+          <h3>AFTER</h3>
+          <p>吊り戸棚をやめて、よく使う器を置ける見せる棚に。コンロ側は拭き取りやすいパネルと細身のレンジフード、下は奥まで引き出せる収納にしました。</p>
+          <p class="how">境目の丸いつまみを左右にドラッグするか、つまみを選んで ← → キーで動かせます。図は説明用のイメージで、実際の施工例ではありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-bg" id="sim" aria-labelledby="sim-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 05 / ESTIMATE</p><h2 id="sim-t">リフォーム費用の<span class="nw">目安を調べる</span></h2><p>場所と広さ、付けたいものを選ぶと、費用と工期の目安が幅で出ます。正式なお見積もりは、現地を見てからお出しします。</p></div>
+      <div class="sim">
+        <div class="panel rv">
+          <h3 class="step-t"><i>1</i>直したい場所</h3>
+          <div class="places" id="places" role="group" aria-label="直したい場所を選ぶ"></div>
+          <h3 class="step-t" id="s2t"><i>2</i><span id="s2label">設備のグレード</span></h3>
+          <div id="s2"></div>
+          <h3 class="step-t"><i>3</i>一緒に頼みたいこと <small>（いくつでも）</small></h3>
+          <ul class="opts" id="opts" aria-label="一緒に頼みたいこと"></ul>
+          <p class="memo-t" id="placeMemo"></p>
+        </div>
+        <div class="result rv" id="result">
+          <p class="k">費用の目安<span>サンプル用の仮表記</span></p>
+          <p class="what" id="rWhat"></p>
+          <p class="num" aria-hidden="true"><span id="rLo">0</span><small>万</small><span class="tilde">〜</span><span id="rHi">0</span><small>万円</small></p>
+          <div class="dimbar" aria-hidden="true"><div class="scale"><span>0</span><span id="rScale"></span></div><div class="track"></div><div class="band" id="rBand"></div></div>
+          <p class="days">工期の目安<b id="rDays"></b><span id="rDaysNote"></span></p>
+          <table class="bd"><caption>内訳（目安）</caption><tbody id="rLines"></tbody></table>
+          <p class="note">目安です。現地調査のうえで正式にお見積もりします。金額はサンプル用の仮表記で、建物の状態や選ぶ設備によって変わります。</p>
+          <button class="btn primary" type="button" id="toConsult">この内容で無料相談を申し込む <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p class="sr" aria-live="polite" id="simLive"></p>
+    </div>
+  </section>
+
+  <section class="paper2" id="consult" aria-labelledby="consult-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 06 / CONSULT</p><h2 id="consult-t" tabindex="-1">無料相談の<span class="nw">お申し込み</span></h2><p>ご自宅に伺って、お話を聞きながら現地を見せていただきます。ご都合のよい日時を、3つまで選んでください。</p></div>
+      <div class="consult">
+        <div class="panel rv">
+          <h3>ご相談の内容</h3>
+          <label class="attach"><input type="checkbox" id="attach" checked>費用シミュレーターの内容を添える</label>
+          <div class="csum" id="csum" aria-live="polite"></div>
+          <label class="field" for="memo">気になっていること（任意）</label>
+          <textarea id="memo" rows="4" placeholder="例：冬になると脱衣所が寒い。手すりも付けたい。"></textarea>
+        </div>
+        <div class="panel rv">
+          <h3>訪問相談の希望日時 <small style="font-weight:500;font-size:13px;color:var(--muted)">（3つまで・日曜はお休み）</small></h3>
+          <div class="cands" id="cands" role="group" aria-label="訪問相談の希望日時を選ぶ"></div>
+          <ol class="picked" id="picked" aria-label="選んだ希望日時"></ol>
+          <p class="cand-live" id="candLive" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="c-foot rv">
+        <p>次の画面でお名前とご連絡先を伺います。お申し込みのあと、担当者からお電話かメールで訪問の日時を確定します。</p>
+        <button class="go" type="button" id="goConsult" disabled>この内容で相談を申し込む</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 07 / Q&amp;A</p><h2 id="faq-t">よくあるご質問</h2></div>
+      <div class="faq rv">
+        <details><summary><span class="q">Q.</span><span>相談やお見積もりは、本当に無料ですか？</span></summary><p>はい。ご相談・現地調査・お見積もりまでは費用はかかりません。お見積もりを見てお断りいただいても大丈夫です。</p></details>
+        <details><summary><span class="q">Q.</span><span>シミュレーターの金額で工事できますか？</span></summary><p>シミュレーターは考えるきっかけにしていただくための目安です。床下や配管の状態、選ぶ設備によって金額は変わるため、現地調査のうえで正式にお見積もりします。</p></details>
+        <details><summary><span class="q">Q.</span><span>住みながら工事できますか？</span></summary><p>多くの工事は住みながらできます。キッチンやお風呂が使えない日がある場合は、その日数を事前にお伝えし、工程を一緒に決めます。</p></details>
+        <details><summary><span class="q">Q.</span><span>補助金は使えますか？</span></summary><p>断熱やバリアフリーの工事などは、補助金の対象になる場合があります。条件や受付の時期は自治体によって異なりますので、ご相談のときに一緒に確認しましょう。</p></details>
+        <details><summary><span class="q">Q.</span><span>網戸の張り替えのような、小さな修理だけでも頼めますか？</span></summary><p>はい、お受けしています。ついでに気になるところがあれば、あわせて見せてください。</p></details>
+        <details><summary><span class="q">Q.</span><span>対応エリア外でも相談できますか？</span></summary><p>下の地図の点線の範囲は、内容によってお受けしています。まずはお気軽にご相談ください。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-bg" id="company" aria-labelledby="company-t">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="sheet">SHEET 08 / COMPANY</p><h2 id="company-t">会社案内と<span class="nw">対応エリア</span></h2></div>
+      <div class="company">
+        <div class="rv">
+          <dl class="tblock">
+            <div class="name"><dt>社名<small>COMPANY</small></dt><dd>あかね工務店</dd></div>
+            <div><dt>所在地<small>ADDRESS</small></dt><dd><span class="nw">東京都架空区</span><span class="nw">あかね町二丁目8-14</span></dd></div>
+            <div><dt>電話<small>TEL</small></dt><dd><span class="mono">00-0000-0000</span>（架空）</dd></div>
+            <div><dt>受付時間<small>HOURS</small></dt><dd>9:00〜18:00（日曜・祝日はお休み）</dd></div>
+            <div><dt>お仕事<small>WORKS</small></dt><dd>住まいのリフォーム、水まわりの入れ替え、内装・外装の修繕、手すりの取り付けなどの小さな工事</dd></div>
+            <div><dt>相談・見積もり<small>ESTIMATE</small></dt><dd>無料（現地調査を含みます）</dd></div>
+          </dl>
+          <div class="tel-row">
+            <button class="btn primary" type="button" data-contact="tel">電話で相談する</button>
+            <a class="btn ghost" href="#consult">訪問相談を申し込む</a>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="map" role="img" aria-label="対応エリアの地図のイメージ。あかね町駅の近くの工務店を中心に、北あかね・みずほ台・ひばり野・東雲町・さくら川町が対応エリア、その外側の若葉台・南あかねは相談に応じるエリア">
+            <svg viewBox="0 0 520 420" aria-hidden="true">
+              <defs><pattern id="mapGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#4E6472" stroke-opacity=".1"/></pattern></defs>
+              <rect width="520" height="420" fill="url(#mapGrid)"/>
+              <path d="M-10 318C110 280 190 352 300 318S460 270 530 296" stroke="#C5D3DB" stroke-width="24" fill="none"/>
+              <g stroke="#E4D9C4" stroke-width="12" stroke-linecap="round" fill="none"><path d="M100 0L150 420"/><path d="M0 230L520 206"/><path d="M380 0L340 420"/></g>
+              <circle cx="250" cy="210" r="182" fill="none" stroke="#4E6472" stroke-width="1.8" stroke-dasharray="7 7"/>
+              <circle cx="250" cy="210" r="112" fill="#C8955A" fill-opacity=".2" stroke="#8A5A26" stroke-width="1.8"/>
+              <path d="M0 160L520 118" stroke="#26323B" stroke-width="6"/>
+              <path d="M0 160L520 118" stroke="#FBF8F1" stroke-width="2.4" stroke-dasharray="12 12"/>
+              <rect x="178" y="122" width="100" height="28" fill="#26323B" transform="rotate(-4.6 228 136)"/>
+              <text x="228" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#FBF8F1" font-family="Zen Kaku Gothic New, sans-serif" transform="rotate(-4.6 228 136)">あかね町駅</text>
+              <path d="M228 152L250 194" stroke="#B13A22" stroke-width="2.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+              <g transform="translate(250 210)"><path d="M-17 0L0-15L17 0V18H-17Z" fill="#D0472D" stroke="#26323B" stroke-width="2"/><rect x="-5" y="6" width="10" height="12" fill="#FBF8F1"/></g>
+              <rect x="190" y="236" width="120" height="28" fill="#FBF8F1" stroke="#26323B" stroke-width="1.5"/>
+              <text x="250" y="256" text-anchor="middle" font-size="16" font-weight="900" fill="#26323B" font-family="Zen Kaku Gothic New, sans-serif">あかね工務店</text>
+              <g font-size="16" font-weight="700" fill="#26323B" font-family="Zen Kaku Gothic New, sans-serif" text-anchor="middle">
+                <text x="270" y="112">北あかね</text><text x="160" y="206">みずほ台</text><text x="324" y="182">ひばり野</text><text x="320" y="300">東雲町</text><text x="180" y="300">さくら川町</text>
+              </g>
+              <g font-size="15" font-weight="500" fill="#55626B" font-family="Zen Kaku Gothic New, sans-serif" text-anchor="middle">
+                <text x="122" y="372">若葉台</text><text x="420" y="370">南あかね</text><text x="420" y="64">ゆうひ野</text>
+              </g>
+              <g transform="translate(484 40)"><circle r="16" fill="#FBF8F1" stroke="#4E6472" stroke-width="1.2"/><path d="M0-13l5 17h-10z" fill="#26323B"/><text y="-20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#26323B">N</text></g>
+            </svg>
+            <span class="img-note">地図はイメージです</span>
+          </div>
+          <ul class="legend"><li class="a"><i aria-hidden="true"></i>対応エリア</li><li class="b"><i aria-hidden="true"></i>内容によってお受けするエリア</li></ul>
+          <p class="area-note">地名はすべて架空です。あかね町駅から歩いて5分ほどの場所に事務所があります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="flogo">あかね工務店</p>
+    <p>あかね工務店（架空の会社）｜制作実績用デモサイト<br>費用シミュレーターの金額・工期と改装前後の図は、説明用のサンプルです<br>イラスト：コードで描画｜制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <p class="sheet">CONFIRM</p>
+    <h2 id="dlg-t"></h2>
+    <dl></dl>
+    <p class="note"></p>
+    <button type="button" data-close>閉じる</button>
+  </div>
+</dialog>
+
+<script>
+/* ---- 費用の目安データ（架空・サンプル用の仮の金額。単位：万円／工期：日） ----
+   kind:"grade" … 設備のグレード3段で決まる（grades[i] = [下限, 上限]）
+   kind:"size"  … 広さで決まる（fixed + per × 広さ）
+   opts の per:true は広さに比例するもの。dmin/dmax は工期への上乗せ日数 */
+const GRADES = [
+  {name:"スタンダード", note:"必要な機能をしっかり"},
+  {name:"ミドル",       note:"収納と掃除のしやすさも"},
+  {name:"ハイグレード", note:"素材と設備にこだわる"}
+];
+const PLACES = [
+  {id:"kitchen", name:"キッチン", icon:"i-kitchen", kind:"grade", base:"システムキッチンの入れ替え",
+   grades:[[60,90],[90,130],[130,190]], days:[3,5],
+   memo:"古いキッチンの撤去・処分、給排水とガスのつなぎ直しを含む想定です。",
+   opts:[{id:"dw",name:"食洗機を付ける",min:10,max:18},
+         {id:"kfl",name:"キッチンの床と壁も張り替える",min:8,max:15,dmin:1,dmax:1},
+         {id:"face",name:"壁付けから対面式へ（配管の移設）",min:40,max:80,dmin:3,dmax:5}]},
+  {id:"bath", name:"浴室", icon:"i-bath", kind:"grade", base:"ユニットバスの入れ替え",
+   grades:[[80,110],[110,150],[150,210]], days:[4,6],
+   memo:"在来工法（タイル張り）のお風呂からの入れ替えは、土台の補修が加わることがあります。",
+   opts:[{id:"heat",name:"浴室暖房乾燥機を付ける",min:10,max:18},
+         {id:"rail",name:"手すりを付ける",min:2,max:5},
+         {id:"uchimado",name:"窓に断熱の内窓を付ける",min:6,max:12},
+         {id:"step",name:"入口の段差をなくす",min:5,max:10,dmin:1,dmax:1}]},
+  {id:"toilet", name:"トイレ", icon:"i-toilet", kind:"grade", base:"便器・便座の交換",
+   grades:[[15,25],[25,40],[40,60]], days:[1,1],
+   memo:"和式から洋式への変更は、床の工事が加わるため別にお見積もりします。",
+   opts:[{id:"rail",name:"手すりを付ける",min:2,max:5},
+         {id:"tfl",name:"床と壁のクロスも張り替える",min:5,max:9,dmin:1,dmax:1},
+         {id:"basin",name:"手洗いカウンターを付ける",min:12,max:22,dmin:1,dmax:1}]},
+  {id:"wash", name:"洗面所", icon:"i-wash", kind:"grade", base:"洗面化粧台の交換",
+   grades:[[12,20],[20,35],[35,55]], days:[1,1],
+   memo:"洗面台の幅が変わるときは、床や壁の補修が必要になる場合があります。",
+   opts:[{id:"wfl",name:"床と壁のクロスも張り替える",min:5,max:9,dmin:1,dmax:1},
+         {id:"shelf",name:"タオルや洗剤の収納棚を付ける",min:3,max:8},
+         {id:"floorheat",name:"足元の床暖房（電気式）",min:10,max:18,dmin:1,dmax:1}]},
+  {id:"interior", name:"内装（床・壁）", icon:"i-floor", kind:"size", base:"床の張り替え",
+   unit:"帖", sizeLabel:"お部屋の広さ", min:4, max:20, step:1, def:6,
+   fixed:[4,7], per:[1.5,2.4], days:[1,2], dper:[.2,.3],
+   memo:"いまの床をはがして新しいフローリングを張る想定です。家具の移動もお手伝いします。",
+   opts:[{id:"cloth",name:"壁と天井のクロスも張り替える",min:1,max:1.6,per:true},
+         {id:"repair",name:"床下の補修（きしみ・沈み）",min:8,max:20,dmin:1,dmax:2},
+         {id:"floorheat",name:"床暖房を入れる",min:2.5,max:4,per:true,dmin:1,dmax:2}]},
+  {id:"exterior", name:"外壁塗装", icon:"i-wall", kind:"size", base:"外壁の塗装（足場込み）",
+   unit:"坪", sizeLabel:"建物の延床面積", min:20, max:50, step:1, def:30,
+   fixed:[15,25], per:[2.4,3.1], days:[10,14], dper:[.1,.15],
+   memo:"足場・高圧洗浄・下塗りから仕上げまでの想定です。工期は天気によって前後します。",
+   opts:[{id:"roof",name:"屋根も一緒に塗る（足場を共用）",min:1,max:1.6,per:true,dmin:3,dmax:4},
+         {id:"seal",name:"ひび割れと目地の補修",min:.5,max:.9,per:true,dmin:1,dmax:2},
+         {id:"gutter",name:"雨どいを交換する",min:15,max:30,dmin:1,dmax:2}]}
+];
+
+const r2 = (x) => Math.round(x * 100) / 100; /* 小数の誤差を消してから切り捨て・切り上げ */
+const fmt = (n) => n.toLocaleString("ja-JP");
+const $ = (id) => document.getElementById(id);
+const st = { place:"kitchen", grade:1, size:{}, opts:new Set() };
+PLACES.forEach((p) => { if (p.kind === "size") st.size[p.id] = p.def; });
+const cur = () => PLACES.find((p) => p.id === st.place);
+
+function estimate(p = cur(), grade = st.grade, u = st.size[p.id] ?? 1, opts = st.opts){
+  const lines = [];
+  if (p.kind === "grade"){
+    const [a, b] = p.grades[grade];
+    lines.push({ name:`${p.base}（${GRADES[grade].name}）`, lo:a, hi:b });
+  } else {
+    lines.push({ name:`${p.base}（${u}${p.unit}）`, lo:Math.floor(r2(p.fixed[0] + p.per[0]*u)), hi:Math.ceil(r2(p.fixed[1] + p.per[1]*u)) });
+  }
+  let dlo = p.days[0] + (p.dper ? p.dper[0]*u : 0), dhi = p.days[1] + (p.dper ? p.dper[1]*u : 0);
+  p.opts.forEach((o) => {
+    if (!opts.has(o.id)) return;
+    const m = o.per ? u : 1;
+    lines.push({ name:o.name + (o.per ? `（${u}${p.unit}）` : ""), lo:Math.floor(r2(o.min*m)), hi:Math.ceil(r2(o.max*m)) });
+    dlo += o.dmin || 0; dhi += o.dmax || 0;
+  });
+  return { lines, lo:lines.reduce((s, l) => s + l.lo, 0), hi:lines.reduce((s, l) => s + l.hi, 0), dlo:Math.round(r2(dlo)), dhi:Math.ceil(r2(dhi)) };
+}
+/* 目盛りの最大：その場所で一番高くなる組み合わせを50万円単位で切り上げ */
+const scaleMax = (p) => Math.ceil(estimate(p, 2, p.kind === "size" ? p.max : 1, new Set(p.opts.map((o) => o.id))).hi / 50) * 50;
+const optHint = (p, o) => o.per ? `+${o.min}〜${o.max}万円/${p.unit}` : `+${o.min}〜${o.max}万円`;
+const daysText = (e) => e.dlo === e.dhi ? `${e.dlo}日` : `${e.dlo}〜${e.dhi}日`;
+function detailText(p = cur()){
+  const parts = [p.kind === "grade" ? GRADES[st.grade].name : `${st.size[p.id]}${p.unit}`];
+  p.opts.forEach((o) => { if (st.opts.has(o.id)) parts.push(o.name); });
+  return parts.join("／");
+}
+
+/* ---- 場所ボタン ---- */
+const placesEl = $("places");
+function renderPlaces(){
+  placesEl.innerHTML = PLACES.map((p) => `<button type="button" class="place" data-id="${p.id}" aria-pressed="${p.id === st.place}"><svg aria-hidden="true"><use href="#${p.icon}"/></svg>${p.name}</button>`).join("");
+}
+placesEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".place"); if (!b) return;
+  setPlace(b.dataset.id); placesEl.querySelector(`[data-id="${b.dataset.id}"]`).focus();
+});
+function setPlace(id){
+  if (id !== st.place){ st.place = id; st.opts.clear(); }
+  renderPlaces(); renderStep2(); renderOpts(); renderResult();
+}
+
+/* ---- 2: グレード or 広さ ---- */
+function renderStep2(){
+  const p = cur(), s2 = $("s2");
+  $("s2label").textContent = p.kind === "grade" ? "設備のグレード" : p.sizeLabel;
+  if (p.kind === "grade"){
+    s2.className = "grades"; s2.setAttribute("role", "group"); s2.setAttribute("aria-label", "設備のグレードを選ぶ");
+    s2.innerHTML = GRADES.map((g, i) => `<button type="button" class="grade" data-g="${i}" aria-pressed="${i === st.grade}">${g.name}<small>${g.note}</small></button>`).join("");
+    s2.querySelectorAll(".grade").forEach((b) => b.addEventListener("click", () => {
+      st.grade = Number(b.dataset.g);
+      s2.querySelectorAll(".grade").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderResult();
+    }));
+  } else {
+    s2.className = "sizebox"; s2.removeAttribute("role"); s2.removeAttribute("aria-label");
+    const v = st.size[p.id];
+    s2.innerHTML = `<div class="row"><label for="size">${p.sizeLabel}（${p.unit}）</label><output id="sizeOut" for="size">${v}<small>${p.unit}</small></output></div>
+      <input class="range" type="range" id="size" min="${p.min}" max="${p.max}" step="${p.step}" value="${v}" aria-valuetext="${v}${p.unit}">
+      <div class="ticks" aria-hidden="true"><span>${p.min}${p.unit}</span><span>${p.max}${p.unit}</span></div>
+      <p class="size-hint">${p.id === "interior" ? "6帖は約10㎡、8帖は約13㎡が目安です。" : "延床面積は各階の床面積の合計です。1坪は約3.3㎡。"}</p>`;
+    const r = $("size");
+    const paint = () => r.style.setProperty("--v", `${(r.value - p.min) / (p.max - p.min) * 100}%`);
+    paint();
+    r.addEventListener("input", () => {
+      st.size[p.id] = Number(r.value);
+      r.setAttribute("aria-valuetext", `${r.value}${p.unit}`);
+      $("sizeOut").innerHTML = `${r.value}<small>${p.unit}</small>`;
+      paint(); renderOpts(true); renderResult();
+    });
+  }
+}
+
+/* ---- 3: オプション ---- */
+function renderOpts(keepFocus){
+  const p = cur(), el = $("opts");
+  if (keepFocus && el.childElementCount === p.opts.length){
+    /* 広さが変わったときは金額の表示だけ更新（チェックボックスのフォーカスを保つ） */
+    return;
+  }
+  el.innerHTML = p.opts.map((o) => `<li><label class="opt"><input type="checkbox" value="${o.id}" ${st.opts.has(o.id) ? "checked" : ""}><span>${o.name}</span><span class="add">${optHint(p, o)}</span></label></li>`).join("");
+  el.querySelectorAll("input").forEach((c) => c.addEventListener("change", () => {
+    c.checked ? st.opts.add(c.value) : st.opts.delete(c.value);
+    renderResult();
+  }));
+  $("placeMemo").textContent = "※ " + p.memo;
+}
+
+/* ---- 結果 ---- */
+const shown = { lo:0, hi:0 };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+function countTo(el, key, to){
+  const from = shown[key]; shown[key] = to;
+  if (reduce.matches || from === to){ el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 450;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * e));
+    if (k < 1 && shown[key] === to) requestAnimationFrame(step);
+    else if (shown[key] === to) el.textContent = fmt(to);
+  };
+  requestAnimationFrame(step);
+}
+let liveTimer;
+function renderResult(){
+  const p = cur(), e = estimate(), max = scaleMax(p);
+  $("rWhat").textContent = `${p.name}｜${detailText(p)}`;
+  countTo($("rLo"), "lo", e.lo); countTo($("rHi"), "hi", e.hi);
+  $("rScale").textContent = `${max}万円`;
+  const band = $("rBand");
+  band.style.left = `${e.lo / max * 100}%`; band.style.width = `${(e.hi - e.lo) / max * 100}%`;
+  $("rDays").textContent = daysText(e);
+  $("rDaysNote").textContent = p.id === "exterior" ? "ほど（天気により前後）" : "ほど";
+  $("rLines").innerHTML = e.lines.map((l) => `<tr><td>${l.name}</td><td>${l.lo}〜${l.hi}万円</td></tr>`).join("")
+    + `<tr class="total"><td>合計の目安</td><td>${e.lo}〜${e.hi}万円</td></tr>`;
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => { $("simLive").textContent = `${p.name}、${detailText(p)}。費用の目安は${e.lo}万円から${e.hi}万円、工期の目安は${daysText(e)}ほどです。`; }, 500);
+  renderConsultSummary();
+}
+
+/* ---- こんなお悩み ---- */
+const WORRIES = [
+  {t:"キッチンが古くなって、収納も使いにくい", icon:"i-kitchen", place:"kitchen"},
+  {t:"冬のお風呂がひやっと寒い", icon:"i-bath", place:"bath"},
+  {t:"床がきしむ、ふわふわ沈む場所がある", icon:"i-floor", place:"interior"},
+  {t:"トイレや廊下に手すりがほしくなってきた", icon:"i-rail", place:"toilet"},
+  {t:"外壁のひびや色あせが気になる", icon:"i-wall", place:"exterior"},
+  {t:"どこに頼めばいいか、いくらかかるか分からない", icon:"i-ask", place:null}
+];
+const worryOn = new Set();
+$("worries").innerHTML = WORRIES.map((w, i) => `<li><button type="button" class="worry" data-i="${i}" aria-pressed="false"><svg aria-hidden="true"><use href="#${w.icon}"/></svg><span>${w.t}</span><span class="box" aria-hidden="true"></span></button></li>`).join("");
+$("worries").addEventListener("click", (e) => {
+  const b = e.target.closest(".worry"); if (!b) return;
+  const i = Number(b.dataset.i);
+  worryOn.has(i) ? worryOn.delete(i) : worryOn.add(i);
+  b.setAttribute("aria-pressed", String(worryOn.has(i)));
+  renderWorryResult();
+});
+function renderWorryResult(){
+  const el = $("worryResult");
+  if (!worryOn.size){ el.innerHTML = ""; return; }
+  const firstPlace = [...worryOn].sort((a, b) => a - b).map((i) => WORRIES[i].place).find(Boolean);
+  const p = PLACES.find((x) => x.id === firstPlace);
+  el.innerHTML = `<span>当てはまるもの：${worryOn.size}つ。どれもよくあるご相談です。</span>` +
+    (p ? `<button type="button" class="link" data-go="${p.id}">${p.name}の費用の目安を見る →</button>` : `<a class="link" href="#flow" style="text-decoration:none">まずは相談の流れを見る →</a>`);
+  const go = el.querySelector("[data-go]");
+  if (go) go.addEventListener("click", () => { setPlace(go.dataset.go); jumpTo("sim", "#places [aria-pressed='true']"); });
+}
+function jumpTo(id, focusSel){
+  const sec = $(id);
+  sec.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+  const f = document.querySelector(focusSel);
+  if (f) setTimeout(() => f.focus({ preventScroll:true }), reduce.matches ? 0 : 500);
+}
+
+/* ---- 改装前後スライダー ---- */
+const ba = $("ba"), baRange = $("baRange");
+baRange.addEventListener("input", () => {
+  ba.style.setProperty("--p", `${baRange.value}%`);
+  baRange.setAttribute("aria-valuetext", `改装後を${100 - Number(baRange.value)}パーセント表示`);
+});
+/* ドラッグは自前で処理（つまみ以外の場所を押しても、その位置から動かせる） */
+let baDrag = false;
+const baFromX = (x) => {
+  const r = ba.getBoundingClientRect();
+  baRange.value = Math.round(Math.min(100, Math.max(0, (x - r.left) / r.width * 100)));
+  baRange.dispatchEvent(new Event("input"));
+};
+baRange.addEventListener("pointerdown", (e) => { baDrag = true; baRange.setPointerCapture(e.pointerId); e.preventDefault(); baRange.focus({ preventScroll:true }); baFromX(e.clientX); });
+baRange.addEventListener("pointermove", (e) => { if (baDrag) baFromX(e.clientX); });
+["pointerup", "pointercancel"].forEach((t) => baRange.addEventListener(t, () => { baDrag = false; }));
+
+/* ---- 無料相談（訪問候補は3つまで） ---- */
+const WD = ["日","月","火","水","木","金","土"];
+const SLOTS = ["10:00", "13:00", "15:30"];
+const picks = []; /* {key, label} */
+function candidateDays(){
+  const out = [], d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 2); /* 準備のため2日後から */
+  while (out.length < 8){ if (d.getDay() !== 0) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+const dayLabel = (d) => `${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）`;
+const CDAYS = candidateDays();
+function renderCands(){
+  $("cands").innerHTML = CDAYS.map((d, di) => `<div class="cday${d.getDay() === 6 ? " sat" : ""}"><p class="d">${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）</p>${SLOTS.map((s) => {
+      const key = `${di}-${s}`, n = picks.findIndex((x) => x.key === key);
+      return `<button type="button" class="slot" data-key="${key}" aria-pressed="${n >= 0}" aria-label="${dayLabel(d)} ${s}から${n >= 0 ? `（第${n + 1}希望）` : ""}">${s}〜${n >= 0 ? `<span class="ord">第${n + 1}</span>` : ""}</button>`;
+    }).join("")}</div>`).join("");
+}
+function renderPicked(){
+  $("picked").innerHTML = picks.length
+    ? picks.map((p, i) => `<li><span><b>第${i + 1}希望</b>${p.label}</span><button type="button" data-rm="${p.key}" aria-label="第${i + 1}希望 ${p.label} を外す">外す</button></li>`).join("")
+    : `<li class="empty">まだ選ばれていません</li>`;
+  $("goConsult").disabled = picks.length === 0;
+}
+$("cands").addEventListener("click", (e) => {
+  const b = e.target.closest(".slot"); if (!b) return;
+  const key = b.dataset.key, i = picks.findIndex((x) => x.key === key), live = $("candLive");
+  live.classList.remove("warn");
+  if (i >= 0){ picks.splice(i, 1); live.textContent = `外しました。いま${picks.length}つ選んでいます。`; }
+  else if (picks.length >= 3){ live.classList.add("warn"); live.textContent = "希望日時は3つまでです。どれかを外してから選んでください。"; return; }
+  else {
+    const [di, s] = key.split("-");
+    picks.push({ key, label:`${dayLabel(CDAYS[di])} ${s}〜` });
+    live.textContent = `第${picks.length}希望に追加しました。${picks.length < 3 ? `あと${3 - picks.length}つ選べます。` : "3つ選びました。"}`;
+  }
+  renderCands(); renderPicked();
+  $("cands").querySelector(`[data-key="${key}"]`).focus();
+});
+$("picked").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const i = picks.findIndex((x) => x.key === b.dataset.rm);
+  if (i >= 0) picks.splice(i, 1);
+  $("candLive").classList.remove("warn");
+  $("candLive").textContent = `外しました。いま${picks.length}つ選んでいます。`;
+  renderCands(); renderPicked();
+  ($("picked").querySelector("button") || $("cands").querySelector(".slot")).focus();
+});
+function renderConsultSummary(){
+  const on = $("attach").checked, p = cur(), e = estimate(), el = $("csum");
+  el.classList.toggle("off", !on);
+  el.innerHTML = on
+    ? `<strong>${p.name}</strong>｜${detailText(p)}<br>費用の目安 <b>${e.lo}〜${e.hi}万円</b>・工期の目安 <b>${daysText(e)}</b>ほど<br><a class="chg" href="#sim">シミュレーターで内容を変える</a>`
+    : `シミュレーターの内容は添えずに相談します。<br>気になっていることを下の欄に書いていただくと、当日の話がスムーズです。`;
+}
+$("attach").addEventListener("change", renderConsultSummary);
+$("toConsult").addEventListener("click", () => {
+  $("attach").checked = true; renderConsultSummary();
+  jumpTo("consult", "#consult-t");
+  const el = $("csum"); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400);
+});
+
+/* ---- 確認ダイアログ（送信はしない） ---- */
+const dlg = $("dlg");
+function openDialog(title, rows, note){
+  dlg.querySelector("h2").textContent = title;
+  const dl = dlg.querySelector("dl"); dl.replaceChildren();
+  rows.forEach(([k, v]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); });
+  dl.hidden = rows.length === 0;
+  dlg.querySelector(".note").textContent = note;
+  dlg.showModal();
+}
+$("goConsult").addEventListener("click", () => {
+  const p = cur(), e = estimate(), rows = [];
+  if ($("attach").checked){
+    rows.push(["場所", p.name], ["内容", detailText(p)], ["費用の目安", `${e.lo}〜${e.hi}万円（サンプル）`], ["工期の目安", `${daysText(e)}ほど`]);
+  } else rows.push(["相談内容", "シミュレーターの内容は添えない"]);
+  picks.forEach((x, i) => rows.push([`第${i + 1}希望`, x.label]));
+  const memo = $("memo").value.trim();
+  if (memo) rows.push(["メモ", memo]);
+  openDialog("無料相談のお申し込み内容", rows,
+    "デモのため送信されません。実際のサイトでは、このあとお名前とご連絡先を入力して送信すると、担当者からお電話かメールで訪問の日時をご連絡し、現地調査の日を決めます。");
+});
+document.querySelectorAll("[data-contact]").forEach((b) => b.addEventListener("click", () => {
+  openDialog("お電話でのご相談", [], "架空の会社のデモのため、発信はしません。実際のサイトでは、スマホでこのボタンを押すと工務店に電話がかかります（受付 9:00〜18:00、日曜・祝日休み）。");
+}));
+dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close(); });
+
+/* ---- ヘッダー・スマホ用メニュー ---- */
+const head = document.querySelector(".site-head");
+addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 8), { passive:true });
+const navToggle = document.querySelector(".nav-toggle"), headNav = $("headNav");
+function setNav(open){ headNav.classList.toggle("open", open); navToggle.setAttribute("aria-expanded", String(open)); }
+navToggle.addEventListener("click", () => setNav(!headNav.classList.contains("open")));
+headNav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && headNav.classList.contains("open")){ setNav(false); navToggle.focus(); } });
+
+/* ---- スクロールで現れる演出（失敗時・3秒後は見えている分を表示） ---- */
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin:"0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach((el) => {
+    if (el.classList.contains("promise")) el.style.transitionDelay = `${[...el.parentNode.children].indexOf(el) * 120}ms`;
+    io.observe(el);
+  });
+} else document.documentElement.classList.add("show-all");
+setTimeout(() => document.querySelectorAll(".rv").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }), 3000);
+
+renderPlaces(); renderStep2(); renderOpts(); renderResult(); renderCands(); renderPicked();
+</script>
+</body>
+</html>

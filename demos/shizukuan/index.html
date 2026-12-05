@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>湯宿 しずく庵｜ささめ温泉、客室六室の小さな宿（制作デモ）</title>
+<meta name="description" content="ささめ川のほとり、客室六室だけの湯宿。空室カレンダーから日程と人数を選ぶと、宿泊料金の内訳が出ます。※制作実績用の架空の宿のデモサイトです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --ai:#1F3A5F;         /* 藍 */
+  --ai-deep:#14263F;
+  --ai-mid:#2E5A87;
+  --ai-soft:#DCE5EE;
+  --kinari:#F4EFE3;     /* 生成り */
+  --washi:#FBF8F1;
+  --kaki:#D9783A;       /* 柿色（塗り用） */
+  --kaki-ink:#9C4A17;   /* 柿色（文字用。生成り上で約5.3:1） */
+  --kaki-glow:#F2A25C;
+  --ink:#1B2433;
+  --muted:#4F5A6B;      /* 生成り上で約6:1 */
+  --off:#646D7C;        /* 選べない日の文字（生成り上で約4.9:1） */
+  --rule:rgba(27,36,51,.14);
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --en:"Cormorant Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--mincho);font-size:16px;line-height:2;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3{font-weight:600;line-height:1.5;word-break:auto-phrase;text-wrap:balance}
+:focus-visible{outline:2px solid var(--kaki);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.nw{display:inline-block}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.demo-bar{background:var(--ai-deep);color:#D5DEEA;font-size:11.5px;line-height:1.6;padding:7px 16px;text-align:center;font-family:system-ui,sans-serif;letter-spacing:.02em}
+.demo-bar a{color:#fff}
+
+/* reveal（JSが動くときだけ隠す） */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+html.js.show-all .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:30;background:rgba(251,248,241,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-head.scrolled{border-bottom-color:var(--rule)}
+.head-in{position:relative;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(20px,4vw,48px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px}
+.logo b{display:block;font-size:20px;font-weight:800;letter-spacing:.22em;line-height:1.2}
+.logo small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--muted);line-height:1.3}
+.head-nav{display:flex;align-items:center;gap:24px;font-size:14px}
+.head-nav a{text-decoration:none;position:relative;padding:4px 0}
+.head-nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--kaki);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.head-nav a:not(.cta):hover::after{transform:scaleX(1)}
+.head-nav .cta{background:var(--ai);color:var(--washi);padding:9px 20px;border-radius:2px;transition:background-color .25s}
+.head-nav .cta:hover{background:var(--kaki-ink)}
+.nav-toggle{display:none;border:1px solid var(--rule);background:var(--washi);padding:7px 16px;font-size:13px;cursor:pointer;border-radius:2px}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .head-nav{display:none;position:absolute;top:calc(100% + 6px);right:clamp(20px,4vw,48px);flex-direction:column;align-items:stretch;gap:0;min-width:210px;padding:8px;background:var(--washi);border:1px solid var(--rule);box-shadow:0 16px 40px rgba(20,38,63,.16)}
+  .head-nav.open{display:flex}
+  .head-nav a{padding:11px 16px}
+  .head-nav a:not(.cta)::after{display:none}
+  .head-nav .cta{margin-top:6px;text-align:center}
+}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:clamp(640px,calc(100svh - 96px),920px);display:flex;flex-direction:column;overflow:hidden;color:var(--ink);transition:color 1.2s}
+.hero[data-time="night"]{color:var(--kinari)}
+.scene{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.scene *{transition:fill 1.4s ease,stop-color 1.4s ease,opacity 1.4s ease}
+.lyr{will-change:transform}
+/* 昼 */
+.sk1{stop-color:#B7CDE0}.sk2{stop-color:#DCE6EE}.sk3{stop-color:#F3E8D6}
+.orb{fill:#FFF3DC}.halo{opacity:.85}
+.stars{opacity:0}
+.clouds{opacity:.7}
+.m1{fill:#A8BDD0}.m2{fill:#7896B4}.m3{fill:#45698F}
+.tree{fill:#2F5275}
+.wall{fill:#EFE6D2}.roof{fill:#24324A}.base{fill:#3A4658}
+.win{fill:#F3DDB6}.shoji{stroke:#8C7A5E}
+.wglow{opacity:.15}
+.pool{fill:#9DC3DC}.rock{fill:#5C6B80}
+.river{fill:#9DBBD3}.river-hi{stroke:#fff;opacity:.7}
+.refl{opacity:.35}
+.bank{fill:#1F3550}.grass{stroke:#2F4B6E}
+.mist{opacity:.55}
+.toro{fill:#56657A}.toro-light{fill:#F3DDB6}
+.puff{fill:#fff}
+/* 夜 */
+.hero[data-time="night"] .sk1{stop-color:#0A1527}
+.hero[data-time="night"] .sk2{stop-color:#172C4A}
+.hero[data-time="night"] .sk3{stop-color:#33507A}
+.hero[data-time="night"] .orb{fill:#F3EBD8}
+.hero[data-time="night"] .halo{opacity:.35}
+.hero[data-time="night"] .stars{opacity:1}
+.hero[data-time="night"] .clouds{opacity:.08}
+.hero[data-time="night"] .m1{fill:#2C4A6E}
+.hero[data-time="night"] .m2{fill:#213B5C}
+.hero[data-time="night"] .m3{fill:#182E4A}
+.hero[data-time="night"] .tree{fill:#10223A}
+.hero[data-time="night"] .wall{fill:#2A3B55}
+.hero[data-time="night"] .roof{fill:#0D1726}
+.hero[data-time="night"] .base{fill:#0F1B2E}
+.hero[data-time="night"] .win{fill:#FFB766}
+.hero[data-time="night"] .shoji{stroke:#B86A2C}
+.hero[data-time="night"] .wglow{opacity:1}
+.hero[data-time="night"] .pool{fill:#3E6489}
+.hero[data-time="night"] .rock{fill:#24344C}
+.hero[data-time="night"] .river{fill:#23406A}
+.hero[data-time="night"] .river-hi{stroke:#6F8DB5;opacity:.5}
+.hero[data-time="night"] .refl{opacity:1}
+.hero[data-time="night"] .bank{fill:#0B1628}
+.hero[data-time="night"] .grass{stroke:#1C3352}
+.hero[data-time="night"] .mist{opacity:.16}
+.hero[data-time="night"] .toro{fill:#26354D}
+.hero[data-time="night"] .toro-light{fill:#FFB766}
+.hero[data-time="night"] .puff{fill:#E4ECF5}
+/* 入場演出 */
+.rise{animation:riseIn 1.8s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i) * .14s)}
+@keyframes riseIn{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:1}}
+.win{animation:ignite .9s ease both;animation-delay:calc(1.3s + var(--w) * .22s)}
+@keyframes ignite{0%{opacity:0}40%{opacity:.6}55%{opacity:.25}100%{opacity:1}}
+.puff{opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 8s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.55)}25%{opacity:.75}100%{opacity:0;transform:translate(var(--dx,24px),-170px) scale(1.9)}}
+.twk{animation:twinkle 3.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.refl path{animation:shimmer 2.8s ease-in-out infinite alternate}
+.refl path:nth-child(2n){animation-delay:-1.2s}
+@keyframes shimmer{from{opacity:.35;transform:translateX(-4px)}to{opacity:1;transform:translateX(4px)}}
+.cloud{animation:drift 60s linear infinite alternate}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(80px)}}
+.lamp-glow{animation:flicker 3.2s ease-in-out infinite alternate}
+@keyframes flicker{0%{opacity:.75}50%{opacity:1}70%{opacity:.85}100%{opacity:.95}}
+
+.hero-copy{position:relative;z-index:2;padding:clamp(40px,8vh,96px) 0 0}
+.hero .eyebrow{margin:0 0 18px;font-size:14px;letter-spacing:.24em;display:flex;align-items:center;gap:14px}
+.hero .eyebrow::before{content:"";width:36px;height:1px;background:currentColor;opacity:.6}
+.hero h1{margin:0 0 22px;font-size:clamp(29px,5.4vw,68px);font-weight:800;letter-spacing:.1em;line-height:1.42}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln > span{display:inline-block;animation:lineUp 1.3s cubic-bezier(.2,.75,.2,1) both}
+.hero h1 .ln:nth-child(2) > span{animation-delay:.18s}
+.hero h1 em{font-style:normal;color:var(--kaki-ink);transition:color 1.2s}
+.hero[data-time="night"] h1 em{color:var(--kaki-glow)}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+.hero .lead{margin:0 0 30px;max-width:26em;font-size:15.5px;animation:fadeIn 1.4s .5s ease both}
+.hero[data-time="day"] .hero-copy{text-shadow:0 0 18px rgba(244,239,227,.85)}
+.hero[data-time="night"] .hero-copy{text-shadow:0 1px 14px rgba(8,16,30,.85)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;animation:fadeIn 1.4s .75s ease both}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:15px;padding:15px 26px;border:1px solid currentColor;border-radius:2px;text-shadow:none;transition:transform .25s,background-color .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn .arw{display:inline-block;transition:transform .3s}
+.btn:hover .arw{transform:translateX(4px)}
+.btn.primary{background:var(--kaki-ink);border-color:var(--kaki-ink);color:#fff}
+.btn.primary:hover{background:#7F3A10;border-color:#7F3A10}
+.btn.ghost{background:rgba(251,248,241,.6)}
+.hero[data-time="night"] .btn.ghost{background:rgba(10,21,39,.4)}
+.btn.ghost:hover{background:var(--washi);color:var(--ink)}
+.hero-foot{position:absolute;z-index:2;left:0;right:0;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;color:var(--kinari);font-size:12px}
+.timebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timebox .seg{display:inline-flex;border:1px solid rgba(244,239,227,.55);border-radius:2px;overflow:hidden}
+.timebox button{background:transparent;border:0;color:var(--kinari);padding:6px 14px;font-size:12.5px;cursor:pointer;letter-spacing:.14em}
+.timebox button[aria-pressed="true"]{background:var(--kinari);color:var(--ai-deep)}
+.timebox button:hover:not([aria-pressed="true"]){background:rgba(244,239,227,.14)}
+.scroll-cue{display:flex;align-items:center;gap:10px;font-family:var(--en);font-style:italic;font-size:14px;letter-spacing:.12em}
+.scroll-cue i{display:block;width:1px;height:42px;background:rgba(244,239,227,.35);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-42px;width:1px;height:42px;background:var(--kinari);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:42px}}
+@media (max-width:700px){
+  .celestial .orb,.celestial .halo{display:none}
+  .scroll-cue{display:none}
+  .hero .lead{font-size:14.5px}
+  .btn{padding:13px 20px;font-size:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  .rise,.win,.hero h1 .ln > span,.hero .lead,.btns,.twk,.refl path,.cloud,.lamp-glow,.scroll-cue i::after{animation:none}
+  .puff{animation:none;opacity:.4}
+}
+
+/* ===== section ===== */
+section{padding:clamp(84px,11vw,140px) 0;scroll-margin-top:64px}
+.sec-head{margin-bottom:clamp(36px,5vw,56px);max-width:40em}
+.sec-head .en{display:flex;align-items:center;gap:12px;font-family:var(--en);font-style:italic;font-weight:500;font-size:19px;color:var(--kaki-ink);letter-spacing:.08em;margin-bottom:6px}
+.sec-head .en .no{font-family:var(--mincho);font-style:normal;font-size:12px;width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;letter-spacing:0}
+.sec-head h2{margin:0;font-size:clamp(26px,3.4vw,40px);letter-spacing:.1em}
+.sec-head p{margin:16px 0 0;color:var(--muted)}
+.paper{background:var(--washi);border-block:1px solid var(--rule)}
+.dark{background:var(--ai);color:var(--kinari);--muted:#B9C6D8;--rule:rgba(244,239,227,.18)}
+.dark .sec-head .en{color:var(--kaki-glow)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.about .big{font-size:clamp(21px,2.4vw,27px);line-height:1.9;letter-spacing:.08em;margin:0 0 24px;font-weight:600}
+.about p{margin:0 0 16px;color:var(--muted)}
+.points{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.points svg{width:48px;height:48px}
+.points b{display:block;font-size:16.5px}
+.points span{font-size:14px;color:var(--muted)}
+.noren-wrap{position:relative}
+.noren-wrap svg{width:100%;height:auto}
+.np{transform-box:fill-box;transform-origin:50% 0;animation:sway 6.5s ease-in-out infinite alternate}
+.np:nth-of-type(2){animation-delay:-2s}
+.np:nth-of-type(3){animation-delay:-4s}
+@keyframes sway{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+.noren-wrap:hover .np{animation-duration:2.2s}
+@media (prefers-reduced-motion: reduce){.np{animation:none}}
+@media (max-width:860px){.about{grid-template-columns:1fr}.noren-wrap{max-width:420px;margin-inline:auto;order:-1}}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px)}
+.room{display:flex;flex-direction:column;background:var(--washi);border:1px solid var(--rule);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.room:hover,html.js .room.rv.in:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(20,38,63,.45)}
+html.js .room.rv.in{transition:opacity 1s ease,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.room .ill{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.room .ill svg{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.room:hover .ill svg{transform:scale(1.05)}
+.room .tag{position:absolute;top:12px;left:12px;background:var(--ai);color:var(--kinari);font-size:12px;padding:3px 12px;letter-spacing:.16em}
+.room .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.room h3{margin:0;font-size:19px;letter-spacing:.08em}
+.room h3 small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;letter-spacing:.1em}
+.room .d{margin:10px 0 16px;font-size:14px;color:var(--muted);line-height:1.9}
+.spec{margin:0 0 16px;display:grid;grid-template-columns:4.6em 1fr;gap:4px 10px;font-size:13.5px}
+.spec dt{color:var(--muted)}
+.spec dd{margin:0}
+.fee{margin:auto 0 16px;padding:12px 14px;background:var(--kinari);font-size:13.5px;line-height:1.8}
+.fee b{font-size:17px;color:var(--kaki-ink)}
+.fee small{display:block;font-size:11.5px;color:var(--muted)}
+.to-cal{align-self:flex-start;background:none;border:0;padding:4px 0;border-bottom:1px solid var(--ai);color:var(--ai);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;gap:8px}
+.to-cal:hover{color:var(--kaki-ink);border-color:var(--kaki-ink)}
+.ill-steam path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0;animation:wisp 4s ease-in-out infinite}
+.ill-steam path:nth-child(2){animation-delay:1.3s}
+.ill-steam path:nth-child(3){animation-delay:2.6s}
+@keyframes wisp{0%{opacity:0;transform:translateY(10px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+.andon-glow{animation:flicker 2.6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.room,.room .ill svg{transition:none}.room:hover,.room:hover .ill svg{transform:none}.ill-steam path{animation:none;opacity:.6}.andon-glow{animation:none}}
+@media (max-width:900px){.rooms{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+
+/* onsen */
+.onsen{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.onsen-ill svg{width:100%;height:auto}
+.onsen p{margin:0 0 16px;color:var(--muted)}
+.onsen p.lead{color:var(--kinari);font-size:clamp(18px,2vw,21px);line-height:1.9}
+.spring{margin:26px 0 0;display:grid;grid-template-columns:6.5em 1fr;gap:0;font-size:14px;border-top:1px solid var(--rule)}
+.spring dt,.spring dd{padding:12px 0;border-bottom:1px solid var(--rule);margin:0}
+.spring dt{color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin:16px 0 0}
+.drop{animation:dropFall 2.6s ease-in infinite}
+@keyframes dropFall{0%{transform:translateY(0);opacity:0}8%{opacity:1}42%{transform:translateY(52px);opacity:1}43%,100%{transform:translateY(52px);opacity:0}}
+.rip{transform-box:fill-box;transform-origin:center;opacity:0;animation:rip 2.6s ease-out infinite}
+.rip.r2{animation-delay:.35s}
+@keyframes rip{0%,42%{opacity:0;transform:scale(.2)}44%{opacity:.9}100%{opacity:0;transform:scale(2.8)}}
+.o-puff{opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@media (prefers-reduced-motion: reduce){.drop,.rip{animation:none}.o-puff{animation:none;opacity:.35}}
+@media (max-width:860px){.onsen{grid-template-columns:1fr}}
+
+/* meal */
+.meal{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.seasons{display:flex;gap:8px;margin-bottom:24px}
+.seasons button{flex:1;max-width:88px;border:1px solid var(--rule);background:var(--washi);padding:10px 0;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:.2em;border-radius:2px;transition:background-color .25s,border-color .25s,color .25s}
+.seasons button:hover{border-color:var(--ai)}
+.seasons button[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:var(--kinari)}
+.course{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.course li{display:grid;grid-template-columns:5em 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+.course li span{color:var(--kaki-ink);font-size:13px;letter-spacing:.14em;padding-top:2px}
+.course-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.meal-ill{position:relative;background:var(--washi);border:1px solid var(--rule);padding:clamp(16px,3vw,32px)}
+.meal-ill svg{width:100%;height:auto}
+.meal-ill .sz{fill:var(--sz,#E2B23E);transition:fill .6s}
+.motif{opacity:0;transition:opacity .6s}
+.meal-ill[data-season="spring"] .mo-spring,.meal-ill[data-season="summer"] .mo-summer,.meal-ill[data-season="autumn"] .mo-autumn,.meal-ill[data-season="winter"] .mo-winter{opacity:1}
+.meal-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.meal-times div{border:1px solid var(--rule);background:var(--washi);padding:12px 16px;font-size:13.5px;line-height:1.8}
+.meal-times b{display:block;font-size:15px}
+@media (max-width:480px){.meal-times{grid-template-columns:1fr}}
+@media (max-width:860px){.meal{grid-template-columns:1fr}}
+
+/* ===== reserve ===== */
+.rsv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:var(--washi);border:1px solid var(--rule);box-shadow:0 30px 70px -40px rgba(20,38,63,.5)}
+.cal-side{padding:clamp(18px,3.4vw,36px)}
+.plan{padding:clamp(18px,3.4vw,36px);background:var(--ai);color:var(--kinari);--muted:#B9C6D8;--rule:rgba(244,239,227,.2)}
+.lab{margin:0 0 10px;font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.room-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.room-tabs button{border:1px solid var(--rule);background:var(--kinari);padding:10px 6px;cursor:pointer;line-height:1.45;border-radius:2px;transition:border-color .2s,background-color .2s}
+.room-tabs button b{display:block;font-size:16px;letter-spacing:.14em}
+.room-tabs button small{display:block;font-size:11.5px;color:var(--muted)}
+.room-tabs button:hover{border-color:var(--ai)}
+.room-tabs button[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:var(--kinari)}
+.room-tabs button[aria-pressed="true"] small{color:#C9D4E3}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.cal-title{margin:0;font-size:22px;letter-spacing:.12em}
+.months{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.months button{background:var(--washi);border:0;padding:7px 16px;cursor:pointer;font-size:14px}
+.months button + button{border-left:1px solid var(--rule)}
+.months button[aria-pressed="true"]{background:var(--ink);color:var(--washi)}
+.months button:hover:not([aria-pressed="true"]){background:var(--kinari)}
+.wk,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk{margin-bottom:4px}
+.wk span{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.wk span:first-child{color:#A23A2A}.wk span:last-child{color:var(--ai-mid)}
+.cal-grid .blank{min-height:54px}
+.day{position:relative;min-height:54px;border:1px solid var(--rule);background:var(--kinari);border-radius:2px;cursor:pointer;padding:4px 2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:background-color .2s,border-color .2s,transform .2s}
+.day .dn{font-size:14px;font-weight:600}
+.day .mk{font-size:13px;margin-top:3px;font-family:system-ui,sans-serif;font-weight:700}
+.day.ok .mk{color:var(--ai-mid)}
+.day.few .mk{color:var(--kaki-ink)}
+.day .eve{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--kaki)}
+.day:hover:not(:disabled){border-color:var(--ai);transform:translateY(-1px)}
+.day:disabled{cursor:not-allowed;background:transparent;color:var(--off)}
+.day.full:disabled .mk{color:var(--off)}
+.day.closed .mk{font-family:var(--mincho);font-weight:400;font-size:11.5px}
+.day.past{border-style:dashed}
+.day.stay{background:var(--ai-soft);border-color:var(--ai-mid)}
+.day.out{border-color:var(--ai-mid);border-style:dashed}
+.day.out::after{content:"発";position:absolute;bottom:2px;right:4px;font-size:9.5px;color:var(--ai-mid)}
+.day[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:var(--kinari)}
+.day[aria-pressed="true"] .mk{color:var(--kaki-glow)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--muted)}
+.legend b{font-family:system-ui,sans-serif;margin-right:4px}
+.legend .k-ok{color:var(--ai-mid)}.legend .k-few{color:var(--kaki-ink)}
+.legend .k-eve{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--kaki);margin-right:6px;vertical-align:1px}
+.cal-note{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.plan-t{margin:0 0 16px;font-size:20px;letter-spacing:.12em}
+.plan-sum{margin:0 0 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
+.plan-sum dt{color:var(--muted);white-space:nowrap}
+.plan-sum dd{margin:0}
+.plan-sum dd.empty{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{min-width:64px;border:1px solid rgba(244,239,227,.4);background:transparent;color:var(--kinari);padding:8px 14px;cursor:pointer;border-radius:2px;font-size:14.5px;transition:background-color .2s,border-color .2s}
+.chips button:hover:not([aria-pressed="true"]){background:rgba(244,239,227,.1);border-color:var(--kinari)}
+.chips button[aria-pressed="true"]{background:var(--kinari);border-color:var(--kinari);color:var(--ai-deep);font-weight:600}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.plan :focus-visible{outline-color:var(--kaki-glow)}
+.est{border-top:1px solid var(--rule);padding-top:16px}
+.bd{list-style:none;margin:0;padding:0;font-size:13.5px}
+.bd li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.bd li .c{grid-column:1;color:var(--muted);font-size:12.5px}
+.bd li b{grid-column:2;grid-row:1 / span 2;align-self:center;font-weight:600;font-size:15px;white-space:nowrap}
+.bd .tg{display:inline-block;margin-left:6px;font-size:11px;padding:0 7px;border:1px solid currentColor;border-radius:2px;line-height:1.6;vertical-align:1px}
+.bd .tg.eve{color:var(--kaki-glow)}
+.bd .hint{display:block;color:var(--muted);font-size:13.5px;padding:6px 0 10px;border:0}
+.warn{margin:12px 0 0;padding:12px 14px;background:rgba(242,162,92,.14);border-left:3px solid var(--kaki-glow);font-size:13.5px;line-height:1.8}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0 18px}
+.total-row span{font-size:13px;color:var(--muted)}
+.total-row strong{font-size:clamp(26px,3vw,32px);letter-spacing:.04em;font-weight:800}
+.go{width:100%;border:0;background:var(--kaki-ink);color:#fff;padding:16px;font-weight:600;font-size:15.5px;letter-spacing:.14em;cursor:pointer;border-radius:2px;transition:background-color .25s,transform .25s}
+.go:hover:not(:disabled){background:#B95A1E;transform:translateY(-2px)}
+.go:disabled{background:rgba(244,239,227,.16);color:#B9C6D8;cursor:not-allowed}
+.fine{margin:14px 0 0;font-size:12px;color:var(--muted);line-height:1.8}
+@media (max-width:920px){.rsv{grid-template-columns:1fr}}
+@media (max-width:480px){
+  .wk,.cal-grid{gap:3px}
+  .day,.cal-grid .blank{min-height:46px}
+  .day .dn{font-size:13px}
+  .day .eve{top:3px;right:3px;width:5px;height:5px}
+  .room-tabs button b{font-size:15px;letter-spacing:.08em}
+  .room-tabs button small{font-size:10.5px;letter-spacing:0}
+  .day.out::after{display:none}
+}
+
+/* stay timeline */
+.flow{position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.flow::before{content:"";position:absolute;left:0;right:0;top:10px;height:6px;border-radius:3px;background:linear-gradient(90deg,#F2D6A2 0%,#E9A468 24%,#7B5E86 40%,#1F3A5F 52%,#14263F 70%,#7E9CBF 84%,#F3DFB6 100%)}
+.flow li{position:relative;padding-top:40px}
+.flow li::before{content:"";position:absolute;top:5px;left:0;width:16px;height:16px;border-radius:50%;background:var(--washi);border:2px solid var(--ai)}
+.flow .t{font-family:var(--en);font-style:italic;font-weight:600;font-size:24px;line-height:1;color:var(--ai)}
+.flow .t small{display:block;font-family:var(--mincho);font-style:normal;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:4px;letter-spacing:.12em}
+.flow h3{margin:10px 0 6px;font-size:16px;letter-spacing:.06em}
+.flow p{margin:0;font-size:13px;color:var(--muted);line-height:1.85}
+html.js .flow.rv::before{transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .2s}
+html.js .flow.rv.in::before,html.js.show-all .flow.rv::before{transform:none}
+@media (max-width:980px){
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow::before{left:5px;right:auto;top:0;bottom:0;width:6px;height:auto;background:linear-gradient(180deg,#F2D6A2 0%,#E9A468 24%,#7B5E86 40%,#1F3A5F 52%,#14263F 70%,#7E9CBF 84%,#F3DFB6 100%)}
+  html.js .flow.rv::before{transform:scaleY(0);transform-origin:top}
+  .flow li{padding:0 0 26px 40px;display:grid;grid-template-columns:5.2em 1fr;gap:0 14px}
+  .flow li::before{top:4px;left:0}
+  .flow .t{grid-row:1 / span 2;padding-top:2px}
+  .flow h3{margin:0 0 4px}
+}
+@media (prefers-reduced-motion: reduce){html.js .flow.rv::before{transform:none;transition:none}}
+
+/* faq */
+.faq{max-width:800px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"問";flex:none;font-size:12px;width:26px;height:26px;display:grid;place-items:center;background:var(--ai);color:var(--kinari);border-radius:50%;margin-top:1px}
+.faq summary span{flex:1}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-right:1.5px solid var(--kaki-ink);border-bottom:1.5px solid var(--kaki-ink);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{margin:0 4px 22px 46px;color:var(--muted);font-size:14.5px}
+
+/* access */
+.access{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.info{margin:0;display:grid;grid-template-columns:6.5em 1fr;font-size:14.5px;border-top:1px solid var(--rule)}
+.info dt,.info dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.info dt{color:var(--muted)}
+.pickup{margin-top:24px;padding:18px 20px;border:1px solid var(--ai);background:var(--washi)}
+.pickup b{display:block;font-size:16px;margin-bottom:4px}
+.pickup p{margin:0;font-size:14px;color:var(--muted)}
+.map{position:relative;border:1px solid var(--rule);background:#EAE3D2}
+.map svg{width:100%;height:auto}
+.map span{position:absolute;left:8px;bottom:8px;font-size:11px;color:var(--muted);background:rgba(251,248,241,.9);padding:0 8px}
+.route{stroke-dasharray:6 9;animation:route 1.6s linear infinite}
+@keyframes route{to{stroke-dashoffset:-30}}
+@media (prefers-reduced-motion: reduce){.route{animation:none}}
+@media (max-width:860px){.access{grid-template-columns:1fr}}
+
+footer{background:var(--ai-deep);color:#C3CEDD;padding:56px 0 60px;text-align:center;font-size:12.5px;line-height:2.1}
+footer .f-logo{display:inline-flex;align-items:center;gap:10px;color:var(--kinari);font-size:18px;font-weight:800;letter-spacing:.24em;margin-bottom:16px}
+footer .f-logo svg{width:34px;height:34px}
+footer p{margin:0}
+footer a{color:#fff}
+
+/* dialog */
+dialog{border:0;padding:0;max-width:480px;width:calc(100% - 32px);max-height:calc(100% - 32px);color:var(--ink);background:var(--washi);box-shadow:0 30px 80px rgba(10,20,40,.35);border-top:4px solid var(--ai)}
+dialog::backdrop{background:rgba(14,26,44,.6)}
+.dlg{padding:30px 28px 26px}
+.dlg h2{font-size:20px;margin:0 0 16px;letter-spacing:.1em}
+.dlg dl{display:grid;grid-template-columns:5em 1fr;gap:8px 10px;margin:0 0 16px;font-size:14px}
+.dlg dt{color:var(--muted)}
+.dlg dd{margin:0}
+.dlg dd.tot{font-size:18px;font-weight:800}
+.dlg p{margin:0 0 20px;font-size:13px;color:var(--muted);line-height:1.9;padding:12px 14px;background:var(--kinari)}
+.dlg button{width:100%;padding:13px;border:1px solid var(--ai);background:var(--ai);color:var(--kinari);font-weight:600;cursor:pointer;letter-spacing:.14em;border-radius:2px}
+.dlg button:hover{background:var(--ai-deep)}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">制作実績用のデモサイトです。宿・料金・空室状況はすべて架空です。制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></div>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="#top" aria-label="湯宿 しずく庵 トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1F3A5F"/><path d="M20 7C20 7 11 18 11 24a9 9 0 0 0 18 0C29 18 20 7 20 7Z" fill="#F4EFE3"/><circle cx="20" cy="24.5" r="3.4" fill="#D9783A"/></svg>
+      <span><small>ささめ温泉</small><b>しずく庵</b></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="headNav">メニュー</button>
+    <nav class="head-nav" id="headNav" aria-label="ページ内">
+      <a href="#about">宿のこと</a><a href="#rooms">客室</a><a href="#onsen">お湯</a><a href="#meal">お食事</a><a href="#access">アクセス</a><a class="cta" href="#reserve">空室・ご予約</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== FV ===== -->
+  <div class="hero" id="hero" data-time="day">
+    <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop class="sk1" offset="0"/><stop class="sk2" offset=".55"/><stop class="sk3" offset="1"/></linearGradient>
+        <radialGradient id="gGlow"><stop offset="0" stop-color="#FFEBCB" stop-opacity=".95"/><stop offset="1" stop-color="#FFEBCB" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gLamp"><stop offset="0" stop-color="#FFD39A" stop-opacity=".95"/><stop offset=".45" stop-color="#F2A25C" stop-opacity=".45"/><stop offset="1" stop-color="#F2A25C" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="fSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+        <filter id="fCloud" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+        <symbol id="cedar" viewBox="0 0 40 120"><path d="M20 0L33 38H27L37 70H29L40 102H22V120H18V102H0L11 70H3L13 38H7Z"/></symbol>
+      </defs>
+      <rect x="-100" y="-100" width="1800" height="1200" fill="url(#gSky)"/>
+
+      <g class="lyr" data-d=".04"><g class="celestial">
+        <circle class="halo" cx="1270" cy="250" r="200" fill="url(#gGlow)"/>
+        <circle class="orb" cx="1270" cy="250" r="62"/>
+        <g class="stars" id="stars" fill="#F4EFE3"></g>
+        <g class="clouds" fill="#fff" filter="url(#fCloud)">
+          <ellipse class="cloud" cx="260" cy="210" rx="170" ry="26"/>
+          <ellipse class="cloud" cx="760" cy="150" rx="120" ry="18" style="animation-delay:-20s"/>
+          <ellipse class="cloud" cx="1460" cy="330" rx="150" ry="22" style="animation-delay:-40s"/>
+        </g>
+      </g></g>
+
+      <g class="lyr" data-d=".12"><g class="rise" style="--i:0">
+        <path class="m1" d="M-100 560C40 520 150 470 270 478C390 430 500 380 620 440C720 492 790 420 900 404C1020 386 1110 470 1210 456C1320 440 1420 380 1530 420C1600 446 1650 452 1700 450V1000H-100Z"/>
+        <rect class="mist" x="-100" y="500" width="1800" height="150" fill="url(#gMist)"/>
+      </g></g>
+
+      <g class="lyr" data-d=".24"><g class="rise" style="--i:1">
+        <path class="m2" d="M-100 650C60 590 190 548 330 590C450 626 540 560 660 538C790 516 870 600 980 608C1090 616 1180 540 1300 556C1420 572 1520 620 1700 590V1000H-100Z"/>
+        <rect class="mist" x="-100" y="600" width="1800" height="130" fill="url(#gMist)"/>
+      </g></g>
+
+      <g class="lyr" data-d=".42"><g class="rise" style="--i:2">
+        <path class="m3" d="M-100 770C150 718 380 700 560 728C680 748 740 712 860 702C1000 690 1170 700 1300 688C1420 678 1540 700 1700 712V1000H-100Z"/>
+        <g class="tree">
+          <use href="#cedar" x="-40" y="630" width="50" height="150"/><use href="#cedar" x="20" y="660" width="40" height="120"/>
+          <use href="#cedar" x="90" y="618" width="54" height="160"/><use href="#cedar" x="160" y="664" width="38" height="110"/>
+          <use href="#cedar" x="420" y="640" width="46" height="138"/><use href="#cedar" x="470" y="670" width="34" height="100"/>
+          <use href="#cedar" x="620" y="642" width="40" height="120"/>
+          <use href="#cedar" x="1110" y="620" width="44" height="130"/><use href="#cedar" x="1160" y="650" width="34" height="100"/>
+          <use href="#cedar" x="1420" y="600" width="56" height="168"/><use href="#cedar" x="1490" y="640" width="42" height="130"/><use href="#cedar" x="1560" y="616" width="50" height="150"/>
+        </g>
+        <!-- 宿 -->
+        <g class="inn">
+          <g class="wglow" fill="url(#gLamp)">
+            <circle cx="838" cy="666" r="46"/><circle cx="888" cy="666" r="46"/><circle cx="1028" cy="666" r="46"/>
+            <circle cx="878" cy="596" r="42"/><circle cx="940" cy="596" r="42"/><circle cx="1002" cy="596" r="42"/>
+            <circle class="lamp-glow" cx="925" cy="672" r="30"/><circle class="lamp-glow" cx="995" cy="672" r="30"/>
+          </g>
+          <rect class="base" x="790" y="700" width="300" height="14"/>
+          <rect class="wall" x="805" y="630" width="270" height="72"/>
+          <rect class="wall" x="842" y="570" width="196" height="48"/>
+          <path class="roof" d="M818 576H1062L1034 538H846Z"/>
+          <path class="roof" d="M838 538H1042" stroke="#0D1726" stroke-width="4"/>
+          <path class="roof" d="M780 638H1100L1078 612H802Z"/>
+          <g>
+            <rect class="win" x="820" y="648" width="36" height="38" style="--w:0"/>
+            <rect class="win" x="870" y="648" width="36" height="38" style="--w:1"/>
+            <rect class="win" x="1010" y="648" width="36" height="38" style="--w:2"/>
+            <rect class="win" x="857" y="582" width="42" height="28" style="--w:3"/>
+            <rect class="win" x="919" y="582" width="42" height="28" style="--w:4"/>
+            <rect class="win" x="981" y="582" width="42" height="28" style="--w:5"/>
+          </g>
+          <g class="shoji" stroke-width="1.6" fill="none">
+            <path d="M838 648V686M820 661H856M820 674H856"/><path d="M888 648V686M870 661H906M870 674H906"/><path d="M1028 648V686M1010 661H1046M1010 674H1046"/>
+            <path d="M878 582V610M857 596H899"/><path d="M940 582V610M919 596H961"/><path d="M1002 582V610M981 596H1023"/>
+          </g>
+          <!-- 玄関と暖簾 -->
+          <rect x="930" y="646" width="60" height="56" fill="#0D1726"/>
+          <path d="M932 646H988V668H932Z" fill="#1F3A5F"/>
+          <path d="M950 646V668M970 646V668" stroke="#F4EFE3" stroke-width="1.2" opacity=".7"/>
+          <path d="M960 652c0 0-4 5-4 8a4 4 0 0 0 8 0c0-3-4-8-4-8z" fill="#F4EFE3"/>
+          <ellipse class="toro-light lamp-glow" cx="925" cy="672" rx="6" ry="9"/>
+          <ellipse class="toro-light lamp-glow" cx="995" cy="672" rx="6" ry="9"/>
+          <!-- 露天風呂 -->
+          <ellipse class="rock" cx="736" cy="712" rx="58" ry="14"/>
+          <ellipse class="pool" cx="736" cy="708" rx="46" ry="9"/>
+          <path d="M700 700V676M716 700V672M756 700V672M772 700V676" class="roof" stroke="#24324A" stroke-width="3" opacity=".5"/>
+        </g>
+        <g class="steam" filter="url(#fSoft)">
+          <ellipse class="puff" cx="720" cy="690" rx="26" ry="20" style="--dl:0s;--dx:-20px"/>
+          <ellipse class="puff" cx="746" cy="688" rx="30" ry="22" style="--dl:-2.6s;--dx:30px"/>
+          <ellipse class="puff" cx="736" cy="694" rx="24" ry="18" style="--dl:-5.2s;--dx:6px"/>
+        </g>
+      </g></g>
+
+      <g class="lyr" data-d=".62"><g class="rise" style="--i:3">
+        <path class="river" d="M-100 812C200 782 520 800 820 786C1100 774 1380 798 1700 776V892C1400 905 1120 870 850 884C560 900 260 870 -100 902Z"/>
+        <g class="river-hi" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M80 836H200M330 858H420M560 830H640M1180 840H1290M1420 862H1520"/>
+        </g>
+        <g class="refl" stroke="#FFB766" stroke-width="4" stroke-linecap="round">
+          <path d="M822 812H856"/><path d="M872 826H904"/><path d="M1012 818H1046"/><path d="M860 842H896"/><path d="M924 832H962"/><path d="M986 848H1020"/><path d="M948 860H978"/>
+        </g>
+        <g class="steam" filter="url(#fSoft)">
+          <ellipse class="puff" cx="420" cy="812" rx="60" ry="18" style="--dl:-1s;--dx:40px"/>
+          <ellipse class="puff" cx="1220" cy="804" rx="70" ry="20" style="--dl:-4s;--dx:-30px"/>
+          <ellipse class="puff" cx="640" cy="816" rx="50" ry="16" style="--dl:-6s;--dx:20px"/>
+        </g>
+      </g></g>
+
+      <g class="lyr" data-d=".88"><g class="rise" style="--i:4">
+        <path class="bank" d="M-100 905C150 876 420 906 720 896C1040 884 1320 916 1700 888V1100H-100Z"/>
+        <g class="grass" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M60 912C56 890 50 878 40 868M72 914C74 890 80 874 92 862M84 916C88 898 98 888 110 884"/>
+          <path d="M1320 912C1316 890 1310 878 1300 868M1334 914C1336 892 1342 878 1354 866M1346 916C1352 900 1362 892 1374 888"/>
+          <path d="M500 904C498 888 492 878 484 872M512 904C514 888 520 878 530 872"/>
+        </g>
+        <!-- 石灯籠 -->
+        <g class="toro">
+          <rect x="584" y="896" width="44" height="10" rx="2"/>
+          <rect x="598" y="862" width="16" height="36"/>
+          <rect x="588" y="852" width="36" height="10" rx="2"/>
+          <rect x="592" y="826" width="28" height="26"/>
+          <path d="M576 828H636L622 812H590Z"/>
+          <circle cx="606" cy="806" r="5"/>
+        </g>
+        <circle class="wglow lamp-glow" cx="606" cy="839" r="40" fill="url(#gLamp)"/>
+        <rect class="toro-light lamp-glow" x="598" y="832" width="16" height="14"/>
+      </g></g>
+    </svg>
+
+    <div class="wrap hero-copy">
+      <p class="eyebrow">架空県ささめ温泉　客室六室の湯宿</p>
+      <h1><span class="ln"><span>湯けむりの向こう、</span></span><span class="ln"><span>六つの<em>灯り</em>。</span></span></h1>
+      <p class="lead">聞こえるのは、川の音と湯のしずくの音だけ。ささめ川のほとりで、一日に六組のお客さまをお迎えしています。</p>
+      <div class="btns">
+        <a class="btn primary" href="#reserve">空室カレンダーを見る<span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#rooms">客室を見る</a>
+      </div>
+    </div>
+
+    <div class="wrap hero-foot">
+      <div class="timebox">
+        <span id="time-l">景色</span>
+        <div class="seg" role="group" aria-labelledby="time-l">
+          <button type="button" data-time="day" aria-pressed="true">朝</button><button type="button" data-time="night" aria-pressed="false">夜</button>
+        </div>
+        <span id="timeNote" aria-live="polite"></span>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">scroll<i></i></div>
+    </div>
+  </div>
+
+  <!-- ===== 宿のこと ===== -->
+  <section id="about" aria-labelledby="about-t">
+    <div class="wrap about">
+      <div>
+        <div class="sec-head rv"><span class="en"><span class="no">壱</span>About</span><h2 id="about-t">宿のこと</h2></div>
+        <p class="big rv">川の音を聞きながら、<span class="nw">なにもしない一日を。</span></p>
+        <p class="rv">しずく庵は、ささめ川の流れに沿って建つ、客室六室の小さな湯宿です。湯船から落ちるしずくの音が、宿の名前の由来になりました。</p>
+        <p class="rv">お部屋の数を少なくしているのは、お風呂でも食事処でも、ほかのお客さまとあまり顔を合わせずに過ごしていただくためです。</p>
+        <ul class="points rv">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DCE5EE"/><g fill="#1F3A5F"><rect x="12" y="14" width="7" height="7"/><rect x="21" y="14" width="7" height="7"/><rect x="30" y="14" width="7" height="7"/><rect x="12" y="25" width="7" height="7"/><rect x="21" y="25" width="7" height="7"/></g><rect x="30" y="25" width="7" height="7" fill="#D9783A"/></svg><div><b>客室は六室だけ</b><span>露天風呂付き、和洋室、ひとり旅の三つの間取り</span></div></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DCE5EE"/><path d="M8 30c5-4 9 4 16 0s11 4 16 0" stroke="#1F3A5F" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 22c-3-4 3-6 0-10M26 22c-3-4 3-6 0-10" stroke="#2E5A87" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><b>川べりの大浴場と貸切風呂</b><span>空いていれば、貸切風呂は予約なしで何度でも</span></div></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#DCE5EE"/><path d="M12 26h24c0 6-5 10-12 10s-12-4-12-10z" fill="#1F3A5F"/><path d="M16 24c2-5 14-5 16 0" stroke="#D9783A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30 12l6 12" stroke="#1F3A5F" stroke-width="2" stroke-linecap="round"/></svg><div><b>夕食は個室の食事処で</b><span>季節ごとに献立を替える、川と山の会席</span></div></li>
+        </ul>
+      </div>
+      <div class="noren-wrap rv">
+        <svg viewBox="0 0 360 330" role="img" aria-label="藍色の暖簾がかかった宿の玄関のイラスト。暖簾には、しずくの印と「しずく」の文字">
+          <rect width="360" height="330" fill="#E8DFCB"/>
+          <rect x="20" y="20" width="320" height="290" fill="#D6C9AC"/>
+          <rect x="46" y="58" width="268" height="252" fill="#1B2433"/>
+          <rect x="56" y="70" width="248" height="240" fill="#2A3346"/>
+          <path d="M60 300H300" stroke="#F2A25C" stroke-width="2" opacity=".3"/>
+          <circle cx="180" cy="270" r="80" fill="#F2A25C" opacity=".12"/>
+          <rect x="20" y="36" width="320" height="16" fill="#7A5B3C"/>
+          <rect x="34" y="52" width="292" height="6" fill="#5E432A"/>
+          <rect x="40" y="58" width="280" height="4" rx="2" fill="#3F2C1C"/>
+          <g fill="#1F3A5F">
+            <path class="np" d="M48 60H128V214Q88 222 48 214Z"/>
+            <path class="np" d="M134 60H226V214Q180 222 134 214Z"/>
+            <path class="np" d="M232 60H312V214Q272 222 232 214Z"/>
+          </g>
+          <path d="M180 96c0 0-18 22-18 34a18 18 0 0 0 36 0c0-12-18-34-18-34z" fill="#F4EFE3"/>
+          <circle cx="180" cy="131" r="6" fill="#D9783A"/>
+          <text x="88" y="180" text-anchor="middle" font-size="26" fill="#F4EFE3" font-family="Shippori Mincho B1, serif" font-weight="800">し</text>
+          <text x="180" y="190" text-anchor="middle" font-size="26" fill="#F4EFE3" font-family="Shippori Mincho B1, serif" font-weight="800">ず</text>
+          <text x="272" y="180" text-anchor="middle" font-size="26" fill="#F4EFE3" font-family="Shippori Mincho B1, serif" font-weight="800">く</text>
+          <rect x="0" y="300" width="360" height="30" fill="#8C8270"/>
+          <rect x="100" y="292" width="160" height="12" fill="#A79D88"/>
+          <g>
+            <rect x="8" y="232" width="20" height="38" rx="9" fill="#F2A25C"/>
+            <path d="M8 240H28M8 250H28M8 260H28" stroke="#C26A26" stroke-width="1"/>
+            <rect x="14" y="226" width="8" height="6" fill="#1B2433"/><rect x="14" y="270" width="8" height="5" fill="#1B2433"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 客室 ===== -->
+  <section class="paper" id="rooms" aria-labelledby="rooms-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en"><span class="no">弐</span>Rooms</span><h2 id="rooms-t">客室</h2><p>三つの間取りに、あわせて六室。どのお部屋からも、ささめ川と向こうの山が見えます。</p></div>
+      <div class="rooms" id="roomCards"></div>
+    </div>
+  </section>
+
+  <!-- ===== お湯 ===== -->
+  <section class="dark" id="onsen" aria-labelledby="onsen-t">
+    <div class="wrap onsen">
+      <div class="onsen-ill rv">
+        <svg viewBox="0 0 480 380" role="img" aria-label="夜の露天風呂のイラスト。竹の樋からしずくが落ちて、湯面に輪が広がる">
+          <defs>
+            <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1C33"/><stop offset="1" stop-color="#2A4566"/></linearGradient>
+            <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D6A96"/><stop offset="1" stop-color="#244569"/></linearGradient>
+          </defs>
+          <rect width="480" height="380" fill="url(#gNight)"/>
+          <circle cx="380" cy="70" r="26" fill="#F3EBD8"/>
+          <circle cx="380" cy="70" r="60" fill="#F3EBD8" opacity=".08"/>
+          <g fill="#F4EFE3"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="70" r="1.1"/><circle cx="230" cy="30" r="1.5"/><circle cx="300" cy="110" r="1"/><circle cx="440" cy="140" r="1.2"/><circle cx="20" cy="120" r="1"/></g>
+          <path d="M0 200C80 150 150 140 230 170C310 200 380 150 480 160V380H0Z" fill="#1A3150"/>
+          <g stroke="#3B5373" stroke-width="7">
+            <path d="M40 120V250M56 116V250M72 120V250M88 116V250M104 120V250M120 116V250"/>
+          </g>
+          <path d="M30 140H130M30 200H130" stroke="#4F6886" stroke-width="3"/>
+          <ellipse cx="250" cy="300" rx="220" ry="60" fill="#3A4A60"/>
+          <ellipse cx="250" cy="292" rx="196" ry="46" fill="url(#gWater)"/>
+          <path d="M120 290C170 282 210 296 260 288M300 300C340 294 370 302 400 296" stroke="#6F98C2" stroke-width="2" fill="none" opacity=".6"/>
+          <g fill="#4C5D74">
+            <ellipse cx="56" cy="300" rx="34" ry="20"/><ellipse cx="96" cy="334" rx="40" ry="20"/><ellipse cx="170" cy="350" rx="44" ry="18"/>
+            <ellipse cx="260" cy="356" rx="48" ry="16"/><ellipse cx="350" cy="348" rx="44" ry="18"/><ellipse cx="420" cy="326" rx="40" ry="20"/><ellipse cx="452" cy="290" rx="30" ry="22"/>
+            <ellipse cx="400" cy="250" rx="36" ry="16"/><ellipse cx="320" cy="244" rx="40" ry="12"/><ellipse cx="94" cy="256" rx="40" ry="14"/>
+          </g>
+          <g fill="#5E7089" opacity=".7"><ellipse cx="60" cy="294" rx="18" ry="6"/><ellipse cx="260" cy="350" rx="22" ry="5"/><ellipse cx="420" cy="320" rx="18" ry="6"/></g>
+          <!-- 竹の樋 -->
+          <path d="M100 196L216 224" stroke="#7F9A52" stroke-width="12" stroke-linecap="round"/>
+          <path d="M100 196L216 224" stroke="#A3BC6E" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+          <path d="M150 208V214" stroke="#5E7A38" stroke-width="12"/>
+          <rect x="120" y="214" width="8" height="40" fill="#5E7A38"/>
+          <path d="M218 228V232" stroke="#9DC3DC" stroke-width="2.5" stroke-linecap="round"/>
+          <circle class="drop" cx="219" cy="232" r="3.6" fill="#BFD8EA"/>
+          <ellipse class="rip" cx="219" cy="288" rx="16" ry="4" fill="none" stroke="#BFD8EA" stroke-width="1.6"/>
+          <ellipse class="rip r2" cx="219" cy="288" rx="16" ry="4" fill="none" stroke="#BFD8EA" stroke-width="1.2"/>
+          <!-- 湯けむり -->
+          <g filter="url(#fSoft)" fill="#E4ECF5">
+            <ellipse class="o-puff" cx="200" cy="270" rx="44" ry="20" style="--dl:0s;--dx:20px"/>
+            <ellipse class="o-puff" cx="300" cy="276" rx="50" ry="22" style="--dl:-2.4s;--dx:-24px"/>
+            <ellipse class="o-puff" cx="360" cy="280" rx="40" ry="18" style="--dl:-4.6s;--dx:16px"/>
+          </g>
+          <!-- 灯籠 -->
+          <circle class="lamp-glow" cx="430" cy="214" r="34" fill="#F2A25C" opacity=".22"/>
+          <rect x="420" y="200" width="20" height="26" fill="#FFB766" class="lamp-glow"/>
+          <path d="M410 202H450L442 190H418Z" fill="#26354D"/><rect x="424" y="226" width="12" height="20" fill="#26354D"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sec-head rv"><span class="en"><span class="no">参</span>Hot spring</span><h2 id="onsen-t">お湯</h2></div>
+        <p class="lead rv">湯船に落ちる、ひとしずくの音を<span class="nw">聞きながら。</span></p>
+        <p class="rv">大浴場は、川べりに張り出した露天風呂と、ひのきの内湯。夜中に男女を入れ替えるので、一泊で両方のお風呂に入れます。</p>
+        <p class="rv">貸切風呂は、空いていればいつでも、予約なしでお使いいただけます。内側から鍵をかけて、ご家族やおふたりで。</p>
+        <dl class="spring rv">
+          <dt>泉質</dt><dd>単純温泉（架空の設定です）</dd>
+          <dt>源泉</dt><dd>ささめ一号泉・源泉かけ流し（架空）</dd>
+          <dt>お風呂</dt><dd>大浴場（露天・内湯）2か所、貸切風呂 1か所</dd>
+          <dt>入浴時間</dt><dd>15:00〜翌10:00（清掃のため 1:00〜5:00 はお休み）</dd>
+        </dl>
+        <p class="note rv">泉質・源泉の名前はデモ用の架空の設定です。体調のすぐれないときや飲酒後の入浴はお控えください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== お食事 ===== -->
+  <section id="meal" aria-labelledby="meal-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en"><span class="no">肆</span>Cuisine</span><h2 id="meal-t">季節の献立</h2><p>夕食は、仕切りのある個室の食事処で。川魚と山の野菜を中心に、季節ごとに献立を替えています。</p></div>
+      <div class="meal">
+        <div class="rv">
+          <div class="seasons" role="group" aria-label="季節を選ぶ" id="seasons"></div>
+          <div aria-live="polite">
+            <ol class="course" id="course"></ol>
+            <p class="course-note" id="courseNote"></p>
+          </div>
+          <div class="meal-times">
+            <div><b>夕食 18:00 / 18:30</b>個室の食事処で</div>
+            <div><b>朝食 7:30 / 8:30</b>川の見える広間で</div>
+          </div>
+        </div>
+        <div class="meal-ill rv" id="mealIll" data-season="winter">
+          <svg viewBox="0 0 420 300" role="img" aria-label="お膳を上から見たイラスト。ご飯、お椀、お造り、焼き物、小鉢が並び、季節の飾りが添えてある">
+            <rect x="18" y="26" width="384" height="250" rx="14" fill="#5B2620"/>
+            <rect x="32" y="40" width="356" height="222" rx="8" fill="#6E2E26"/>
+            <path d="M40 48H380" stroke="#8A3D32" stroke-width="2" opacity=".6"/>
+            <!-- 小鉢 -->
+            <circle cx="88" cy="96" r="34" fill="#C9B48E"/><circle cx="88" cy="96" r="26" fill="#ECE3CD"/>
+            <path d="M72 96c6-8 18-10 30-4M76 104c8-4 18-2 24 2" stroke="#6F8A4A" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- 造り -->
+            <rect x="148" y="58" width="130" height="78" rx="10" fill="#DCE5EE"/>
+            <g fill="none" stroke="#2E5A87" stroke-width="1.6" opacity=".55"><circle cx="160" cy="70" r="7"/><circle cx="266" cy="70" r="7"/><circle cx="160" cy="124" r="7"/><circle cx="266" cy="124" r="7"/></g>
+            <g><ellipse cx="190" cy="98" rx="14" ry="22" fill="#F2C6B4" transform="rotate(-24 190 98)"/><ellipse cx="208" cy="98" rx="14" ry="22" fill="#F6D6C8" transform="rotate(-24 208 98)"/><ellipse cx="226" cy="98" rx="14" ry="22" fill="#F2C6B4" transform="rotate(-24 226 98)"/></g>
+            <ellipse cx="252" cy="110" rx="8" ry="6" fill="#8DB25A"/>
+            <!-- 焼物（角皿） -->
+            <rect x="300" y="60" width="74" height="74" rx="6" fill="#1B2433" transform="rotate(8 337 97)"/>
+            <path d="M310 100C320 84 352 84 364 98C352 112 320 114 310 100Z" fill="#C98A45"/>
+            <path d="M364 98L374 90V106Z" fill="#B0753A"/>
+            <path d="M326 92V108M338 90V110M350 92V108" stroke="#8E5528" stroke-width="2"/>
+            <!-- 季節の飾り -->
+            <g class="motif mo-spring"><g class="sz"><circle cx="300" cy="140" r="6"/><circle cx="310" cy="134" r="6"/><circle cx="318" cy="143" r="6"/><circle cx="312" cy="152" r="6"/><circle cx="301" cy="151" r="6"/></g><circle cx="309" cy="143" r="3" fill="#FFF3DC"/></g>
+            <g class="motif mo-summer"><path class="sz" d="M296 152C300 130 326 126 340 134C330 150 310 158 296 152Z"/><path d="M298 150L332 136" stroke="#3F6A2E" stroke-width="1.5"/></g>
+            <g class="motif mo-autumn"><path class="sz" d="M318 130L322 141L334 137L327 147L338 154L325 155L327 168L318 158L309 168L311 155L298 154L309 147L302 137L314 141Z"/></g>
+            <g class="motif mo-winter"><circle class="sz" cx="316" cy="148" r="13"/><path d="M316 135c2-5 8-7 12-5" stroke="#4F6B45" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="312" cy="144" r="2" fill="#fff" opacity=".6"/></g>
+            <!-- 香の物 -->
+            <rect x="170" y="160" width="64" height="40" rx="6" fill="#ECE3CD"/>
+            <g><rect x="180" y="170" width="14" height="18" rx="2" fill="#E8C64A"/><rect x="198" y="170" width="14" height="18" rx="2" fill="#B9486A" opacity=".8"/><rect x="216" y="170" width="10" height="18" rx="2" fill="#7FA35A"/></g>
+            <!-- ご飯 -->
+            <circle cx="96" cy="206" r="42" fill="#1B2433"/><circle cx="96" cy="206" r="34" fill="#2A1410"/><circle cx="96" cy="206" r="30" fill="#FBF8F1"/>
+            <g fill="#E9E1CF"><ellipse cx="86" cy="198" rx="3" ry="1.6"/><ellipse cx="100" cy="194" rx="3" ry="1.6"/><ellipse cx="108" cy="208" rx="3" ry="1.6"/><ellipse cx="90" cy="214" rx="3" ry="1.6"/><ellipse cx="98" cy="206" rx="3" ry="1.6"/></g>
+            <!-- 椀 -->
+            <circle cx="318" cy="210" r="42" fill="#1B2433"/><circle cx="318" cy="210" r="34" fill="#3A1A14"/><circle cx="318" cy="210" r="30" fill="#C99B5C"/>
+            <circle cx="310" cy="204" r="7" fill="#F4EFE3"/><path d="M322 214c4-4 10-4 12 0" stroke="#4F6B45" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- 箸 -->
+            <rect x="150" y="226" width="44" height="8" rx="4" fill="#9C4A17"/>
+            <path d="M150 238L292 228M150 246L292 236" stroke="#E8DCC4" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 空室カレンダーと予約 ===== -->
+  <section class="paper" id="reserve" aria-labelledby="reserve-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en"><span class="no">伍</span>Reservation</span><h2 id="reserve-t">空室カレンダーと<span class="nw">ご予約</span></h2><p>お部屋を選んでチェックインの日を押すと、泊数と人数に合わせて料金の内訳が出ます。</p></div>
+      <div class="rsv rv">
+        <div class="cal-side">
+          <p class="lab" id="roomtab-l">お部屋</p>
+          <div class="room-tabs" id="roomTabs" role="group" aria-labelledby="roomtab-l"></div>
+          <div class="cal-head">
+            <h3 class="cal-title" id="calTitle"></h3>
+            <div class="months" id="months" role="group" aria-label="表示する月"></div>
+          </div>
+          <div class="wk" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+          <div class="cal-grid" id="calGrid" role="group" aria-labelledby="calTitle"></div>
+          <ul class="legend">
+            <li><b class="k-ok">◯</b>空室あり</li><li><b class="k-few">△</b>残り1室</li><li><b>×</b>満室</li><li><span class="k-eve" aria-hidden="true"></span>休前日料金</li><li>休＝定休日（毎週水曜の夜）</li>
+          </ul>
+          <p class="cal-note">空室状況は、日付から決めたサンプルの値です。このデモでは金曜・土曜の夜と、年末年始（12月29日〜1月2日の夜）を休前日料金で計算しています。</p>
+          <p class="sr-only" aria-live="polite" id="calLive"></p>
+        </div>
+        <div class="plan" aria-labelledby="plan-t">
+          <h3 class="plan-t" id="plan-t">ご宿泊の内容</h3>
+          <dl class="plan-sum">
+            <dt>お部屋</dt><dd id="pRoom"></dd>
+            <dt>チェックイン</dt><dd id="pIn" class="empty">カレンダーから選んでください</dd>
+            <dt>チェックアウト</dt><dd id="pOut" class="empty">—</dd>
+          </dl>
+          <p class="lab" id="nights-l">泊数</p>
+          <div class="chips" id="nights" role="group" aria-labelledby="nights-l"></div>
+          <p class="lab" id="people-l">人数</p>
+          <div class="chips" id="people" role="group" aria-labelledby="people-l"></div>
+          <div class="est">
+            <p class="lab">料金の内訳</p>
+            <ul class="bd" id="breakdown"></ul>
+            <p class="warn" id="warn" hidden></p>
+            <div class="total-row"><span>合計（税込・サービス料込）</span><strong id="total">—</strong></div>
+            <p class="sr-only" aria-live="polite" id="planLive"></p>
+          </div>
+          <button class="go" id="go" type="button" disabled>予約内容を確認する</button>
+          <p class="fine">料金はサンプル用の仮表記です（1泊2食・1名あたり・税込・サービス料込）。入湯税は1名1泊150円を別にいただきます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 過ごし方 ===== -->
+  <section id="stay" aria-labelledby="stay-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en"><span class="no">陸</span>A night here</span><h2 id="stay-t">しずく庵の<span class="nw">過ごし方</span></h2><p>チェックインから翌朝まで。夕暮れから夜、また朝へと、川の色が変わっていきます。</p></div>
+      <ol class="flow rv">
+        <li><p class="t">15:00<small>到着</small></p><h3>チェックイン</h3><p>帳場で、お茶と柚子餅をお出しします。浴衣は色柄を選べます。</p></li>
+        <li><p class="t">16:00<small>夕方</small></p><h3>湯めぐり</h3><p>明るいうちに、川べりの露天風呂へ。</p></li>
+        <li><p class="t">18:00<small>夕暮れ</small></p><h3>夕食</h3><p>個室の食事処で、季節の献立をゆっくりと。</p></li>
+        <li><p class="t">20:00<small>夜</small></p><h3>川辺の灯り</h3><p>宿の前の川沿いに、行灯をともします。</p></li>
+        <li><p class="t">22:00<small>夜更け</small></p><h3>夜の貸切風呂</h3><p>空いていれば、何度でも。星の見える夜も。</p></li>
+        <li><p class="t">7:30<small>翌朝</small></p><h3>朝食</h3><p>川の見える広間で、土鍋で炊いたご飯を。</p></li>
+        <li><p class="t">10:00<small>出発</small></p><h3>チェックアウト</h3><p>ささめ駅まで、車でお送りします。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="paper" id="faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en"><span class="no">漆</span>Q&amp;A</span><h2 id="faq-t">よくあるご質問</h2></div>
+      <div class="faq rv">
+        <details><summary><span>チェックイン・チェックアウトの時間は？</span></summary><p>チェックインは15:00〜18:00、チェックアウトは10:00です。18時を過ぎそうなときは、夕食の準備の都合がありますので、お電話でお知らせください。</p></details>
+        <details><summary><span>水曜日は泊まれないのですか？</span></summary><p>毎週水曜日の夜は定休日です。火曜日から連泊される場合も、水曜日の夜をまたぐご予約はお受けできません。カレンダーでは「休」と表示しています。</p></details>
+        <details><summary><span>駅からの送迎はありますか？</span></summary><p>ささめ駅から宿まで、車でお迎えにあがります（14:30〜17:30の間、前日までにご予約ください）。お帰りは10:00の出発便で駅までお送りします。</p></details>
+        <details><summary><span>子ども連れでも泊まれますか？</span></summary><p>和洋室と露天風呂付き和室は、お子さま連れでもご利用いただけます。お子さまの料金やお食事は、お電話でご相談ください。ひとり旅の和室は、大人おひとりさま向けのお部屋です。</p></details>
+        <details><summary><span>食べられないものがあるときは？</span></summary><p>ご予約の際にお知らせください。食材によっては、別の料理に替えてご用意します。</p></details>
+        <details><summary><span>キャンセル料はかかりますか？</span></summary><p>前日は宿泊料金の50%、当日とご連絡のない場合は100%をいただきます（デモ用の架空の規定です）。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== アクセス ===== -->
+  <section id="access" aria-labelledby="access-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en"><span class="no">捌</span>Access</span><h2 id="access-t">アクセス</h2></div>
+      <div class="access">
+        <div class="rv">
+          <dl class="info">
+            <dt>住所</dt><dd>架空県ささめ町湯ノ瀬 12</dd>
+            <dt>電話</dt><dd>00-0000-0000（架空）</dd>
+            <dt>電車</dt><dd>ささめ駅から車で約10分（送迎あり）</dd>
+            <dt>お車</dt><dd>ささめIC から約25分。駐車場6台（無料）</dd>
+            <dt>時間</dt><dd>チェックイン 15:00〜18:00／チェックアウト 10:00</dd>
+            <dt>定休日</dt><dd>毎週水曜日の夜</dd>
+          </dl>
+          <div class="pickup"><b>ささめ駅から送迎します</b><p>14:30〜17:30 の間、ご到着の電車に合わせて駅の東口までお迎えにあがります。前日までにお電話かご予約時にお知らせください。</p></div>
+        </div>
+        <div class="map rv" role="img" aria-label="地図のイメージ。ささめ駅の東口から川沿いの道を進み、橋を渡った先に宿がある">
+          <svg viewBox="0 0 480 340" aria-hidden="true">
+            <rect width="480" height="340" fill="#EAE3D2"/>
+            <g fill="#D7DFC6"><ellipse cx="420" cy="40" rx="110" ry="60"/><ellipse cx="60" cy="320" rx="100" ry="50"/><ellipse cx="400" cy="320" rx="80" ry="40"/></g>
+            <path d="M-10 250C80 230 150 270 230 240C310 210 360 230 490 180" stroke="#A9C4D9" stroke-width="30" fill="none"/>
+            <path d="M-10 250C80 230 150 270 230 240C310 210 360 230 490 180" stroke="#C7DAE8" stroke-width="2" fill="none" stroke-dasharray="10 14"/>
+            <path d="M0 70H480" stroke="#1B2433" stroke-width="6"/>
+            <path d="M0 70H480" stroke="#F4EFE3" stroke-width="3" stroke-dasharray="12 12"/>
+            <path d="M120 70V160C120 190 160 200 210 196C260 192 300 180 330 200C350 214 360 230 372 250" stroke="#FBF8F1" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <path class="route" d="M120 84V160C120 190 160 200 210 196C260 192 300 180 330 200C350 214 360 230 372 250" stroke="#9C4A17" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <rect x="334" y="196" width="46" height="18" rx="2" fill="#7A5B3C" transform="rotate(62 357 205)"/>
+            <rect x="80" y="48" width="84" height="40" rx="3" fill="#1F3A5F"/>
+            <text x="122" y="74" text-anchor="middle" font-size="14" fill="#F4EFE3" font-family="Shippori Mincho B1, serif" font-weight="600">ささめ駅</text>
+            <circle cx="220" cy="196" r="8" fill="#FBF8F1" stroke="#1F3A5F" stroke-width="2"/>
+            <text x="220" y="180" text-anchor="middle" font-size="11.5" fill="#1B2433" font-family="Shippori Mincho B1, serif">ささめ温泉口（バス停）</text>
+            <text x="290" y="262" font-size="11.5" fill="#2E5A87" font-family="Shippori Mincho B1, serif">ささめ川</text>
+            <path d="M388 270c0 0-14 18-14 28a14 14 0 0 0 28 0c0-10-14-28-14-28z" fill="#D9783A"/>
+            <circle cx="388" cy="298" r="5" fill="#FBF8F1"/>
+            <rect x="404" y="294" width="70" height="24" rx="2" fill="#1F3A5F"/>
+            <text x="439" y="311" text-anchor="middle" font-size="12.5" fill="#F4EFE3" font-family="Shippori Mincho B1, serif" font-weight="600">しずく庵</text>
+            <g fill="#4F6B45"><path d="M40 150l10-24 10 24z"/><path d="M58 160l10-24 10 24z"/><path d="M420 120l10-24 10 24z"/><path d="M440 130l10-24 10 24z"/></g>
+          </svg>
+          <span>地図はイメージです</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F4EFE3"/><path d="M20 7C20 7 11 18 11 24a9 9 0 0 0 18 0C29 18 20 7 20 7Z" fill="#1F3A5F"/><circle cx="20" cy="24.5" r="3.4" fill="#D9783A"/></svg>湯宿 しずく庵</div>
+    <p>湯宿 しずく庵（架空の宿）｜制作実績用デモサイト<br>空室カレンダーと料金計算は、実際の予約は行われない動作見本です<br>イラスト：コードで描画｜制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <h2 id="dlg-t">ご予約内容の確認</h2>
+    <dl id="dlgList"></dl>
+    <p>デモのため送信されません。実際のサイトでは、このあとお名前・ご連絡先・到着予定の時刻を入力して予約が確定し、確認のメールが届きます。空室の数も、そのとき自動で減ります。</p>
+    <button type="button" data-close>閉じる</button>
+  </div>
+</dialog>
+
+<script>
+/* ===== 宿の設定（すべて架空・料金はサンプル用の仮表記） ===== */
+const ROOMS = [
+  { id:"tsukimi", tag:"月見", name:"露天風呂付き和室", count:2, min:2, max:4, size:"42㎡", layout:"和室十畳＋広縁", wd:32000, eve:38000,
+    desc:"広縁の先に、川を見下ろす檜の露天風呂。夜は湯船から月が見えます。" },
+  { id:"kawane", tag:"川音", name:"和洋室", count:3, min:1, max:3, size:"36㎡", layout:"ツインベッド＋和室六畳", wd:24000, eve:28000,
+    desc:"窓いっぱいに川の流れ。ベッドで休みたい方や、ご家族での旅に。" },
+  { id:"tomoshibi", tag:"灯", name:"ひとり旅の小さな和室", count:1, min:1, max:1, size:"14㎡", layout:"和室四畳半・文机", wd:19000, eve:21000,
+    desc:"丸窓と文机のある、おひとりさま専用のお部屋。本を一冊どうぞ。" }
+];
+const SPA_TAX = 150;            // 入湯税（1名1泊）
+const CLOSED_DAY = 3;           // 水曜の夜は定休日
+const wd = ["日","月","火","水","木","金","土"];
+const yen = (n) => n.toLocaleString("ja-JP") + "円";
+const day = (y, m, d) => new Date(y, m, d, 12);
+const addDays = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const keyOf = (d) => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const fromKey = (k) => { const [y, m, dd] = k.split("-").map(Number); return day(y, m - 1, dd); };
+const md = (d) => `${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}）`;
+const now = new Date();
+const TODAY = day(now.getFullYear(), now.getMonth(), now.getDate());
+
+const isClosed = (d) => d.getDay() === CLOSED_DAY;
+/* 休前日：金・土の夜と、年末年始（12/29〜1/2の夜） */
+const isEve = (d) => d.getDay() === 5 || d.getDay() === 6 || (d.getMonth() === 11 && d.getDate() >= 29) || (d.getMonth() === 0 && d.getDate() <= 2);
+const nightPrice = (r, d) => isEve(d) ? r.eve : r.wd;
+
+/* 空室のサンプル値。実際のシステムでは「室数 − 予約済み」から出します。
+   このページでは日付と部屋から決まる値を表示しています。 */
+function rnd(d, ri){
+  let h = d.getFullYear() * 1009 + (d.getMonth() + 1) * 97 + d.getDate() * 31 + ri * 7919;
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  h ^= h >>> 16;
+  return (h >>> 0) % 100;
+}
+function roomsLeft(d, ri){
+  if (isClosed(d)) return 0;
+  const r = rnd(d, ri), c = ROOMS[ri].count;
+  const fullP = isEve(d) ? 40 : 16;
+  if (r < fullP) return 0;
+  if (c === 1) return 1;
+  if (r < fullP + 24) return 1;
+  return r % 3 === 0 && c > 2 ? c - 1 : c;
+}
+
+/* ===== 客室カード ===== */
+const ROOM_ART = {
+  tsukimi: `<svg viewBox="0 0 320 210" role="img" aria-label="露天風呂付き和室のイラスト。床の間と座卓、開け放した障子の先に檜の露天風呂と山並み">
+    <rect width="320" height="210" fill="#E8DFCB"/><rect width="320" height="14" fill="#B79C76"/>
+    <rect x="132" y="24" width="178" height="116" fill="#CFE0EC"/>
+    <circle cx="276" cy="48" r="10" fill="#FFF3DC"/>
+    <path d="M132 100C168 78 196 86 226 72C256 60 284 76 310 66V140H132Z" fill="#9FB6CB"/>
+    <path d="M132 116C182 100 232 110 310 96V140H132Z" fill="#6E8FAF"/>
+    <rect x="132" y="122" width="178" height="18" fill="#9B7B56"/>
+    <ellipse cx="226" cy="124" rx="56" ry="11" fill="#7C5D3D"/><ellipse cx="226" cy="122" rx="48" ry="8" fill="#A9CBE0"/>
+    <g class="ill-steam"><path d="M204 112c-8-10 8-16 0-28"/><path d="M226 110c-8-10 8-16 0-28"/><path d="M248 112c-8-10 8-16 0-28"/></g>
+    <rect x="100" y="20" width="34" height="122" fill="#FBF8F1" stroke="#B79C76" stroke-width="3"/>
+    <path d="M117 20V142M100 50H134M100 80H134M100 110H134" stroke="#CDB894" stroke-width="1.5"/>
+    <rect x="12" y="24" width="76" height="106" fill="#F3ECDC"/>
+    <rect x="36" y="34" width="28" height="70" fill="#FBF8F1" stroke="#C9B48E"/>
+    <circle cx="50" cy="60" r="9" fill="none" stroke="#1F3A5F" stroke-width="2.4"/>
+    <rect x="12" y="122" width="76" height="10" fill="#9B7B56"/>
+    <path d="M0 142H320V210H0Z" fill="#D9CD9C"/>
+    <path d="M0 176H320M110 142V210M220 142V176" stroke="#BFAF77" stroke-width="2"/>
+    <path d="M0 142H320" stroke="#6E5A3C" stroke-width="3"/>
+    <rect x="70" y="160" width="140" height="12" rx="2" fill="#6B4A2E"/><rect x="80" y="172" width="8" height="12" fill="#4E351F"/><rect x="192" y="172" width="8" height="12" fill="#4E351F"/>
+    <circle cx="120" cy="157" r="5" fill="#F4EFE3"/><circle cx="160" cy="157" r="5" fill="#F4EFE3"/>
+    <rect x="40" y="184" width="44" height="14" rx="5" fill="#D9783A"/><rect x="196" y="184" width="44" height="14" rx="5" fill="#D9783A"/>
+  </svg>`,
+  kawane: `<svg viewBox="0 0 320 210" role="img" aria-label="和洋室のイラスト。大きな窓の外に川と山、ツインベッドと小上がりの和室">
+    <rect width="320" height="210" fill="#ECE5D5"/><rect width="320" height="12" fill="#B79C76"/>
+    <rect x="24" y="26" width="200" height="96" fill="#CFE0EC"/>
+    <path d="M24 82C70 60 110 68 150 56C184 46 206 58 224 54V122H24Z" fill="#9FB6CB"/>
+    <path d="M24 98C80 90 140 100 224 88V122H24Z" fill="#6E8FAF"/>
+    <path d="M24 106C80 100 150 110 224 102V122H24Z" fill="#A9CBE0"/>
+    <path d="M40 112H70M110 116H140M170 110H200" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <path d="M124 26V122M24 74H224" stroke="#FBF8F1" stroke-width="4"/>
+    <rect x="20" y="22" width="208" height="104" fill="none" stroke="#9B7B56" stroke-width="5"/>
+    <rect x="242" y="30" width="62" height="96" fill="#F6F0E2"/>
+    <circle cx="273" cy="60" r="14" fill="#F2A25C" opacity=".3" class="andon-glow"/>
+    <rect x="266" y="54" width="14" height="18" rx="3" fill="#F7DFB4"/><rect x="272" y="72" width="2" height="40" fill="#6B4A2E"/>
+    <path d="M0 126H320V210H0Z" fill="#C8B79A"/>
+    <path d="M0 126H320" stroke="#8C7556" stroke-width="3"/>
+    <rect x="0" y="156" width="96" height="54" fill="#D9CD9C"/><path d="M0 156H96M48 156V210" stroke="#BFAF77" stroke-width="2"/>
+    <rect x="0" y="152" width="98" height="6" fill="#6E5A3C"/>
+    <g><rect x="132" y="140" width="76" height="52" rx="4" fill="#FBF8F1"/><rect x="132" y="162" width="76" height="30" rx="3" fill="#2E5A87"/><rect x="140" y="146" width="60" height="12" rx="5" fill="#fff"/></g>
+    <g><rect x="224" y="140" width="76" height="52" rx="4" fill="#FBF8F1"/><rect x="224" y="162" width="76" height="30" rx="3" fill="#2E5A87"/><rect x="232" y="146" width="60" height="12" rx="5" fill="#fff"/></g>
+    <rect x="130" y="186" width="172" height="10" fill="#6B4A2E" opacity=".5"/>
+    <rect x="22" y="168" width="52" height="10" rx="2" fill="#6B4A2E"/>
+  </svg>`,
+  tomoshibi: `<svg viewBox="0 0 320 210" role="img" aria-label="ひとり旅の小さな和室のイラスト。月の見える丸窓と、灯りのともった行灯と文机">
+    <rect width="320" height="210" fill="#E3D9C2"/><rect width="320" height="12" fill="#B79C76"/>
+    <circle cx="200" cy="80" r="58" fill="#9B7B56"/>
+    <circle cx="200" cy="80" r="52" fill="#1F3A5F"/>
+    <circle cx="220" cy="62" r="11" fill="#F3EBD8"/>
+    <g fill="#F4EFE3"><circle cx="172" cy="56" r="1.4"/><circle cx="186" cy="96" r="1.2"/><circle cx="236" cy="96" r="1"/><circle cx="168" cy="82" r="1"/></g>
+    <path d="M150 106C170 92 186 98 200 90C216 82 236 94 252 88V112H150Z" fill="#14263F"/>
+    <path d="M148 80H252M200 28V132" stroke="#9B7B56" stroke-width="2" opacity=".5"/>
+    <circle cx="70" cy="110" r="44" fill="#F2A25C" opacity=".22" class="andon-glow"/>
+    <rect x="54" y="84" width="32" height="46" rx="2" fill="#FBE3B8" class="andon-glow"/>
+    <path d="M54 84H86M54 130H86M70 84V130" stroke="#6B4A2E" stroke-width="2.4"/>
+    <rect x="60" y="130" width="4" height="14" fill="#6B4A2E"/><rect x="76" y="130" width="4" height="14" fill="#6B4A2E"/>
+    <path d="M0 144H320V210H0Z" fill="#D9CD9C"/>
+    <path d="M0 144H320" stroke="#6E5A3C" stroke-width="3"/>
+    <path d="M160 144V210M0 178H160" stroke="#BFAF77" stroke-width="2"/>
+    <rect x="130" y="150" width="120" height="10" rx="2" fill="#5E3F27"/><rect x="138" y="160" width="8" height="22" fill="#4E351F"/><rect x="234" y="160" width="8" height="22" fill="#4E351F"/>
+    <rect x="160" y="142" width="34" height="8" rx="1" fill="#2E5A87"/><rect x="206" y="138" width="10" height="12" rx="2" fill="#F4EFE3"/>
+    <rect x="262" y="160" width="50" height="34" rx="4" fill="#F6F0E2"/><rect x="262" y="176" width="50" height="18" rx="3" fill="#D9783A"/>
+    <rect x="150" y="188" width="40" height="14" rx="5" fill="#1F3A5F"/>
+  </svg>`
+};
+document.getElementById("roomCards").innerHTML = ROOMS.map((r, i) => `
+  <article class="room rv">
+    <div class="ill">${ROOM_ART[r.id]}<span class="tag">全${r.count}室</span></div>
+    <div class="body">
+      <h3><small>${r.name}</small>「${r.tag}」</h3>
+      <p class="d">${r.desc}</p>
+      <dl class="spec">
+        <dt>広さ</dt><dd>${r.size}・${r.layout}</dd>
+        <dt>定員</dt><dd>${r.min === r.max ? `${r.max}名` : `${r.min}〜${r.max}名`}</dd>
+      </dl>
+      <p class="fee">1泊2食・1名あたり<br>平日 <b>${yen(r.wd)}</b>　休前日 <b>${yen(r.eve)}</b><small>サンプル用の仮表記・税込・サービス料込</small></p>
+      <button class="to-cal" type="button" data-room="${i}">この部屋の空室を見る<span aria-hidden="true">→</span></button>
+    </div>
+  </article>`).join("");
+
+/* ===== 季節の献立 ===== */
+const SEASONS = [
+  { id:"spring", name:"春", color:"#E7A4B4", note:"山菜は、その年の芽吹きに合わせて替えています。", menu:[["先付","筍と木の芽の白和え"],["椀物","蛤の潮仕立て"],["造り","川魚の昆布締め"],["焼物","桜鱒の幽庵焼き"],["炊合せ","若竹煮"],["食事","桜えびの土鍋ご飯、香の物"],["水物","苺と甘酒のゼリー"]] },
+  { id:"summer", name:"夏", color:"#7FA36B", note:"鮎は、川の解禁に合わせて七月からお出しします。", menu:[["先付","冷やし茶碗蒸し、じゅんさい"],["椀物","鱧と冬瓜のお椀"],["造り","川魚の洗い"],["焼物","鮎の塩焼き、蓼酢"],["炊合せ","夏野菜の煮浸し"],["食事","とうもろこしの土鍋ご飯"],["水物","梅のシャーベット"]] },
+  { id:"autumn", name:"秋", color:"#C8552E", note:"きのこは、近くの山から届いたものを使います。", menu:[["先付","柿と春菊の白和え"],["椀物","土瓶蒸し"],["造り","ヤマメの炙り"],["焼物","子持ち鮎の甘露煮"],["炊合せ","里芋と海老の炊合せ"],["食事","きのこの土鍋ご飯"],["水物","栗の渋皮煮"]] },
+  { id:"winter", name:"冬", color:"#E2B23E", note:"寒い日は、食事の最後に柚子の香る小鍋をお出しします。", menu:[["先付","蕪のすり流し"],["椀物","海老しんじょうの柚子椀"],["造り","寒鯉の洗い、酢味噌"],["焼物","ぶりの柚庵焼き"],["炊合せ","ふろふき大根"],["食事","牡蠣の土鍋ご飯"],["水物","柚子のくず餅"]] }
+];
+const seasonEl = document.getElementById("seasons"), mealIll = document.getElementById("mealIll");
+const curSeason = [3,3,0,0,0,1,1,1,2,2,2,3][now.getMonth()];
+function setSeason(i){
+  const s = SEASONS[i];
+  seasonEl.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  document.getElementById("course").innerHTML = s.menu.map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join("");
+  document.getElementById("courseNote").textContent = `${s.name}の献立の一例です。${s.note}`;
+  mealIll.dataset.season = s.id;
+  mealIll.style.setProperty("--sz", s.color);
+}
+SEASONS.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = s.name;
+  b.setAttribute("aria-label", `${s.name}の献立`);
+  b.addEventListener("click", () => setSeason(i));
+  seasonEl.appendChild(b);
+});
+setSeason(curSeason);
+
+/* ===== 空室カレンダーと料金計算（デモ） ===== */
+const st = { room: 0, month: 0, checkin: null, nights: 1, people: 2 };
+const $ = (id) => document.getElementById(id);
+const roomTabs = $("roomTabs"), monthsEl = $("months"), grid = $("calGrid");
+const nightsEl = $("nights"), peopleEl = $("people"), go = $("go"), dlg = $("dlg");
+const monthBase = (k) => day(TODAY.getFullYear(), TODAY.getMonth() + k, 1);
+
+function dayState(d){
+  if (d < TODAY) return { kind:"past", label:"受付終了", mk:"" };
+  if (isClosed(d)) return { kind:"closed", label:"定休日", mk:"休" };
+  const left = roomsLeft(d, st.room), c = ROOMS[st.room].count;
+  if (left === 0) return { kind:"full", label:"満室", mk:"×" };
+  if (left === 1 && c > 1) return { kind:"few", label:"残り1室", mk:"△" };
+  return { kind:"ok", label: c === 1 ? "空室あり" : `空室あり（残り${left}室）`, mk:"◯" };
+}
+/* 連泊の途中に、定休日や満室の夜がないか */
+function checkStay(){
+  if (!st.checkin) return { ok:false };
+  const start = fromKey(st.checkin);
+  for (let i = 0; i < st.nights; i++){
+    const d = addDays(start, i);
+    if (isClosed(d)) return { ok:false, bad:d, why:"定休日" };
+    if (roomsLeft(d, st.room) === 0) return { ok:false, bad:d, why:"満室" };
+  }
+  return { ok:true, start };
+}
+function calc(){
+  const s = checkStay();
+  if (!s.ok) return null;
+  const r = ROOMS[st.room], rows = [];
+  for (let i = 0; i < st.nights; i++){
+    const d = addDays(s.start, i), p = nightPrice(r, d);
+    rows.push({ d, eve: isEve(d), unit: p, sub: p * st.people });
+  }
+  const tax = SPA_TAX * st.people * st.nights;
+  return { rows, tax, total: rows.reduce((a, x) => a + x.sub, 0) + tax, out: addDays(s.start, st.nights) };
+}
+
+/* 押したボタンにフォーカスを戻せるよう、作り直す前の位置を覚えておく */
+function keepFocus(container, build){
+  const had = container.contains(document.activeElement) ? document.activeElement.dataset.v : null;
+  build();
+  if (had != null) container.querySelector(`[data-v="${had}"]`)?.focus();
+}
+function pressButtons(container, items, current, onPick){
+  keepFocus(container, () => {
+    container.replaceChildren(...items.map((it) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.v = it.v;
+      b.innerHTML = it.html; if (it.label) b.setAttribute("aria-label", it.label);
+      b.setAttribute("aria-pressed", String(it.v === current));
+      b.addEventListener("click", () => onPick(it.v));
+      return b;
+    }));
+  });
+}
+
+function renderRoomTabs(){
+  pressButtons(roomTabs, ROOMS.map((r, i) => ({ v:String(i), html:`<b>${r.tag}</b><small>${r.name}</small>`, label:`${r.name}「${r.tag}」` })), String(st.room), (v) => pickRoom(Number(v)));
+}
+function renderMonths(){
+  pressButtons(monthsEl, [0, 1].map((k) => ({ v:String(k), html:`${monthBase(k).getMonth()+1}月`, label:`${monthBase(k).getFullYear()}年${monthBase(k).getMonth()+1}月を表示` })), String(st.month), (v) => { st.month = Number(v); renderMonths(); renderCal(); });
+}
+function renderCal(){
+  const base = monthBase(st.month);
+  $("calTitle").textContent = `${base.getFullYear()}年${base.getMonth()+1}月`;
+  const last = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  const stay = new Set(), s = st.checkin ? fromKey(st.checkin) : null;
+  if (s) for (let i = 1; i < st.nights; i++) stay.add(keyOf(addDays(s, i)));
+  const outKey = s ? keyOf(addDays(s, st.nights)) : null;
+  const cells = [];
+  for (let i = 0; i < base.getDay(); i++){ const e = document.createElement("div"); e.className = "blank"; e.setAttribute("aria-hidden", "true"); cells.push(e); }
+  for (let n = 1; n <= last; n++){
+    const d = day(base.getFullYear(), base.getMonth(), n), k = keyOf(d), ds = dayState(d);
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.v = k;
+    const selectable = ds.kind === "ok" || ds.kind === "few";
+    b.className = `day ${ds.kind}${stay.has(k) ? " stay" : ""}${k === outKey ? " out" : ""}`;
+    b.disabled = !selectable;
+    if (selectable) b.setAttribute("aria-pressed", String(k === st.checkin));
+    const eve = isEve(d) && ds.kind !== "past" && ds.kind !== "closed";
+    b.innerHTML = `<span class="dn">${n}</span><span class="mk" aria-hidden="true">${ds.mk}</span>${eve ? '<i class="eve" aria-hidden="true"></i>' : ""}`;
+    b.setAttribute("aria-label", `${md(d)} ${ds.label}${eve ? "・休前日料金" : ""}${stay.has(k) ? "・連泊中" : ""}${k === outKey ? "・チェックアウト日" : ""}`);
+    b.addEventListener("click", () => pickDay(k));
+    cells.push(b);
+  }
+  keepFocus(grid, () => grid.replaceChildren(...cells));
+}
+function renderPlan(){
+  const r = ROOMS[st.room];
+  $("pRoom").textContent = `${r.name}「${r.tag}」`;
+  const s = st.checkin ? fromKey(st.checkin) : null;
+  $("pIn").textContent = s ? `${md(s)} 15:00〜` : "カレンダーから選んでください";
+  $("pIn").classList.toggle("empty", !s);
+  $("pOut").textContent = s ? `${md(addDays(s, st.nights))} 10:00` : "—";
+  $("pOut").classList.toggle("empty", !s);
+  pressButtons(nightsEl, [1, 2, 3].map((n) => ({ v:String(n), html:`${n}泊` })), String(st.nights), (v) => { st.nights = Number(v); update(); });
+  const ppl = []; for (let p = r.min; p <= r.max; p++) ppl.push({ v:String(p), html:`${p}名` });
+  pressButtons(peopleEl, ppl, String(st.people), (v) => { st.people = Number(v); update(); });
+
+  const bd = $("breakdown"), warn = $("warn"), res = calc(), check = checkStay();
+  if (!st.checkin){
+    bd.innerHTML = `<li class="hint">チェックインの日を選ぶと、一泊ごとの料金がここに出ます。</li>`;
+    warn.hidden = true; $("total").textContent = "—"; go.disabled = true;
+    return "";
+  }
+  if (!res){
+    bd.innerHTML = "";
+    warn.hidden = false;
+    warn.textContent = `${md(check.bad)}の夜は${check.why === "定休日" ? "定休日" : "このお部屋が満室"}のため、${st.nights}泊ではご予約いただけません。泊数を減らすか、別の日をお選びください。`;
+    $("total").textContent = "—"; go.disabled = true;
+    return warn.textContent;
+  }
+  warn.hidden = true;
+  bd.innerHTML = res.rows.map((x) => `<li><span>${md(x.d)}${x.eve ? '<span class="tg eve">休前日</span>' : '<span class="tg">平日</span>'}</span><span class="c">${yen(x.unit)} × ${st.people}名</span><b>${yen(x.sub)}</b></li>`).join("")
+    + `<li><span>入湯税</span><span class="c">${SPA_TAX}円 × ${st.people}名 × ${st.nights}泊</span><b>${yen(res.tax)}</b></li>`;
+  $("total").textContent = yen(res.total);
+  go.disabled = false;
+  return `合計 ${yen(res.total)}（${st.nights}泊・${st.people}名）`;
+}
+function update(announce = true){
+  renderCal();
+  const msg = renderPlan();
+  if (announce) $("planLive").textContent = msg;
+}
+function pickDay(k){
+  st.checkin = k;
+  $("calLive").textContent = `${md(fromKey(k))}をチェックイン日に選びました。`;
+  update();
+}
+function pickRoom(i){
+  st.room = i;
+  const r = ROOMS[i];
+  st.people = Math.min(r.max, Math.max(r.min, st.people));
+  renderRoomTabs();
+  if (st.checkin && roomsLeft(fromKey(st.checkin), i) === 0){
+    $("calLive").textContent = `${md(fromKey(st.checkin))}は${r.name}が満室のため、チェックイン日の選択を外しました。`;
+    st.checkin = null;
+  } else $("calLive").textContent = `${r.name}「${r.tag}」の空室を表示しています。`;
+  update();
+}
+
+go.addEventListener("click", () => {
+  const res = calc(); if (!res) return;
+  const r = ROOMS[st.room], s = fromKey(st.checkin);
+  const rows = [
+    ["日程", `${md(s)}〜${md(res.out)}・${st.nights}泊`],
+    ["お部屋", `${r.name}「${r.tag}」`],
+    ["人数", `${st.people}名`],
+    ...res.rows.map((x, i) => [i === 0 ? "宿泊料金" : "", `${md(x.d)} ${x.eve ? "休前日" : "平日"} ${yen(x.unit)} × ${st.people}名 = ${yen(x.sub)}`]),
+    ["入湯税", `${SPA_TAX}円 × ${st.people}名 × ${st.nights}泊 = ${yen(res.tax)}`],
+    ["合計", `${yen(res.total)}（税込・サービス料込）`]
+  ];
+  const dl = $("dlgList"); dl.replaceChildren();
+  rows.forEach(([k, v], i) => {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    if (i === rows.length - 1) dd.className = "tot";
+    dl.append(dt, dd);
+  });
+  dlg.showModal();
+});
+dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close(); });
+
+document.getElementById("roomCards").addEventListener("click", (e) => {
+  const b = e.target.closest(".to-cal"); if (!b) return;
+  pickRoom(Number(b.dataset.room));
+  document.getElementById("reserve").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  setTimeout(() => roomTabs.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true }), 600);
+});
+
+renderRoomTabs(); renderMonths(); update(false);
+
+/* ===== FV：朝と夜、星、パララックス ===== */
+const hero = $("hero");
+const hour = now.getHours();
+function setTime(t, auto){
+  hero.dataset.time = t;
+  hero.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.time === t)));
+  $("timeNote").textContent = auto ? `訪問時刻（${hour}時台）に合わせています` : "";
+}
+setTime(hour >= 5 && hour < 17 ? "day" : "night", true);
+hero.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => setTime(b.dataset.time, false)));
+
+const stars = $("stars"); let seed = 7;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 46; i++){
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("cx", (rand() * 1700 - 50).toFixed(0));
+  c.setAttribute("cy", (rand() * 420 + 20).toFixed(0));
+  c.setAttribute("r", (rand() * 1.6 + .6).toFixed(1));
+  if (i % 3 === 0){ c.setAttribute("class", "twk"); c.style.animationDelay = `${(-rand() * 4).toFixed(1)}s`; }
+  stars.appendChild(c);
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce){
+  const layers = [...hero.querySelectorAll(".lyr")];
+  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  const frame = () => {
+    tx += (mx - tx) * .07; ty += (my - ty) * .07;
+    const sy = Math.min(scrollY, innerHeight);
+    layers.forEach((l) => {
+      const d = Number(l.dataset.d);
+      l.style.transform = `translate(${(-tx * d * 70).toFixed(2)}px, ${(-ty * d * 26 + sy * (.9 - d) * .3).toFixed(2)}px)`;
+    });
+    raf = (Math.abs(mx - tx) > .001 || Math.abs(my - ty) > .001) ? requestAnimationFrame(frame) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = hero.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; kick();
+  });
+  hero.addEventListener("pointerleave", () => { mx = 0; my = 0; kick(); });
+  addEventListener("scroll", () => { if (scrollY < innerHeight * 1.2) kick(); }, { passive: true });
+}
+
+/* ===== ヘッダー・スマホ用メニュー ===== */
+const head = document.querySelector(".site-head");
+addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 8), { passive: true });
+const navToggle = document.querySelector(".nav-toggle"), headNav = $("headNav");
+function setNav(open){ headNav.classList.toggle("open", open); navToggle.setAttribute("aria-expanded", String(open)); }
+navToggle.addEventListener("click", () => setNav(!headNav.classList.contains("open")));
+headNav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && headNav.classList.contains("open")){ setNav(false); navToggle.focus(); } });
+
+/* ===== スクロールで現れる演出（失敗時・3秒後は見えている分を表示） ===== */
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach((el, i) => { if (el.classList.contains("room")) el.style.transitionDelay = `${(i % 3) * 110}ms`; io.observe(el); });
+} else document.documentElement.classList.add("show-all");
+setTimeout(() => document.querySelectorAll(".rv").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }), 3000);
+</script>
+</body>
+</html>
