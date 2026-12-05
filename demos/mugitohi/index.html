@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パンと珈琲 麦と灯｜焼きたてパンの取り置き予約（制作デモ）</title>
+<meta name="description" content="一日四回の焼き上がり時刻と、パンの取り置き予約。町の小さなパン屋と喫茶。※制作実績用の架空店舗デモサイトです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --kinari:#F6F0E4;     /* 生成り */
+  --paper:#FFFBF3;
+  --ink:#2B2420;
+  --muted:#6B5F55;      /* 生成り上で約5.9:1 */
+  --crust:#B5652E;      /* 焼き色（塗り用） */
+  --crust-ink:#9A4E1F;  /* 焼き色（文字用。生成り上で約5.3:1） */
+  --wheat:#E2B866;
+  --wheat-soft:#F0DDB4;
+  --leaf:#4F6B45;
+  --rule:rgba(43,36,32,.14);
+  --off:#8C8077;
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --hand:"Klee One","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--round);font-size:15.5px;line-height:1.95;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3{font-weight:700;line-height:1.45;word-break:auto-phrase;text-wrap:balance}
+:focus-visible{outline:2px solid var(--crust);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.nw{display:inline-block}
+.hand{font-family:var(--hand);font-weight:600}
+.demo-bar{background:var(--ink);color:#E9E1D3;font-size:11.5px;line-height:1.6;padding:7px 16px;text-align:center}
+.demo-bar a{color:#fff}
+
+/* reveal（JSが動くときだけ隠す） */
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+html.js.show-all .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(246,240,228,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-head.scrolled{border-bottom-color:var(--rule)}
+.head-in{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,48px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo b{font-size:21px;letter-spacing:.18em}
+.logo small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:500;line-height:1.2}
+.head-nav{display:flex;align-items:center;gap:26px;font-size:14px}
+.head-nav a{text-decoration:none;font-weight:500}
+.head-nav a:hover{color:var(--crust-ink)}
+.head-nav .cta{background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px}
+.head-nav .cta:hover{background:var(--crust-ink);color:var(--paper)}
+.nav-toggle{display:none;border:1px solid var(--rule);background:var(--paper);padding:7px 16px;border-radius:999px;font-size:13px;cursor:pointer}
+@media (max-width:880px){
+  .nav-toggle{display:block}
+  .head-nav{display:none;position:absolute;top:calc(100% + 6px);right:clamp(20px,4vw,48px);flex-direction:column;align-items:stretch;gap:0;min-width:200px;padding:8px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 40px rgba(43,36,32,.12)}
+  .head-nav.open{display:flex}
+  .head-nav a{padding:11px 16px;border-radius:10px}
+  .head-nav .cta{margin-top:6px;text-align:center}
+}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,7vw,88px) 0 clamp(64px,9vw,120px)}
+.hero-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.hero .eyebrow{margin:0 0 18px;color:var(--crust-ink);font-size:15px}
+.hero h1{margin:0 0 22px;font-size:clamp(38px,5.6vw,68px);letter-spacing:.06em;line-height:1.35}
+.hero h1 .accent{color:var(--crust-ink)}
+.hero .lead{margin:0 0 30px;max-width:27em;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px;border:2px solid var(--ink);transition:transform .2s,background-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--crust-ink);border-color:var(--crust-ink)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--paper)}
+.next-bake{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:10px 18px 10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;font-size:14px}
+.next-bake .dot{width:12px;height:12px;border-radius:50%;background:var(--crust);box-shadow:0 0 0 0 rgba(181,101,46,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(181,101,46,0)}100%{box-shadow:0 0 0 0 rgba(181,101,46,0)}}
+.next-bake b{color:var(--crust-ink)}
+.art{position:relative}
+.art svg{width:100%;height:auto}
+.steam path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;opacity:0;animation:steam 4.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}
+.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(16px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-42px)}}
+.loaf{transform-origin:260px 330px;animation:rise 1.4s cubic-bezier(.2,.8,.2,1.15) both}
+@keyframes rise{from{transform:scale(.6) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sway{transform-origin:bottom center;transform-box:fill-box;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){.steam path,.loaf,.sway,.next-bake .dot{animation:none}.steam path{opacity:.6}}
+@media (max-width:880px){.hero-in{grid-template-columns:1fr}.art{order:-1;max-width:440px;margin-inline:auto}}
+
+/* section */
+section{padding:clamp(80px,11vw,140px) 0;scroll-margin-top:60px}
+.sec-head{margin-bottom:clamp(32px,5vw,52px)}
+.sec-head .en{display:block;font-family:var(--hand);color:var(--crust-ink);font-size:16px;margin-bottom:4px}
+.sec-head h2{margin:0;font-size:clamp(26px,3.4vw,38px);letter-spacing:.08em}
+.sec-head p{margin:14px 0 0;color:var(--muted);max-width:36em}
+.band{background:var(--paper);border-block:1px solid var(--rule)}
+
+/* bake timeline */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--rule)}
+.batch{position:relative;padding-top:64px}
+.batch .pin{position:absolute;top:14px;left:0;width:28px;height:28px;border-radius:50%;background:var(--paper);border:2px solid var(--rule);display:grid;place-items:center}
+.batch .pin::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.batch.done .pin{border-color:var(--wheat)}
+.batch.done .pin::after{background:var(--wheat)}
+.batch.next .pin{border-color:var(--crust);animation:pulse 2s infinite}
+.batch.next .pin::after{background:var(--crust)}
+.batch .time{font-size:30px;font-weight:700;letter-spacing:.02em;line-height:1.2}
+.batch .state{display:inline-block;margin:6px 0 12px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--kinari);color:var(--muted)}
+.batch.done .state{background:var(--wheat-soft);color:#6A4A12}
+.batch.next .state{background:var(--crust-ink);color:#fff}
+.batch ul{margin:0;padding:0;list-style:none;font-size:14px}
+.batch li{padding:6px 0;border-bottom:1px dashed var(--rule)}
+.now-line{position:absolute;top:8px;width:2px;height:40px;background:var(--crust-ink);transition:left .6s}
+.now-line span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--crust-ink)}
+.tl-note{margin:26px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .timeline{grid-template-columns:1fr;gap:0}
+  .timeline::before{left:13px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .batch{padding:0 0 28px 50px}
+  .batch .pin{top:2px}
+  .now-line{display:none}
+}
+
+/* reserve */
+.board{background:var(--paper);border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,4vw,40px);box-shadow:0 20px 60px -30px rgba(43,36,32,.25)}
+.step-t{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px}
+.step-t i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.days button,.times button{border:1.5px solid var(--rule);background:var(--kinari);border-radius:14px;padding:12px 6px;cursor:pointer;line-height:1.45;transition:border-color .2s,background-color .2s}
+.days button:hover,.times button:hover{border-color:var(--crust)}
+.days button small{display:block;font-size:11.5px;color:var(--muted)}
+.days button[aria-pressed="true"],.times button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.days button[aria-pressed="true"] small{color:#D8CEC0}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-bottom:28px}
+.times button{padding:9px 4px;font-size:14.5px;font-weight:500}
+.times-empty{margin:0 0 28px;color:var(--muted);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin:0 0 8px;padding:0;list-style:none}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.item svg{width:56px;height:42px}
+.item .nm{font-weight:700;font-size:14.5px;line-height:1.45}
+.item .sub{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.item .sub.low{color:var(--crust-ink);font-weight:700}
+.item.na .nm,.item.na svg{opacity:.45}
+.stepper{display:flex;align-items:center;gap:2px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rule);background:var(--kinari);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center}
+.stepper button:hover:not(:disabled){border-color:var(--crust)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:26px;text-align:center;font-weight:700}
+@media (max-width:760px){.items{grid-template-columns:1fr}}
+.summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding:18px 20px;border-radius:16px;background:var(--kinari)}
+.summary p{margin:0;font-size:14px}
+.summary .total{font-size:22px;font-weight:700}
+.go{border:0;background:var(--crust-ink);color:#fff;padding:14px 28px;border-radius:999px;font-weight:700;cursor:pointer;transition:transform .2s,opacity .2s}
+.go:hover:not(:disabled){transform:translateY(-2px)}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.board-foot{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* breads */
+.breads{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px)}
+.bread{background:var(--paper);border:1px solid var(--rule);border-radius:22px;padding:22px 22px 24px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.bread:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 50px -28px rgba(43,36,32,.35)}
+.bread .ill{background:var(--wheat-soft);border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
+.bread .ill svg{width:72%;transition:transform .5s cubic-bezier(.2,.7,.2,1.2)}
+.bread:hover .ill svg{transform:scale(1.07) rotate(-3deg)}
+@media (prefers-reduced-motion: reduce){.bread,.bread .ill svg{transition:none}.bread:hover,.bread:hover .ill svg{transform:none}}
+.bread h3{margin:0;font-size:18px}
+.bread .p{margin:2px 0 10px;font-size:17px;font-weight:700;color:var(--crust-ink)}
+.bread .p small{font-size:11.5px;color:var(--muted);font-weight:400;margin-left:4px}
+.bread .d{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--kinari);border:1px solid var(--rule)}
+.allergy{margin:28px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:880px){.breads{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.breads{grid-template-columns:1fr}}
+
+/* cafe */
+.cafe{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,80px);align-items:center}
+.cafe .ill{background:var(--wheat-soft);border-radius:28px;padding:clamp(20px,4vw,40px)}
+.cafe h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px;letter-spacing:.06em}
+.cafe p{margin:0 0 14px;color:var(--muted)}
+.morning{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:20px 22px;border:1.5px dashed var(--crust);border-radius:18px;background:var(--paper)}
+.morning b{grid-column:1/-1;font-size:16px}
+.morning span{font-size:13.5px;color:var(--muted)}
+.morning em{font-style:normal;font-weight:700}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.seats div{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;font-size:13.5px}
+.seats b{display:block;font-size:15px}
+.cup-steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3.6s ease-in-out infinite}
+.cup-steam path:nth-child(2){animation-delay:1.2s}
+@media (prefers-reduced-motion: reduce){.cup-steam path{animation:none;opacity:.6}}
+@media (max-width:880px){.cafe{grid-template-columns:1fr}}
+
+/* howto */
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,32px);counter-reset:s;margin:0;padding:0;list-style:none}
+.howto li{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:26px 24px}
+.howto li::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;background:var(--crust-ink);color:#fff;font-weight:700;display:grid;place-items:center}
+.howto h3{margin:6px 0 8px;font-size:17px}
+.howto p{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.howto{grid-template-columns:1fr;gap:28px}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 4px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--crust-ink);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 4px 22px;color:var(--muted);font-size:14.5px}
+
+/* access */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.info{margin:0;display:grid;grid-template-columns:6.5em 1fr;row-gap:14px;font-size:14.5px}
+.info dt{color:var(--muted)}
+.info dd{margin:0}
+.map{border-radius:22px;overflow:hidden;border:1px solid var(--rule);background:#EFE6D3;position:relative}
+.map svg{width:100%;height:auto}
+.map span{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--muted)}
+@media (max-width:760px){.access{grid-template-columns:1fr}}
+
+footer{padding:48px 0 56px;text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);line-height:2.1}
+footer a{color:var(--ink)}
+
+/* dialog */
+dialog{border:0;border-radius:22px;padding:0;max-width:460px;width:calc(100% - 32px);color:var(--ink);background:var(--paper);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(43,36,32,.5)}
+.dlg{padding:30px 28px 26px}
+.dlg h2{font-size:20px;margin:0 0 16px}
+.dlg dl{display:grid;grid-template-columns:5em 1fr;row-gap:8px;margin:0 0 16px;font-size:14px}
+.dlg dt{color:var(--muted)}
+.dlg dd{margin:0}
+.dlg p{margin:0 0 20px;font-size:13px;color:var(--muted);line-height:1.9}
+.dlg button{width:100%;padding:13px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- パンのイラスト（全てコード描画。メニューと取り置きで使い回す） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gCrust" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#D68B47"/><stop offset=".65" stop-color="#B5652E"/><stop offset="1" stop-color="#8E4A1E"/></radialGradient>
+    <linearGradient id="gLoaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9672E"/><stop offset="1" stop-color="#94501F"/></linearGradient>
+  </defs>
+  <symbol id="b-shoku" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="80" rx="44" ry="5" fill="#000" opacity=".08"/>
+    <path d="M22 76V44C22 28 33 21 44 25C49 13 71 13 76 25C87 21 98 28 98 44V76Z" fill="url(#gLoaf)"/>
+    <path d="M28 76V50C28 40 34 36 42 38C46 30 74 30 78 38C86 36 92 40 92 50V76Z" fill="#F3DDB0"/>
+    <path d="M40 50C47 46 73 46 80 50" stroke="#E2C48C" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="b-croissant" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="78" rx="46" ry="5" fill="#000" opacity=".08"/>
+    <ellipse cx="22" cy="58" rx="10" ry="13" transform="rotate(-50 22 58)" fill="#D49A55"/>
+    <ellipse cx="98" cy="58" rx="10" ry="13" transform="rotate(50 98 58)" fill="#D49A55"/>
+    <ellipse cx="39" cy="50" rx="14" ry="20" transform="rotate(-28 39 50)" fill="#C7813F"/>
+    <ellipse cx="81" cy="50" rx="14" ry="20" transform="rotate(28 81 50)" fill="#C7813F"/>
+    <ellipse cx="60" cy="46" rx="17" ry="25" fill="url(#gCrust)"/>
+    <path d="M50 34Q60 40 70 34M48 46Q60 53 72 46M50 58Q60 64 70 58" stroke="#F0C98C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="b-boule" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="80" rx="40" ry="5" fill="#000" opacity=".08"/>
+    <circle cx="60" cy="47" r="34" fill="url(#gCrust)"/>
+    <path d="M38 34Q60 48 82 34M36 52Q60 66 84 52" stroke="#F2DAA8" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <g fill="#FFF7E6" opacity=".85"><circle cx="48" cy="24" r="1.6"/><circle cx="66" cy="20" r="1.4"/><circle cx="74" cy="27" r="1.2"/><circle cx="56" cy="29" r="1"/><circle cx="42" cy="66" r="1.2"/></g>
+  </symbol>
+  <symbol id="b-roll" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="76" rx="40" ry="5" fill="#000" opacity=".08"/>
+    <ellipse cx="60" cy="52" rx="36" ry="22" fill="url(#gCrust)"/>
+    <path d="M30 50Q60 26 90 50M34 61Q60 42 86 61" stroke="#E5B271" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g fill="#fff"><rect x="48" y="38" width="3" height="3" rx=".6"/><rect x="62" y="35" width="3" height="3" rx=".6"/><rect x="72" y="42" width="2.6" height="2.6" rx=".6"/><rect x="40" y="48" width="2.6" height="2.6" rx=".6"/></g>
+  </symbol>
+  <symbol id="b-cinnamon" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="80" rx="38" ry="5" fill="#000" opacity=".08"/>
+    <circle cx="60" cy="46" r="32" fill="#C98A45"/>
+    <path d="M60 46m-4 0a4 4 0 1 1 8 0a10 10 0 1 1-18 0a16 16 0 1 1 30 0a22 22 0 1 1-42 0" stroke="#8E4A1E" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M36 30Q46 40 40 50M70 20Q66 34 78 40M82 56Q70 60 74 72" stroke="#FFF7E6" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="b-anbutter" viewBox="0 0 120 90">
+    <ellipse cx="60" cy="80" rx="42" ry="5" fill="#000" opacity=".08"/>
+    <path d="M18 54C18 30 102 30 102 54C102 64 18 64 18 54Z" fill="url(#gCrust)"/>
+    <rect x="22" y="56" width="76" height="9" rx="4" fill="#4A2A26"/>
+    <rect x="48" y="55" width="22" height="11" rx="2" fill="#F6DB82"/>
+    <path d="M20 64C20 74 100 74 100 64Z" fill="#B5652E"/>
+    <g fill="#2B2420"><circle cx="46" cy="40" r="1.3"/><circle cx="58" cy="37" r="1.3"/><circle cx="70" cy="39" r="1.3"/><circle cx="52" cy="45" r="1.1"/><circle cx="65" cy="44" r="1.1"/></g>
+  </symbol>
+  <symbol id="wheat" viewBox="0 0 40 120">
+    <path d="M20 120V28" stroke="#C9A04E" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#E2B866">
+      <ellipse cx="20" cy="18" rx="5" ry="10"/>
+      <ellipse cx="13" cy="34" rx="5" ry="10" transform="rotate(-30 13 34)"/><ellipse cx="27" cy="34" rx="5" ry="10" transform="rotate(30 27 34)"/>
+      <ellipse cx="13" cy="52" rx="5" ry="10" transform="rotate(-30 13 52)"/><ellipse cx="27" cy="52" rx="5" ry="10" transform="rotate(30 27 52)"/>
+      <ellipse cx="13" cy="70" rx="5" ry="10" transform="rotate(-30 13 70)"/><ellipse cx="27" cy="70" rx="5" ry="10" transform="rotate(30 27 70)"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="demo-bar">制作実績用のデモサイトです。店舗・料金・在庫・焼き上がり時刻はすべて架空です。制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></div>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="#top" aria-label="パンと珈琲 麦と灯 トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2B2420"/><path d="M20 31V14" stroke="#E2B866" stroke-width="1.8" stroke-linecap="round"/><g fill="#E2B866"><ellipse cx="20" cy="10" rx="2.6" ry="5"/><ellipse cx="16.4" cy="17" rx="2.4" ry="4.6" transform="rotate(-32 16.4 17)"/><ellipse cx="23.6" cy="17" rx="2.4" ry="4.6" transform="rotate(32 23.6 17)"/><ellipse cx="16.4" cy="24" rx="2.4" ry="4.6" transform="rotate(-32 16.4 24)"/><ellipse cx="23.6" cy="24" rx="2.4" ry="4.6" transform="rotate(32 23.6 24)"/></g></svg>
+      <span><small>パンと珈琲</small><b>麦と灯</b></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="headNav">メニュー</button>
+    <nav class="head-nav" id="headNav" aria-label="ページ内">
+      <a href="#bake">焼き上がり</a><a href="#bread">パン</a><a href="#cafe">喫茶</a><a href="#access">アクセス</a><a class="cta" href="#reserve">取り置き予約</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="copy">
+        <p class="eyebrow hand">あかね町の小さなパン屋と喫茶</p>
+        <h1>焼きたてを、<br><span class="accent">いちばんに。</span></h1>
+        <p class="lead">窯からパンを出すのは、一日に四回。食べたいパンが焼き上がる時間に合わせて、ネットで取り置きができます。</p>
+        <div class="btns">
+          <a class="btn primary" href="#reserve">取り置きを予約する</a>
+          <a class="btn ghost" href="#bake">今日の焼き上がり</a>
+        </div>
+        <p class="next-bake" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="nextBake">次の焼き上がりを確認中…</span></p>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 520 480" role="img" aria-label="湯気の立つ焼きたてのカンパーニュとクロワッサン、麦の穂のイラスト">
+          <circle cx="260" cy="250" r="210" fill="#EBD9B4"/>
+          <circle cx="260" cy="250" r="210" fill="none" stroke="#E2B866" stroke-width="2" stroke-dasharray="4 10"/>
+          <use href="#wheat" class="sway" x="70" y="120" width="60" height="180"/>
+          <use href="#wheat" class="sway" x="395" y="100" width="56" height="170" style="animation-delay:-2s"/>
+          <ellipse cx="260" cy="398" rx="190" ry="26" fill="#9B6A3C"/>
+          <ellipse cx="260" cy="388" rx="190" ry="26" fill="#C08A55"/>
+          <path d="M100 388h320" stroke="#AE7845" stroke-width="2" opacity=".6"/>
+          <g class="loaf">
+            <ellipse cx="250" cy="372" rx="120" ry="12" fill="#000" opacity=".12"/>
+            <circle cx="250" cy="282" r="104" fill="url(#gCrust)"/>
+            <path d="M178 240Q250 286 322 240M170 296Q250 344 330 296" stroke="#F2DAA8" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M200 205Q236 188 270 196" stroke="#E9A865" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+            <g fill="#FFF7E6" opacity=".85"><circle cx="214" cy="218" r="3.4"/><circle cx="268" cy="206" r="3"/><circle cx="296" cy="226" r="2.6"/><circle cx="240" cy="230" r="2.2"/><circle cx="196" cy="328" r="2.6"/><circle cx="300" cy="330" r="2.2"/></g>
+          </g>
+          <use href="#b-croissant" x="318" y="300" width="160" height="120"/>
+          <g class="steam" transform="translate(0 0)">
+            <path d="M220 160c-14-18 14-30 0-50"/>
+            <path d="M252 150c-14-18 14-30 0-50"/>
+            <path d="M284 160c-14-18 14-30 0-50"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="bake" aria-labelledby="bake-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">Today's baking</span><h2 id="bake-t">今日の焼き上がり</h2><p>同じパンでも、焼き上がりから一時間ほどがいちばん香ります。お目当てのパンが出る時間を見てお越しください。</p></div>
+      <div class="timeline rv" id="timeline"></div>
+      <p class="tl-note" id="tlNote"></p>
+    </div>
+  </section>
+
+  <section id="reserve" aria-labelledby="reserve-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">Reservation</span><h2 id="reserve-t">パンの取り置き予約</h2><p>受け取りの日時を選ぶと、その時間までに焼き上がるパンと、取り置きできる残りの数が表示されます。</p></div>
+      <div class="board rv">
+        <h3 class="step-t"><i>1</i>受け取りの日</h3>
+        <div class="days" role="group" aria-label="受け取りの日を選ぶ"></div>
+        <h3 class="step-t"><i>2</i>受け取りの時間</h3>
+        <div class="times" role="group" aria-label="受け取りの時間を選ぶ"></div>
+        <h3 class="step-t"><i>3</i>パンと数</h3>
+        <ul class="items" aria-label="取り置きできるパン"></ul>
+        <div class="summary">
+          <p><span id="sumCount">まだ選ばれていません</span><br><span class="total" id="sumTotal">0円</span> <small>税込</small></p>
+          <button class="go" type="button" disabled>取り置きを申し込む</button>
+        </div>
+        <p class="board-foot">お一人さま一種類につき五個まで。十個以上のまとめ買いや、ホールのご予約はお電話で承ります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="bread" aria-labelledby="bread-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">Our bread</span><h2 id="bread-t">いつものパン</h2><p>北海道産の小麦と、自家製の酵母。毎日の食卓に並ぶパンを、六種類から。</p></div>
+      <div class="breads" id="breads"></div>
+      <p class="allergy">小麦・乳・卵などのアレルギーについては、店頭の表示またはスタッフにご確認ください。価格は税込です。</p>
+    </div>
+  </section>
+
+  <section id="cafe" aria-labelledby="cafe-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">Cafe</span><h2 id="cafe-t">奥の小さな喫茶</h2></div>
+      <div class="cafe">
+        <div class="ill rv">
+          <svg viewBox="0 0 400 320" role="img" aria-label="窓辺に置かれた湯気の立つコーヒーとトーストのイラスト">
+            <rect x="40" y="20" width="320" height="190" rx="14" fill="#FFFBF3"/>
+            <path d="M200 20v190M40 115h320" stroke="#E2C48C" stroke-width="6"/>
+            <circle cx="300" cy="70" r="26" fill="#F6DB82" opacity=".8"/>
+            <rect x="20" y="210" width="360" height="16" rx="4" fill="#9B6A3C"/>
+            <rect x="20" y="226" width="360" height="80" fill="#C08A55"/>
+            <g class="cup-steam"><path d="M128 150c-10-14 10-22 0-38"/><path d="M152 150c-10-14 10-22 0-38"/></g>
+            <ellipse cx="140" cy="212" rx="62" ry="9" fill="#FFFBF3"/>
+            <path d="M100 160h80v26c0 18-16 26-40 26s-40-8-40-26Z" fill="#2B2420"/>
+            <path d="M180 170c22 0 22 28 0 28" stroke="#2B2420" stroke-width="8" fill="none"/>
+            <ellipse cx="140" cy="160" rx="40" ry="6" fill="#6A3B1E"/>
+            <use href="#b-shoku" x="222" y="140" width="120" height="90"/>
+          </svg>
+        </div>
+        <div class="rv">
+          <h3>焼きたてを、<span class="nw">その場で一杯と。</span></h3>
+          <p>店の奥に、窓に面した小さな喫茶があります。買ったパンはそのまま席でどうぞ。コーヒーは近所の焙煎所から、週に一度届く豆を一杯ずつ淹れています。</p>
+          <div class="seats"><div><b>窓際カウンター</b>4席・おひとりさまに</div><div><b>テーブル</b>12席・ベビーカーも入れます</div></div>
+          <div class="morning">
+            <b class="hand">モーニング（7:00〜10:00）</b>
+            <em>650円</em><span>厚切りトーストとゆで卵、ドリップコーヒー</span>
+            <em>780円</em><span>朝いちばんのクロワッサンとカフェオレ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="howto" aria-labelledby="howto-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">How it works</span><h2 id="howto-t">取り置きの流れ</h2></div>
+      <ol class="howto rv">
+        <li><h3>ネットで申し込む</h3><p>受け取りの日時とパンを選んでお申し込みください。確認のメールがすぐに届きます。</p></li>
+        <li><h3>焼き上がりを取り分け</h3><p>お選びの時間に合う回の焼きたてを、お名前を書いた袋に取り分けておきます。</p></li>
+        <li><h3>レジでお名前を</h3><p>列に並ばず、レジでお名前を伝えてお受け取りください。お支払いはその場で。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">Q&amp;A</span><h2 id="faq-t">よくあるご質問</h2></div>
+      <div class="faq rv">
+        <details><summary>当日の取り置きはできますか？</summary><p>受け取りの一時間前まで、ネットで承ります。それより直前のときは、お電話でご相談ください。</p></details>
+        <details><summary>受け取りの時間に遅れそうです。</summary><p>閉店の十八時まではお取り置きしています。閉店までにお越しになれないときは、お電話でお知らせください。</p></details>
+        <details><summary>キャンセルはできますか？</summary><p>確認メールのリンクから、受け取りの二時間前までキャンセルできます。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="access" aria-labelledby="access-t">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="en">Access</span><h2 id="access-t">お店の場所</h2></div>
+      <div class="access">
+        <dl class="info rv">
+          <dt>住所</dt><dd>東京都架空区あかね町三丁目2-5</dd>
+          <dt>最寄り駅</dt><dd>あかね町駅 西口より徒歩五分</dd>
+          <dt>営業時間</dt><dd>7:00〜18:00（喫茶 L.O. 17:30）</dd>
+          <dt>定休日</dt><dd>水曜日</dd>
+          <dt>電話</dt><dd>00-0000-0000（架空）</dd>
+          <dt>お支払い</dt><dd>現金・各種カード・電子マネー</dd>
+        </dl>
+        <div class="map rv" role="img" aria-label="地図のイメージ。駅の西口から川沿いの道を進んだ角にお店がある">
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <path d="M-10 230C120 200 200 260 490 210" stroke="#BFD3D8" stroke-width="26" fill="none"/>
+            <g stroke="#FFFBF3" stroke-width="16" stroke-linecap="round"><path d="M0 120H480"/><path d="M140 0V300"/><path d="M330 0V300"/></g>
+            <rect x="30" y="40" width="90" height="56" rx="8" fill="#2B2420"/>
+            <text x="75" y="74" text-anchor="middle" font-size="14" fill="#FFFBF3" font-family="Zen Maru Gothic, sans-serif">あかね町駅</text>
+            <path d="M120 104H310" stroke="#B5652E" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <circle cx="350" cy="96" r="22" fill="#B5652E"/>
+            <use href="#wheat" x="342" y="78" width="16" height="40"/>
+            <text x="350" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#2B2420" font-family="Zen Maru Gothic, sans-serif">麦と灯</text>
+          </svg>
+          <span>地図はイメージです</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>パンと珈琲 麦と灯（架空店舗）｜制作実績用デモサイト<br>取り置き予約の画面は、実際の予約は行われない動作見本です<br>イラスト：コードで描画｜制作：<a href="https://alicia0901.github.io/portfolio/">Alicia</a></p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <h2 id="dlg-t">取り置き内容の確認</h2>
+    <dl></dl>
+    <p>デモのため申し込みは送信されません。実際のサイトでは、ここでお名前と連絡先を入力して申し込むと、確認メールが届き、お店の取り置きリストに自動で追加されます。</p>
+    <button type="button" data-close>閉じる</button>
+  </div>
+</dialog>
+
+<script>
+/* ---- お店の設定（架空） ---- */
+const OPEN = 7*60, CLOSE = 18*60, HOLIDAY = 3; // 7:00〜18:00、水曜定休
+const BATCHES = [{t:"7:00",m:420},{t:"9:30",m:570},{t:"12:00",m:720},{t:"15:00",m:900}];
+const BREADS = [
+  {id:"shoku",    name:"角食パン「灯」", unit:"一斤", price:480, bakes:[0,2], icon:"b-shoku",    base:10, desc:"湯種でもっちり。耳までやわらかく、焼かずにそのままでも甘い食パン。"},
+  {id:"croissant",name:"クロワッサン",   unit:"",     price:290, bakes:[0,1,3], icon:"b-croissant",base:12, desc:"発酵バターを三つ折りで重ねて。外はぱりっと、中はしっとり。"},
+  {id:"roll",     name:"塩バターロール", unit:"",     price:180, bakes:[1,2,3], icon:"b-roll",     base:16, desc:"底がカリッとするまで焼いた、いちばん人気の小さなロール。"},
+  {id:"boule",    name:"カンパーニュ",   unit:"ハーフ",price:420, bakes:[2],     icon:"b-boule",    base:6,  desc:"ライ麦入り、自家製酵母でひと晩。スープやチーズと一緒に。"},
+  {id:"anbutter", name:"あんバター",     unit:"",     price:320, bakes:[1,3],   icon:"b-anbutter", base:8,  desc:"自家炊きの粒あんと、厚めに切った有塩バターをはさんで。"},
+  {id:"cinnamon", name:"シナモンロール", unit:"",     price:340, bakes:[2,3],   icon:"b-cinnamon", base:8,  desc:"カルダモンを少し。焼き上がりにアイシングをかけています。"}
+];
+const wd = ["日","月","火","水","木","金","土"];
+const yen = (n) => n.toLocaleString("ja-JP") + "円";
+const mm = (m) => `${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
+const nowMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const isOpenDay = (d) => d.getDay() !== HOLIDAY;
+const icon = (id, label) => `<svg viewBox="0 0 120 90" ${label ? `role="img" aria-label="${label}のイラスト"` : 'aria-hidden="true"'}><use href="#${id}"/></svg>`;
+
+/* ---- パンの紹介カード ---- */
+document.getElementById("breads").innerHTML = BREADS.map((b) => `
+  <article class="bread rv">
+    <div class="ill">${icon(b.icon, b.name)}</div>
+    <h3>${b.name}</h3>
+    <p class="p">${yen(b.price)}<small>${b.unit ? b.unit + "・" : ""}税込</small></p>
+    <p class="d">${b.desc}</p>
+    <ul class="chips" aria-label="焼き上がり時刻">${b.bakes.map((i) => `<li>${BATCHES[i].t}</li>`).join("")}</ul>
+  </article>`).join("");
+
+/* ---- 今日の焼き上がり ---- */
+function renderTimeline(){
+  const today = new Date(), now = nowMin();
+  const open = isOpenDay(today) && now < CLOSE;
+  const nextIdx = open ? BATCHES.findIndex((b) => b.m > now) : -1;
+  const tl = document.getElementById("timeline");
+  tl.innerHTML = BATCHES.map((b, i) => {
+    const done = open && b.m <= now, next = i === nextIdx;
+    const state = !open ? "" : done ? "焼き上がり済み" : next ? "次の焼き上がり" : "これから";
+    const names = BREADS.filter((x) => x.bakes.includes(i)).map((x) => `<li>${x.name}</li>`).join("");
+    return `<div class="batch ${done ? "done" : ""} ${next ? "next" : ""}"><span class="pin" aria-hidden="true"></span><div class="time">${b.t}</div>${state ? `<span class="state">${state}</span>` : ""}<ul>${names}</ul></div>`;
+  }).join("");
+  /* 現在時刻の線（営業中のみ・PC表示）。7:00〜18:00を4列の幅に対応させる */
+  if (open && now >= OPEN){
+    const line = document.createElement("div");
+    line.className = "now-line"; line.setAttribute("aria-hidden", "true");
+    const cols = BATCHES.map((b) => b.m).concat([CLOSE]);
+    let k = cols.findIndex((m, i) => now >= m && now < cols[i+1]);
+    if (k < 0) k = 3;
+    const frac = (k + (now - cols[k]) / (cols[k+1] - cols[k])) / 4;
+    line.style.left = `calc(${(frac*100).toFixed(2)}% + 13px)`;
+    line.innerHTML = `<span>いま ${mm(now)}</span>`;
+    tl.appendChild(line);
+  }
+  const note = document.getElementById("tlNote");
+  const nb = document.getElementById("nextBake");
+  if (!isOpenDay(today)){
+    note.textContent = "本日は定休日です。上は通常の焼き上がり時刻です。";
+    nb.innerHTML = "本日は定休日です。明日は <b>7:00</b> に最初の焼き上がり";
+  } else if (now >= CLOSE){
+    note.textContent = "本日の営業は終了しました。上は通常の焼き上がり時刻です。";
+    nb.innerHTML = "本日の営業は終了しました";
+  } else if (nextIdx >= 0){
+    const b = BATCHES[nextIdx];
+    const first = BREADS.filter((x) => x.bakes.includes(nextIdx))[0].name;
+    note.textContent = "焼き上がり時刻は、その日の発酵の具合で十分ほど前後します。";
+    nb.innerHTML = `次の焼き上がり <b>${b.t}</b>　${first} ほか`;
+  } else {
+    note.textContent = "本日の焼き上がりは終わりました。売り切れ次第、閉店前に終了します。";
+    nb.innerHTML = "本日の焼き上がりは <b>15:00</b> の回で終わりました";
+  }
+}
+
+/* ---- 取り置き予約（デモ） ----
+   実際のシステムでは「焼く数 − 店頭分 − 予約済み」から残りの数を出します。
+   このページでは日付とパンから決まったサンプル値を表示しています。 */
+const daysEl = document.querySelector(".days"), timesEl = document.querySelector(".times"), itemsEl = document.querySelector(".items");
+const go = document.querySelector(".go"), dlg = document.getElementById("dlg");
+let st = { day: 0, time: null, qty: {} };
+
+function openDays(){
+  const out = [], base = new Date(); base.setHours(12,0,0,0);
+  const startToday = nowMin() < CLOSE - 60;
+  for (let i = startToday ? 0 : 1; out.length < 3 && i < 14; i++){
+    const d = new Date(base); d.setDate(base.getDate() + i);
+    if (isOpenDay(d)) out.push(d);
+  }
+  return out;
+}
+function pickupTimes(d){
+  const list = [], today = d.toDateString() === new Date().toDateString();
+  for (let m = 8*60; m <= CLOSE - 30; m += 30){
+    if (today && m < nowMin() + 60) continue; // 当日は一時間後から
+    list.push(m);
+  }
+  return list;
+}
+function stockLeft(d, b, idx){
+  const seed = d.getDate()*7 + d.getMonth()*3 + idx*11;
+  if (seed % 13 === 0) return 0;
+  const weekend = d.getDay() === 0 || d.getDay() === 6 ? 3 : 0;
+  return Math.max(0, Math.round(b.base * .5) - (seed % 5) - weekend + 2);
+}
+const availableAt = (b, m) => b.bakes.some((i) => BATCHES[i].m <= m - 30); // 焼き上がりから30分後に受け取り可
+const dayLabel = (d) => `${d.getMonth()+1}月${d.getDate()}日（${wd[d.getDay()]}）`;
+
+function renderDays(){
+  const days = openDays();
+  daysEl.innerHTML = "";
+  days.forEach((d, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(i === st.day));
+    const isToday = d.toDateString() === new Date().toDateString();
+    b.innerHTML = `${isToday ? "今日" : `${d.getMonth()+1}/${d.getDate()}`}<small>${dayLabel(d)}</small>`;
+    b.addEventListener("click", () => { st = { day: i, time: null, qty: {} }; renderAll(); });
+    daysEl.appendChild(b);
+  });
+}
+function renderTimes(){
+  const d = openDays()[st.day];
+  const list = pickupTimes(d);
+  timesEl.innerHTML = "";
+  const empty = timesEl.nextElementSibling?.classList.contains("times-empty") ? timesEl.nextElementSibling : null;
+  if (empty) empty.remove();
+  if (!list.length){
+    timesEl.insertAdjacentHTML("afterend", `<p class="times-empty">この日は受け取れる時間が残っていません。別の日をお選びください。</p>`);
+    return;
+  }
+  if (st.time === null || !list.includes(st.time)) st.time = list.find((m) => m >= 12*60) ?? list[0];
+  list.forEach((m) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = mm(m);
+    b.setAttribute("aria-pressed", String(m === st.time));
+    b.addEventListener("click", () => {
+      st.time = m;
+      BREADS.forEach((x) => { if (!availableAt(x, m)) delete st.qty[x.id]; });
+      renderTimes(); renderItems();
+    });
+    timesEl.appendChild(b);
+  });
+}
+function renderItems(){
+  const d = openDays()[st.day];
+  itemsEl.innerHTML = "";
+  BREADS.forEach((b, idx) => {
+    const left = stockLeft(d, b, idx);
+    const ready = st.time !== null && availableAt(b, st.time);
+    const firstBake = BATCHES[b.bakes[0]].m + 30;
+    const max = ready ? Math.min(left, 5) : 0;
+    const q = st.qty[b.id] || 0;
+    const sub = !ready ? `${mm(firstBake)}以降の受け取りで選べます`
+      : left === 0 ? "この日の取り置き分は終了しました"
+      : `${yen(b.price)}・残り${left}個`;
+    const li = document.createElement("li");
+    li.className = "item" + (max === 0 ? " na" : "");
+    li.innerHTML = `${icon(b.icon)}<span class="nm">${b.name}<span class="sub ${ready && left > 0 && left <= 3 ? "low" : ""}">${sub}</span></span>
+      <span class="stepper"><button type="button" data-d="-1" aria-label="${b.name}を1個減らす" ${q <= 0 ? "disabled" : ""}>−</button><output aria-live="polite" aria-label="${b.name}の数">${q}</output><button type="button" data-d="1" aria-label="${b.name}を1個増やす" ${q >= max ? "disabled" : ""}>＋</button></span>`;
+    li.querySelectorAll("[data-d]").forEach((btn) => btn.addEventListener("click", () => {
+      const n = Math.min(max, Math.max(0, q + Number(btn.dataset.d)));
+      if (n) st.qty[b.id] = n; else delete st.qty[b.id];
+      renderItems();
+      li.ownerDocument.querySelector(`.items li:nth-child(${idx+1}) [data-d="${btn.dataset.d}"]`)?.focus();
+    }));
+    itemsEl.appendChild(li);
+  });
+  renderSummary();
+}
+function renderSummary(){
+  const picked = BREADS.filter((b) => st.qty[b.id]);
+  const count = picked.reduce((s, b) => s + st.qty[b.id], 0);
+  const total = picked.reduce((s, b) => s + st.qty[b.id] * b.price, 0);
+  document.getElementById("sumCount").textContent = count ? `${picked.length}種類・${count}個` : "まだ選ばれていません";
+  document.getElementById("sumTotal").textContent = yen(total);
+  go.disabled = count === 0;
+}
+function renderAll(){ renderDays(); renderTimes(); renderItems(); }
+
+go.addEventListener("click", () => {
+  const d = openDays()[st.day];
+  const dl = dlg.querySelector("dl");
+  dl.replaceChildren();
+  const rows = [["受け取り", `${dayLabel(d)} ${mm(st.time)}`]];
+  BREADS.filter((b) => st.qty[b.id]).forEach((b, i) => rows.push([i === 0 ? "パン" : "", `${b.name} × ${st.qty[b.id]}`]));
+  rows.push(["合計", document.getElementById("sumTotal").textContent + "（税込）"]);
+  rows.forEach(([k, v]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); });
+  dlg.showModal();
+});
+dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close(); });
+
+/* ---- ヘッダー・スマホ用メニュー ---- */
+const head = document.querySelector(".site-head");
+addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 8), { passive: true });
+const navToggle = document.querySelector(".nav-toggle"), headNav = document.getElementById("headNav");
+function setNav(open){ headNav.classList.toggle("open", open); navToggle.setAttribute("aria-expanded", String(open)); }
+navToggle.addEventListener("click", () => setNav(!headNav.classList.contains("open")));
+headNav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && headNav.classList.contains("open")){ setNav(false); navToggle.focus(); } });
+
+/* ---- スクロールで現れる演出（失敗時・3秒後は全部表示） ---- */
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = el.classList.contains("bread") ? `${(i % 3) * 90}ms` : ""; io.observe(el); });
+} else document.documentElement.classList.add("show-all");
+setTimeout(() => document.querySelectorAll(".rv").forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in"); }), 3000);
+
+renderTimeline(); renderAll();
+setInterval(renderTimeline, 60000);
+</script>
+</body>
+</html>
