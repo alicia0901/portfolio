@@ -192,11 +192,14 @@ function renderStats(){
 }
 
 // 横長の画像ほど奥に大きく置く
+// ヒーローに重ねる画面は3枚。LP制作の見本は数が多く実働システムが隠れてしまうので1枚(最も横長のもの)までにする
 function renderHeroMedia(){
-  const shots = PROJECTS
-    .filter(p => p.screenshot)
-    .sort((a, b) => b.screenshot.width / b.screenshot.height - a.screenshot.width / a.screenshot.height)
-    .slice(0, 3);
+  const ratio = p => p.screenshot.width / p.screenshot.height;
+  const sorted = PROJECTS.filter(p => p.screenshot).sort((a, b) => ratio(b) - ratio(a));
+  const lp = sorted.find(p => p.category === "LP制作");
+  const shots = [...(lp ? [lp] : []), ...sorted.filter(p => p.category !== "LP制作")]
+    .slice(0, 3)
+    .sort((a, b) => ratio(b) - ratio(a));
   document.getElementById("heroMedia").innerHTML = shots.map((p, i) => `
     <a class="hero-shot s${i}" href="project.html?id=${encodeURIComponent(p.id)}" aria-label="${p.title}の詳細を見る">
       <img src="${p.screenshot.src}" alt="" width="${p.screenshot.width}" height="${p.screenshot.height}">

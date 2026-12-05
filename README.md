@@ -1,6 +1,6 @@
 # Portfolio
 
-個人開発プロジェクトの一覧・詳細ページ。日々の課題を自分で解決するために作った、実働するシステム・ツール5件と、LP制作の見本1件を紹介しています。
+個人開発プロジェクトの一覧・詳細ページ。日々の課題を自分で解決するために作った、実働するシステム・ツール5件と、LP制作の見本6件を紹介しています。
 
 **🔗 Live: https://alicia0901.github.io/portfolio/**
 
@@ -71,7 +71,7 @@
 
 `assets/card-qr.png` は `card.html` 自身のURL(`https://alicia0901.github.io/portfolio/card.html`)を指すQRコード画像で、外部APIで一度だけ生成して静的ファイルとして同梱している(ページ表示時に外部通信は発生しない)。名前・肩書き・QRの遷移先URLを変更した場合は、`card.html` の表示内容と `assets/alicia0901.vcf`・`assets/card-qr.png` を両方作り直すこと。
 
-LP制作の見本(`demos/kuyuri/`)は架空店舗のデモページで、元プロジェクトのコピーではなくこのリポジトリが実体。店舗・料金・空席情報・写真はすべて架空または生成AIのイメージであり、ページ上にもその旨を明記している。
+LP制作の見本(`demos/kuyuri/`, `demos/akane-koumuten/`, `demos/mugitohi/`, `demos/shizukuan/`, `demos/soranone/`, `demos/tsumugi/`)は架空の店舗・会社のデモページで、元プロジェクトのコピーではなくこのリポジトリが実体。店舗・料金・空席情報・写真はすべて架空または生成AIのイメージであり、ページ上にもその旨を明記している。
 
 ## 掲載していないもの
 
